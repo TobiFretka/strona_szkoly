@@ -1,4 +1,4 @@
-# ZST — witryna + serwer Node.js (2.0 alpha 3)
+# ZST — witryna + serwer Node.js (2.0 alpha 4)
 
 Projekt strony Zespołu Szkół Technicznych w Tarnowie Podgórnym. Pakiet łączy frontend prototypu 1.3 z serwerem Node.js + Express i wspólnym zapisem treści w plikach JSON.
 
