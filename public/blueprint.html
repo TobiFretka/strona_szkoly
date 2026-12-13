@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wewnętrzny katalog komponentów i zasad wizualnych prototypu strony ZST.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Blueprint — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/news.css">
+  <link rel="stylesheet" href="css/staff.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/directions.css">
+  <link rel="stylesheet" href="css/student-pages.css">
+  <link rel="stylesheet" href="css/student-admin.css">
+  <link rel="stylesheet" href="css/library-admin.css">
+  <link rel="stylesheet" href="css/blueprint.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body class="blueprint-page">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ZST Tarnowo Podgórne — strona główna">
+        <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+      </a>
+      <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Nawigacja główna">
+        <a class="site-nav__link" href="index.html">Strona główna</a>
+        <a class="site-nav__link" href="news.html">Aktualności</a>
+        <a class="site-nav__link" href="o-szkole.html">O szkole</a>
+        <a class="site-nav__link" href="documents.html">Dokumenty</a>
+        <a class="site-nav__link" href="kierunki.html">Kierunki kształcenia</a>
+        <a class="site-nav__link" href="projects.html">Projekty i partnerzy</a>
+        <a class="site-nav__link site-nav__link--active" href="blueprint.html" aria-current="page">Blueprint</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="blueprint-hero" aria-labelledby="blueprint-title">
+      <div class="container blueprint-hero__inner">
+        <div>
+          <p class="eyebrow eyebrow--accent-yellow">Dokumentacja interfejsu</p>
+          <h1 id="blueprint-title">Blueprint<span>.</span></h1>
+          <p>Wewnętrzny katalog kolorów, typografii, komponentów i zasad budowania podstron. Katalog będzie rozbudowywany razem z projektem o kolejne wzorce, m.in. aktualności, nauczycieli, projekty i formularze.</p>
+        </div>
+        <div class="blueprint-hero__version" aria-label="Wersja katalogu">
+          <span>UI KIT</span>
+          <strong>1.0</strong>
+          <small>Wersja robocza</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="container blueprint-layout">
+      <aside class="blueprint-sidebar" aria-label="Spis treści blueprinta">
+        <strong>Na tej stronie</strong>
+        <nav class="blueprint-sidebar__links" aria-label="Sekcje blueprinta">
+          <a href="#colors">Kolory</a>
+          <a href="#typography">Typografia</a>
+          <a href="#buttons">Przyciski</a>
+          <a href="#cards">Karty</a>
+          <a href="#media">Galerie</a>
+          <a href="#feedback">Komunikaty</a>
+          <a href="#forms">Formularze</a>
+          <a href="#patterns">Układy i tabele</a>
+          <a href="#news-templates">Aktualności i artykuły</a>
+          <a href="#admin-news-editor">Edytor aktualności</a>
+          <a href="#staff-components">Karty pracowników</a>
+          <a href="#admin-staff-editor">Edytor kart pracowników</a>
+          <a href="#projects-components">Projekty i partnerzy</a>
+          <a href="#admin-project-editor">Edytor projektów i partnerów</a>
+          <a href="#directions-components">Kierunki kształcenia</a>
+          <a href="#admin-directions-editor">Edytor kierunków</a>
+          <a href="#home-news-data">Aktualności na stronie głównej</a>
+          <a href="#admin-documents-editor">Edytor dokumentów</a>
+          <a href="#student-hub-components">Dla ucznia i biblioteka</a>
+          <a href="#admin-student-library">Edytory ucznia i biblioteki</a>
+          <a href="#contact-components">Kontakt i zgłoszenia</a>
+          <a href="admin/index.html">Panel główny</a>
+          <a href="#integration">Integracja danych</a>
+        </nav>
+      </aside>
+
+      <div class="blueprint-content">
+        <section class="blueprint-section" id="colors" aria-labelledby="colors-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow">01 · Design tokens</p>
+            <h2 id="colors-title">Kolory</h2>
+            <p>Kolor zielony jest podstawą identyfikacji. Czerwień, żółć i szarość pochodzą z przekazanej palety logo i są używane jako akcenty.</p>
+          </div>
+          <div class="blueprint-color-grid">
+            <article class="blueprint-color-card blueprint-color-card--brand">
+              <div class="blueprint-color-card__swatch"></div>
+              <strong>Brand green</strong><code>#82BB23</code><span>Kolor główny</span>
+            </article>
+            <article class="blueprint-color-card blueprint-color-card--red">
+              <div class="blueprint-color-card__swatch"></div>
+              <strong>Logo red</strong><code>#E20025</code><span>Akcent / alert</span>
+            </article>
+            <article class="blueprint-color-card blueprint-color-card--yellow">
+              <div class="blueprint-color-card__swatch"></div>
+              <strong>Logo yellow</strong><code>#FBEA00</code><span>Akcent / wyróżnienie</span>
+            </article>
+            <article class="blueprint-color-card blueprint-color-card--gray">
+              <div class="blueprint-color-card__swatch"></div>
+              <strong>Logo gray</strong><code>#6F6F6E</code><span>Tekst / neutralne</span>
+            </article>
+            <article class="blueprint-color-card blueprint-color-card--red-alt">
+              <div class="blueprint-color-card__swatch"></div>
+              <strong>Logo red alt.</strong><code>#E3000F</code><span>Dodatkowy wariant</span>
+            </article>
+          </div>
+          <details class="blueprint-code">
+            <summary>Przykład użycia zmiennych CSS</summary>
+            <pre><code>:root {
+  --color-brand-500: #82bb23;
+  --color-logo-red: #e20025;
+  --color-logo-yellow: #fbea00;
+  --color-logo-gray: #6f6f6e;
+}</code></pre>
+          </details>
+        </section>
+
+        <section class="blueprint-section" id="typography" aria-labelledby="typography-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-red">02 · Typography</p>
+            <h2 id="typography-title">Typografia</h2>
+            <p>Jedna rodzina fontów systemowych, wyraźna hierarchia i wygodne odstępy między liniami.</p>
+          </div>
+          <div class="blueprint-type-samples">
+            <div><span class="blueprint-sample-label">H1 · Tytuł strony</span><h1>Ważne informacje dla uczniów</h1></div>
+            <div><span class="blueprint-sample-label">H2 · Nagłówek sekcji</span><h2>Dokumenty i materiały szkolne</h2></div>
+            <div><span class="blueprint-sample-label">H3 · Nagłówek karty</span><h3>Praktyczna nauka zawodu</h3></div>
+            <div><span class="blueprint-sample-label">Body · Tekst podstawowy</span><p>Treść strony powinna być zrozumiała, czytelna i podzielona na krótkie fragmenty. Dłuższe opisy nie powinny zajmować całej szerokości ekranu.</p></div>
+            <div><span class="blueprint-sample-label">Muted · Tekst pomocniczy</span><p class="blueprint-muted-sample">Opis pomocniczy, data publikacji lub dodatkowa informacja.</p></div>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="buttons" aria-labelledby="buttons-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-yellow">03 · Actions</p>
+            <h2 id="buttons-title">Przyciski</h2>
+            <p>Zielony pozostaje wariantem podstawowym. Pozostałe kolory są dostępne do konkretnych akcentów, a nie do losowego mieszania.</p>
+          </div>
+          <div class="blueprint-example-row">
+            <button class="button button--primary" type="button">Podstawowy</button>
+            <button class="button button--secondary" type="button">Drugorzędny</button>
+            <button class="button button--accent-red" type="button">Czerwony akcent</button>
+            <button class="button button--accent-yellow" type="button">Żółty akcent</button>
+            <button class="button button--accent-gray" type="button">Szary</button>
+            <button class="button button--small button--secondary" type="button">Mały</button>
+          </div>
+          <details class="blueprint-code">
+            <summary>Przykład HTML</summary>
+            <pre><code>&lt;a class="button button--primary" href="documents.html"&gt;
+  Przejdź do dokumentów
+&lt;/a&gt;</code></pre>
+          </details>
+        </section>
+
+        <section class="blueprint-section" id="cards" aria-labelledby="cards-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-gray">04 · Reusable components</p>
+            <h2 id="cards-title">Karty i elementy powtarzalne</h2>
+            <p>Te same zasady kształtu, obramowania i odstępów stosujemy na różnych podstronach. Zmienia się zawartość, nie podstawowa konstrukcja komponentu.</p>
+          </div>
+          <div class="blueprint-component-grid">
+            <a class="shortcut-card shortcut-card--available" data-accent="green" href="documents.html">
+              <span class="shortcut-card__icon" aria-hidden="true">▤</span>
+              <span class="shortcut-card__title">Karta skrótu</span>
+              <span class="shortcut-card__description">Szybkie przejście do wybranej sekcji.</span>
+              <span class="shortcut-card__arrow" aria-hidden="true">↗</span>
+            </a>
+            <article class="shortcut-card shortcut-card--planned" data-accent="red">
+              <span class="shortcut-card__icon" aria-hidden="true">▦</span>
+              <span class="shortcut-card__title">Karta wyróżniona</span>
+              <span class="shortcut-card__description">Element, którego zawartość będzie dodawana później.</span>
+              <span class="shortcut-card__status">Przykład</span>
+            </article>
+          </div>
+          <div class="blueprint-document-sample">
+            <article class="document-row" data-category="school">
+              <span class="file-icon file-icon--pdf" aria-hidden="true"><span>PDF</span></span>
+              <div class="document-row__main">
+                <div class="document-row__meta"><span class="document-category">Dokumenty szkoły</span><span class="document-demo-label">Przykład</span></div>
+                <h3 class="document-row__title">Przykładowy dokument</h3>
+                <p class="document-row__description">Opis pliku, format i dodatkowe informacje.</p>
+              </div>
+              <div class="document-row__details"><span>PDF</span><span>Przykład</span></div>
+              <button class="button button--secondary button--small" type="button" disabled>Pobierz</button>
+            </article>
+          </div>
+          <div class="blueprint-content-card-grid" aria-label="Przykładowe karty treści">
+            <div class="blueprint-card-example">
+              <div class="blueprint-card-example__heading">
+                <span class="blueprint-sample-label">News card · Przykład</span>
+                <strong>Karta aktualności</strong>
+              </div>
+              <article class="news-card" data-news-item data-news-id="example-news-001">
+                <div class="news-card__media">
+                  <img src="assets/images/school/students-mechatronics-lab-01.webp" alt="Zdjęcie pracowni mechatronicznej przekazane do projektu" loading="lazy" width="1672" height="941">
+                </div>
+                <div class="news-card__body">
+                  <div class="news-card__meta"><span>Treść demonstracyjna</span><span class="news-card__category" data-accent="yellow">Wydarzenie</span></div>
+                  <h3 class="news-card__title">Przykładowy tytuł aktualności</h3>
+                  <p class="news-card__excerpt">Krótki wstęp do artykułu. Docelowo treść, zdjęcie i data będą pobierane z danych aktualności.</p>
+                  <a class="news-card__link" href="#integration">Czytaj więcej <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+              <details class="blueprint-code">
+                <summary>Przykład HTML karty aktualności</summary>
+                <pre><code>&lt;article class="news-card"
+         data-news-item
+         data-news-id="example-news-001"&gt;
+  &lt;div class="news-card__media"&gt;
+    &lt;img src="assets/images/news-demo.webp" alt="..."&gt;
+  &lt;/div&gt;
+  &lt;div class="news-card__body"&gt;
+    &lt;h3 class="news-card__title"&gt;Tytuł aktualności&lt;/h3&gt;
+    &lt;p class="news-card__excerpt"&gt;Krótki wstęp...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+              </details>
+            </div>
+
+            <div class="blueprint-guideline blueprint-guideline--catalog">
+              <strong>Aktualny komponent pracownika</strong>
+              <p>Wspólny, fotograficzny komponent dla dyrekcji, nauczycieli i kierownika szkolenia praktycznego znajduje się w sekcji <a href="#staff-components">Karty pracowników</a>. Nie tworzymy osobnych odmian kart dla każdej grupy.</p>
+            </div>
+          </div>
+
+          <div class="blueprint-card-example blueprint-project-example">
+            <div class="blueprint-card-example__heading">
+              <span class="blueprint-sample-label">Project card · Przykład</span>
+              <strong>Karta projektu</strong>
+            </div>
+            <article class="project-card" data-project-card data-project-id="example-project-001">
+              <div class="project-card__media">
+                <img src="assets/images/school/students-computer-lab-01.webp" alt="Zdjęcie uczniów podczas pracy w pracowni informatycznej" loading="lazy" width="1600" height="900">
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__meta"><span>Przykład · dane demonstracyjne</span><span class="project-card__status" data-status="active">Przykład</span></div>
+                <h3 class="project-card__title">Przykładowy projekt szkolny</h3>
+                <p class="project-card__description">Miejsce na krótki opis projektu, jego cel i najważniejsze informacje.</p>
+                <a class="project-card__link" href="#integration">Zobacz szczegóły <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <details class="blueprint-code">
+              <summary>Przykład HTML karty projektu</summary>
+              <pre><code>&lt;article class="project-card"
+         data-project-card
+         data-project-id="example-project-001"&gt;
+  &lt;div class="project-card__media"&gt;
+    &lt;img src="assets/images/project.webp" alt="..."&gt;
+  &lt;/div&gt;
+  &lt;div class="project-card__body"&gt;
+    &lt;h3 class="project-card__title"&gt;Nazwa projektu&lt;/h3&gt;
+    &lt;p class="project-card__description"&gt;Opis...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+            </details>
+          </div>
+
+          <div class="blueprint-mark-samples">
+            <div class="institutional-mark" data-mark="eu-funds"><span class="institutional-mark__short">UE</span><span class="institutional-mark__name">Oznaczenie instytucjonalne</span><span class="institutional-mark__status">Miejsce na oficjalny plik</span></div>
+            <div class="institutional-mark" data-mark="bip"><span class="institutional-mark__short">BIP</span><span class="institutional-mark__name">Znak / odnośnik BIP</span><span class="institutional-mark__status">Miejsce na oficjalny plik</span></div>
+            <div class="institutional-mark" data-mark="tarnowo-podgorne"><span class="institutional-mark__short">TP</span><span class="institutional-mark__name">Herb gminy</span><span class="institutional-mark__status">Miejsce na oficjalny plik</span></div>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="feedback" aria-labelledby="feedback-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-red">05 · Feedback</p>
+            <h2 id="feedback-title">Komunikaty i etykiety</h2>
+          </div>
+          <div class="announcement-placeholder">
+            <span class="announcement-placeholder__mark" aria-hidden="true">!</span>
+            <div><strong>Przykładowy ważny komunikat</strong><p>To tylko podgląd komponentu. Treść będzie pochodzić z danych strony.</p></div>
+            <span class="document-demo-label">Przykład</span>
+          </div>
+          <div class="blueprint-badge-row">
+            <span class="document-demo-label">Przykład</span>
+            <span class="blueprint-status blueprint-status--green">Aktywny</span>
+            <span class="blueprint-status blueprint-status--red">Ważne</span>
+            <span class="blueprint-status blueprint-status--gray">Archiwum</span>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="forms" aria-labelledby="forms-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-yellow">06 · Inputs</p>
+            <h2 id="forms-title">Formularze</h2>
+            <p>Wyszukiwarka, pola tekstowe, wybór opcji i pole wiadomości. Formularz pokazuje wyłącznie wygląd — nie wysyła żadnych danych.</p>
+          </div>
+          <div class="blueprint-form-sample">
+            <label for="blueprint-search">Wyszukiwarka przykładowa</label>
+            <div class="documents-search">
+              <span class="documents-search__icon" aria-hidden="true">⌕</span>
+              <input id="blueprint-search" type="search" placeholder="Wpisz przykładową frazę…">
+              <kbd>Ctrl K</kbd>
+            </div>
+          </div>
+
+          <div class="blueprint-card-example blueprint-contact-example">
+            <div class="blueprint-card-example__heading">
+              <span class="blueprint-sample-label">Contact form · Przykład</span>
+              <strong>Formularz kontaktowy</strong>
+            </div>
+            <form class="form-grid" id="blueprint-contact-demo" data-form-demo>
+              <div class="form-field">
+                <label for="demo-contact-name">Imię i nazwisko <span class="form-field__required">*</span></label>
+                <input class="form-control" id="demo-contact-name" type="text" placeholder="Wpisz imię i nazwisko" autocomplete="name">
+                <span class="form-field__hint">Przykładowe pole wymagane.</span>
+              </div>
+              <div class="form-field">
+                <label for="demo-contact-email">Adres e-mail <span class="form-field__required">*</span></label>
+                <input class="form-control" id="demo-contact-email" type="email" placeholder="adres@example.com" autocomplete="email">
+              </div>
+              <div class="form-field form-field--full">
+                <label for="demo-contact-topic">Temat wiadomości</label>
+                <select class="form-control" id="demo-contact-topic">
+                  <option value="">Wybierz temat (przykład)</option>
+                  <option>Informacja ogólna</option>
+                  <option>Sprawa uczniowska</option>
+                </select>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="demo-contact-message">Treść wiadomości <span class="form-field__required">*</span></label>
+                <textarea class="form-control form-control--textarea" id="demo-contact-message" placeholder="Wpisz treść wiadomości"></textarea>
+                <span class="form-field__hint">To wyłącznie statyczny podgląd. Formularz nie wysyła danych.</span>
+              </div>
+              <div class="form-field form-field--full">
+                <label class="blueprint-checkbox-label"><input type="checkbox" disabled> Przykładowy checkbox — docelową treść zgód zatwierdzi szkoła.</label>
+              </div>
+              <div class="form-field form-field--full">
+                <div class="form-demo-actions">
+                  <button class="button button--primary" type="button" disabled>Wyślij wiadomość · podgląd</button>
+                  <span class="form-field__hint">Formularz demonstracyjny — bez wysyłania danych.</span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="media" aria-labelledby="media-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-yellow">07 · Media</p>
+            <h2 id="media-title">Galerie i zdjęcia</h2>
+            <p>Galerie będą wykorzystywane w aktualnościach, projektach i relacjach z wydarzeń. Zdjęcia przechowujemy lokalnie, a każde z nich otrzymuje opis alternatywny.</p>
+          </div>
+          <div class="photo-gallery" id="blueprint-photo-gallery" data-component="photo-gallery" data-source="example-gallery">
+            <figure class="photo-gallery__item">
+              <img src="assets/images/school/students-mechatronics-lab-01.webp" alt="Uczniowie podczas pracy w pracowni mechatronicznej" loading="lazy" width="1672" height="941">
+              <figcaption>Zdjęcie z materiałów ZST · pracownia</figcaption>
+            </figure>
+            <figure class="photo-gallery__item">
+              <img src="assets/images/school/students-computer-lab-01.webp" alt="Uczniowie podczas zajęć w pracowni informatycznej" loading="lazy" width="1600" height="900">
+              <figcaption>Zdjęcie z materiałów ZST · pracownia</figcaption>
+            </figure>
+            <figure class="photo-gallery__item">
+              <img src="assets/images/school/students-mechatronics-lab-01.webp" alt="Demonstracyjne ujęcie stanowiska technicznego" loading="lazy" width="1672" height="941">
+              <figcaption>Zdjęcie z materiałów ZST · wyposażenie</figcaption>
+            </figure>
+          </div>
+          <details class="blueprint-code">
+            <summary>Przykład HTML galerii</summary>
+            <pre><code>&lt;div id="project-gallery"
+     class="photo-gallery"
+     data-component="photo-gallery"&gt;
+  &lt;figure class="photo-gallery__item"&gt;
+    &lt;img src="assets/images/project-photo.webp"
+         alt="Opis tego, co znajduje się na zdjęciu"&gt;
+    &lt;figcaption&gt;Podpis zdjęcia&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+        </section>
+
+        <section class="blueprint-section" id="patterns" aria-labelledby="patterns-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-gray">08 · Page patterns</p>
+            <h2 id="patterns-title">Układy, tabele i nawigacja</h2>
+            <p>Małe wzorce, które ułatwiają poruszanie się po dłuższych podstronach i prezentowanie uporządkowanych informacji.</p>
+          </div>
+
+          <div class="blueprint-pattern-block">
+            <span class="blueprint-sample-label">Breadcrumbs · Ścieżka nawigacji</span>
+            <nav class="site-breadcrumbs" aria-label="Okruszki nawigacyjne">
+              <ol>
+                <li><a href="index.html">Strona główna</a></li>
+                <li><a href="documents.html">Dokumenty</a><a href="kierunki.html">Kierunki kształcenia</a></li>
+                <li><span aria-current="page">Praktyczna nauka zawodu</span></li>
+              </ol>
+            </nav>
+          </div>
+
+          <div class="blueprint-pattern-block">
+            <span class="blueprint-sample-label">Data table · Tabela informacyjna</span>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Nazwa elementu</th><th scope="col">Opis</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Pozycja przykładowa A</td><td>Tekst demonstracyjny do sprawdzenia układu.</td><td><span class="blueprint-status blueprint-status--green">Przykład</span></td></tr>
+                  <tr><td>Pozycja przykładowa B</td><td>Dłuższa treść może zawijać się w komórce.</td><td><span class="blueprint-status blueprint-status--gray">Przykład</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="blueprint-pattern-block">
+            <span class="blueprint-sample-label">Admin catalogue · Przewijana lista rekordów</span>
+            <div class="blueprint-record-list-sample blueprint-record-list-sample--scroll" aria-label="Przykładowa przewijana lista rekordów">
+              <div class="blueprint-record-list-sample__row"><div><strong>Przykładowy wpis A</strong><small>Aktualności · Opublikowany</small></div><span class="blueprint-record-list-sample__edit">Edytuj</span></div>
+              <div class="blueprint-record-list-sample__row"><div><strong>Przykładowy wpis B</strong><small>Dokumenty · Widoczny</small></div><span class="blueprint-record-list-sample__edit">Edytuj</span></div>
+              <div class="blueprint-record-list-sample__row"><div><strong>Przykładowy wpis C</strong><small>Projekty · Do weryfikacji</small></div><span class="blueprint-record-list-sample__edit">Edytuj</span></div>
+              <div class="blueprint-record-list-sample__row"><div><strong>Przykładowy wpis D</strong><small>Partnerzy · Potwierdzony</small></div><span class="blueprint-record-list-sample__edit">Edytuj</span></div>
+              <div class="blueprint-record-list-sample__row"><div><strong>Przykładowy wpis E</strong><small>Kierunki · Widoczny</small></div><span class="blueprint-record-list-sample__edit">Edytuj</span></div>
+              <div class="blueprint-record-list-sample__row"><div><strong>Przykładowy wpis F</strong><small>Pracownicy · Widoczny</small></div><span class="blueprint-record-list-sample__edit">Edytuj</span></div>
+            </div>
+            <p class="admin-field__hint">W panelach administracyjnych dłuższe katalogi mają ograniczoną wysokość i własny pionowy pasek przewijania. Dzięki temu lista nie wydłuża całej strony.</p>
+            <details class="blueprint-code">
+              <summary>Przykład HTML</summary>
+              <pre><code>&lt;div class="admin-record-list admin-scroll-list"
+     id="news-record-list"
+     data-component="news-record-list"&gt;
+  &lt;!-- Record rows are rendered here --&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <div class="blueprint-pattern-block">
+            <span class="blueprint-sample-label">Pagination · Paginacja</span>
+            <nav class="pagination" aria-label="Przykładowa paginacja">
+              <a class="pagination__link" href="#patterns" aria-label="Poprzednia strona">‹</a>
+              <span class="pagination__current" aria-current="page">1</span>
+              <a class="pagination__link" href="#patterns">2</a>
+              <a class="pagination__link" href="#patterns">3</a>
+              <a class="pagination__link" href="#patterns" aria-label="Następna strona">›</a>
+            </nav>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="news-templates" aria-labelledby="news-templates-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-red">09 · News templates</p>
+            <h2 id="news-templates-title">Lista aktualności i artykuł</h2>
+            <p>Dwa widoki korzystają z tych samych kart i kategorii. Każdy artykuł ma własny identyfikator danych, a strona szczegółów jest wspólnym szablonem.</p>
+          </div>
+          <div class="blueprint-content-card-grid">
+            <div class="blueprint-card-example">
+              <div class="blueprint-card-example__heading">
+                <span class="blueprint-sample-label">Archive page · Lista wpisów</span>
+                <strong>Filtry i wyszukiwanie</strong>
+              </div>
+              <div class="news-toolbar">
+                <div class="news-toolbar__copy">
+                  <p class="eyebrow">Archiwum</p>
+                  <h2>Znajdź aktualność</h2>
+                  <p>Wyszukiwanie i filtrowanie po kategorii.</p>
+                </div>
+                <div class="news-search"><span class="news-search__icon" aria-hidden="true">⌕</span><input type="search" placeholder="Szukaj aktualności…" aria-label="Przykładowe pole wyszukiwania" disabled></div>
+              </div>
+              <details class="blueprint-code">
+                <summary>Przykład kontenera i filtrów</summary>
+                <pre><code>&lt;div id="news-category-filters"
+     data-component="news-filters"&gt;...&lt;/div&gt;
+&lt;div id="news-list"
+     data-component="news-list"
+     data-source="news"&gt;...&lt;/div&gt;</code></pre>
+              </details>
+            </div>
+            <div class="blueprint-card-example">
+              <div class="blueprint-card-example__heading">
+                <span class="blueprint-sample-label">Article page · Szczegóły</span>
+                <strong>Szablon artykułu</strong>
+              </div>
+              <article class="news-article__body" style="margin-top:0">
+                <div class="news-article__meta"><span class="news-card__category" data-accent="yellow">Wydarzenie</span><span>Data demonstracyjna</span></div>
+                <h2 class="news-article__title" style="font-size:1.55rem">Przykładowy tytuł artykułu</h2>
+                <p class="news-article__lead">Krótki wstęp do artykułu i zdjęcie główne.</p>
+              </article>
+              <details class="blueprint-code">
+                <summary>Przykład identyfikatorów artykułu</summary>
+                <pre><code>&lt;article id="news-article"
+         data-component="news-article"
+         data-source="news"&gt;
+  &lt;h1 id="article-title"&gt;...&lt;/h1&gt;
+  &lt;div id="article-body"
+       data-component="article-body"&gt;...&lt;/div&gt;
+&lt;/article&gt;</code></pre>
+              </details>
+            </div>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog">
+            <strong>Wzorzec danych</strong>
+            <p>Lista i artykuł korzystają ze wspólnego identyfikatora wpisu, np. <code>data-news-id</code>. W wersji statycznej przykładowy wpis wybierany jest przez parametr <code>?slug=...</code>. Docelowo Nginx i Node.js mogą obsłużyć czysty adres artykułu bez rozszerzenia pliku.</p>
+            <p><a class="news-featured__link" href="news.html">Otwórz listę aktualności →</a></p>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="admin-news-editor" aria-labelledby="admin-news-editor-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-yellow">10 · Admin content editor</p>
+            <h2 id="admin-news-editor-title">Edytor aktualności</h2>
+            <p>Wzorzec formularza do tworzenia i edytowania artykułów. Na tym etapie jest to statyczna demonstracja interfejsu — nie zastępuje backendu ani rzeczywistego przesyłania plików.</p>
+          </div>
+          <div class="blueprint-content-card-grid">
+            <div class="blueprint-card-example">
+              <div class="blueprint-card-example__heading">
+                <span class="blueprint-sample-label">Article metadata · Metadane</span>
+                <strong>Pola artykułu</strong>
+              </div>
+              <div class="blueprint-integration-grid">
+                <article>
+                  <strong>Tytuł i kategoria</strong>
+                  <p>Tytuł oraz kategoria są wymagane. Slug jest generowany z tytułu, a data publikacji jest ustawiana w chwili publikacji.</p>
+                </article>
+                <article>
+                  <strong>Zdjęcia i pliki</strong>
+                  <p>Opcjonalne zdjęcie główne, osobna galeria zdjęć i dodatkowe pliki do pobrania. Pliki nie są osadzane bezpośrednio w JSON-ie artykułu.</p>
+                </article>
+              </div>
+              <details class="blueprint-code">
+                <summary>Identyfikatory formularza</summary>
+                <pre><code>&lt;form id="news-editor-form"
+      data-component="news-editor"
+      data-source="news"&gt;
+  &lt;input id="news-title" name="title"&gt;
+  &lt;select id="news-category" name="category"&gt;...&lt;/select&gt;
+  &lt;div id="news-editor-modules"
+       data-component="news-content-modules"&gt;...&lt;/div&gt;
+  &lt;input id="news-cover-input" type="file"&gt;
+  &lt;input id="news-gallery-input" type="file" multiple&gt;
+  &lt;input id="news-attachments-input" type="file" multiple&gt;
+&lt;/form&gt;
+
+&lt;section id="article-attachments"
+         data-component="article-attachments"&gt;
+  &lt;ul id="article-attachments-list"&gt;...&lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+              </details>
+            </div>
+            <div class="blueprint-card-example">
+              <div class="blueprint-card-example__heading">
+                <span class="blueprint-sample-label">Article manager · Katalog wpisów</span>
+                <strong>Lista i edycja artykułów</strong>
+              </div>
+              <div class="blueprint-record-list-sample">
+                <div class="blueprint-record-list-sample__row"><div><strong>Przykładowy artykuł</strong><small>Wydarzenia · Opublikowany</small></div><span class="blueprint-record-list-sample__edit">✎ Edytuj</span></div>
+                <div class="blueprint-record-list-sample__row"><div><strong>Szkic komunikatu</strong><small>Komunikaty · Szkic</small></div><span class="blueprint-record-list-sample__add">＋ Nowy</span></div>
+              </div>
+              <details class="blueprint-code">
+                <summary>Kontener katalogu</summary>
+                <pre><code>&lt;div id="news-record-list"
+     data-component="news-record-list"
+     data-source="news"&gt;...&lt;/div&gt;
+&lt;button id="news-new-article"&gt;
+  Nowy artykuł
+&lt;/button&gt;</code></pre>
+              </details>
+              <p class="blueprint-guideline blueprint-guideline--catalog"><strong>Tryb dodawania i edycji</strong><br>Zieleń oznacza tworzenie nowego wpisu, a żółty akcent oznacza edycję istniejącego rekordu. Zapis edycji zachowuje identyfikator artykułu.</p>
+            </div>
+            <div class="blueprint-card-example">
+              <div class="blueprint-card-example__heading">
+                <span class="blueprint-sample-label">Content modules · Treść</span>
+                <strong>Modułowa struktura wpisu</strong>
+              </div>
+              <div class="blueprint-integration-grid" style="grid-template-columns:1fr">
+                <article>
+                  <strong>Moduł artykułu</strong>
+                  <p>Każdy moduł zawiera nagłówek i treść. Moduły można dodawać, usuwać oraz zmieniać ich kolejność. Zdjęcia i pliki pozostają osobnymi sekcjami artykułu.</p>
+                  <pre><code>{
+  "id": "block-001",
+  "heading": "Temat sekcji",
+  "body": "Treść sekcji..."
+}</code></pre>
+                </article>
+              </div>
+              <p class="blueprint-guideline blueprint-guideline--catalog"><strong>Automatyczny opis</strong><br>Jeśli administrator nie poda własnego opisu, system przygotuje go z pierwszego niepustego modułu treści i skróci do około 50 znaków.</p>
+            </div>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog">
+            <strong>Uruchom demonstracyjny edytor</strong>
+            <p>Formularz umożliwia lokalny podgląd zdjęcia głównego, galerii i załączników, zapis tekstowego szkicu w pamięci przeglądarki oraz symulację publikacji. Publiczny szablon artykułu ma osobny, opcjonalny kontener na listę plików do pobrania. Nie przesyła plików na serwer.</p>
+            <p><a class="news-featured__link" href="admin/news-editor.html">Otwórz edytor aktualności →</a></p>
+          </div>
+        </section>
+
+
+        <section class="blueprint-section" id="staff-components" aria-labelledby="staff-components-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-yellow">11 · Staff profiles</p>
+            <h2 id="staff-components-title">Karty pracowników</h2>
+            <p>Jeden komponent prezentuje zdjęcie, imię i nazwisko oraz opis. Kategoria rekordu decyduje o tym, do której sekcji strony „O szkole” karta zostanie przypisana. W sekcji dyrekcji dodatkowe pole rozróżnia dyrektora i wicedyrektora.</p>
+          </div>
+          <div class="staff-card-grid blueprint-staff-grid">
+            <article class="staff-card" data-staff-card data-staff-id="blueprint-staff-management" data-staff-category="management" data-accent="green">
+              <div class="staff-card__media">
+                <img class="staff-card__image" src="assets/images/staff/staff-placeholder-green.svg" alt="Ilustracyjny placeholder zdjęcia pracownika" loading="lazy" width="640" height="760">
+                <span class="staff-card__image-note">Zdjęcie zastępcze</span>
+              </div>
+              <div class="staff-card__body">
+                <span class="staff-card__label">Dane demonstracyjne</span>
+                <h3 class="staff-card__name">Anna Przykładowa</h3>
+                <span class="staff-card__position">Dyrektor · przykład</span>
+                <p class="staff-card__description">Przykładowy opis funkcji w strukturze szkoły. Wpis demonstracyjny, nie przedstawia rzeczywistego pracownika.</p>
+              </div>
+            </article>
+            <article class="staff-card" data-staff-card data-staff-id="blueprint-staff-teacher" data-staff-category="teachers" data-accent="red">
+              <div class="staff-card__media">
+                <img class="staff-card__image" src="assets/images/staff/staff-placeholder-red.svg" alt="Ilustracyjny placeholder zdjęcia nauczyciela" loading="lazy" width="640" height="760">
+                <span class="staff-card__image-note">Zdjęcie zastępcze</span>
+              </div>
+              <div class="staff-card__body">
+                <span class="staff-card__label">Dane demonstracyjne</span>
+                <h3 class="staff-card__name">Aleksandra Demonstracyjna</h3>
+                <p class="staff-card__description">Przykładowy opis nauczyciela. Można tu wpisać nauczane przedmioty lub dodatkowe informacje.</p>
+              </div>
+            </article>
+            <article class="staff-card" data-staff-card data-staff-id="blueprint-staff-manager" data-staff-category="trainingManager" data-accent="yellow">
+              <div class="staff-card__media">
+                <img class="staff-card__image" src="assets/images/staff/staff-placeholder-yellow.svg" alt="Ilustracyjny placeholder zdjęcia kierownika szkolenia" loading="lazy" width="640" height="760">
+                <span class="staff-card__image-note">Zdjęcie zastępcze</span>
+              </div>
+              <div class="staff-card__body">
+                <span class="staff-card__label staff-card__label--partial">Informacje częściowe</span>
+                <h3 class="staff-card__name">Barbara Szymczak</h3>
+                <p class="staff-card__description">Opis i fotografia do uzupełnienia. Nazwisko przekazano w założeniach projektu.</p>
+              </div>
+            </article>
+          </div>
+          <details class="blueprint-code">
+            <summary>Przykład HTML karty pracownika</summary>
+            <pre><code>&lt;article class="staff-card"
+         data-staff-card
+         data-staff-id="staff-001"
+         data-staff-category="teachers"&gt;
+  &lt;div class="staff-card__media"&gt;
+    &lt;img class="staff-card__image"
+         src="/assets/images/staff/photo.webp"
+         alt="Zdjęcie: Imię Nazwisko"&gt;
+  &lt;/div&gt;
+  &lt;div class="staff-card__body"&gt;
+    &lt;h3 class="staff-card__name"&gt;Imię Nazwisko&lt;/h3&gt;
+    &lt;p class="staff-card__description"&gt;Opis pracownika.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+          </details>
+          <div class="blueprint-guideline blueprint-guideline--catalog">
+            <strong>Jedna karta, trzy kategorie</strong>
+            <p>Wartości <code>management</code>, <code>teachers</code> i <code>trainingManager</code> określają sekcję docelową. Ten sam formularz administracyjny może dodawać i edytować wszystkie trzy rodzaje wpisów.</p>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="admin-staff-editor" aria-labelledby="admin-staff-editor-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-red">12 · Staff management</p>
+            <h2 id="admin-staff-editor-title">Edytor kart pracowników</h2>
+            <p>Uniwersalny formularz zarządza dyrekcją, gronem pedagogicznym i kierownikiem szkolenia praktycznego. Zdjęcia, opis i kategorię można zmieniać bez tworzenia osobnego formularza dla każdej sekcji.</p>
+          </div>
+          <div class="blueprint-integration-grid">
+            <article>
+              <strong>Pola rekordu</strong>
+              <p>Imię, nazwisko, kategoria, opis i opcjonalne zdjęcie. Dla kategorii „Dyrekcja” wymagany jest dodatkowy wybór: dyrektor lub wicedyrektor. Identyfikator i znaczniki czasu są zarządzane przez skrypt.</p>
+              <pre><code>{
+  "id": "staff-001",
+  "firstName": "Imię",
+  "lastName": "Nazwisko",
+  "category": "management",
+  "managementRole": "director",
+  "description": "Opis pracownika",
+  "photo": "/assets/images/staff/photo.webp"
+}</code></pre>
+            </article>
+            <article>
+              <strong>Kontenery integracyjne</strong>
+              <p>Lista administracyjna i publiczne grupy kart mają stabilne identyfikatory.</p>
+              <pre><code>#staff-record-list
+#staff-editor-form
+#staff-management-list
+#staff-teachers-list
+#staff-training-manager-list</code></pre>
+            </article>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog">
+            <strong>Uruchom demonstracyjny edytor</strong>
+            <p>Można dodawać, edytować, przenosić między kategoriami i usuwać karty. Formularz pokazuje licznik znaków opisu, zmienia ikonę zależnie od trybu, a po udanym zapisie wyświetla powiadomienie. Zmiany zapisują się w localStorage tej przeglądarki i są widoczne na podstronie „O szkole” w tym samym profilu przeglądarki.</p>
+            <p><a class="news-featured__link" href="admin/staff-editor.html">Otwórz edytor kart pracowników →</a></p>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="projects-components" aria-labelledby="projects-components-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-yellow">13 · Projects and partners</p>
+            <h2 id="projects-components-title">Projekty i partnerzy</h2>
+            <p>Wspólny wzorzec karty projektu oraz tekstowej lub graficznej karty partnera. Kategorie wskazują typ projektu, a status opisuje etap realizacji.</p>
+          </div>
+          <div class="blueprint-content-card-grid">
+            <div class="blueprint-card-example">
+              <div class="blueprint-card-example__heading"><span class="blueprint-sample-label">Project card · Przykład</span><strong>Karta projektu</strong></div>
+              <article class="project-card" data-project-card data-project-id="blueprint-project-example">
+                <div class="project-card__media"><img src="assets/images/school/students-computer-lab-01.webp" alt="Uczniowie podczas zajęć w pracowni informatycznej" loading="lazy" width="1600" height="900"></div>
+                <div class="project-card__body">
+                  <div class="project-card__meta"><span class="project-card__category" data-accent="red">Projekty uczniowskie</span><span class="project-card__status" data-status="demo">Przykład</span></div>
+                  <h3 class="project-card__title">Przykładowa inicjatywa uczniowska</h3>
+                  <p class="project-card__description">Krótki opis projektu wyświetlany na karcie. Dane są demonstracyjne i zostaną zastąpione zweryfikowaną treścią.</p>
+                  <a class="project-card__link" href="projects.html">Zobacz projekty <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+              <details class="blueprint-code"><summary>Przykład HTML karty projektu</summary><pre><code>&lt;article class="project-card"
+         data-project-card
+         data-project-id="project-001"
+         data-project-category="student"&gt;
+  &lt;div class="project-card__media"&gt;
+    &lt;img src="assets/images/project.webp" alt="Opis zdjęcia"&gt;
+  &lt;/div&gt;
+  &lt;div class="project-card__body"&gt;
+    &lt;h3 class="project-card__title"&gt;Nazwa projektu&lt;/h3&gt;
+    &lt;p class="project-card__description"&gt;Krótki opis.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre></details>
+            </div>
+            <div class="blueprint-card-example">
+              <div class="blueprint-card-example__heading"><span class="blueprint-sample-label">Partner card · Przykład</span><strong>Karta partnera</strong></div>
+              <article class="projects-partner-card"><span class="projects-partner-card__name">Przykładowa nazwa partnera</span><span class="projects-partner-card__status">Do weryfikacji</span></article>
+              <details class="blueprint-code"><summary>Przykład HTML karty partnera</summary><pre><code>&lt;article class="projects-partner-card"
+         data-partner-id="partner-001"&gt;
+  &lt;span class="projects-partner-card__name"&gt;
+    Nazwa partnera
+  &lt;/span&gt;
+  &lt;span class="projects-partner-card__status"&gt;
+    Do weryfikacji
+  &lt;/span&gt;
+&lt;/article&gt;</code></pre></details>
+            </div>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog">
+            <strong>Źródło i status danych partnerów</strong>
+            <p>Wstępny katalog przedsiębiorstw pochodzi z listy na dotychczasowej witrynie. Każdy wpis ma status <code>review</code> (do weryfikacji). Dopiero po potwierdzeniu aktualności współpracy można ustawić <code>verified</code>. Brak logotypu nie blokuje wyświetlenia partnera — w takim przypadku pokazujemy nazwę tekstową.</p>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog">
+            <strong>Trzy typy prezentacji projektów</strong>
+            <p><code>school</code> — projekty szkolne: zwarty katalog inicjatyw i przypisana do nich dokumentacja. <code>student</code> — projekty uczniowskie: karty portfolio z okresem, zespołem, działaniami i osiągnięciami. <code>erasmus</code> — mobilności: osobny panel miejsca i programu, grupy zawodowe, chronologiczny dziennik relacji, galeria, dokumenty i informacja o finansowaniu.</p>
+            <p>Typ projektu steruje wariantem prezentacji publicznej oraz widocznością odpowiednich pól w jednym formularzu administracyjnym. Pole <code>category</code> przyjmuje wartości <code>school</code>, <code>student</code> lub <code>erasmus</code>. Starsza wartość <code>eu</code> jest migrowana do <code>erasmus</code>.</p>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="admin-project-editor" aria-labelledby="admin-project-editor-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-red">14 · Project management</p>
+            <h2 id="admin-project-editor-title">Edytor projektów i partnerów</h2>
+            <p>Jeden panel ma zakładki projektów i partnerów. Formularz projektu pokazuje dodatkowe pola zależnie od typu: szkolny, uczniowski lub Erasmus+. Projekt może być powiązany z wieloma partnerami.</p>
+          </div>
+          <div class="blueprint-integration-grid">
+            <article>
+              <strong>Rekord projektu</strong>
+              <p>Tytuł, kategoria, status, krótki opis, pełny opis, zdjęcie główne, partnerzy i opcjonalny link zewnętrzny.</p>
+              <pre><code>{
+  "id": "project-001",
+  "slug": "nazwa-projektu",
+  "title": "Nazwa projektu",
+  "category": "erasmus",
+  "status": "review",
+  "summary": "Krótki opis",
+  "description": "Pełny opis projektu",
+  "coverImage": null,
+  "gallery": [],
+  "attachments": [],
+  "schoolDetails": {},
+  "studentDetails": {},
+  "erasmusDetails": { "journal": [] },
+  "partnerIds": [],
+  "externalLink": ""
+}</code></pre>
+            </article>
+            <article>
+              <strong>Rekord partnera</strong>
+              <p>Nazwa, opcjonalna strona, notatka, logotyp i status weryfikacji. Pole statusu zapobiega traktowaniu historycznej listy jako automatycznego potwierdzenia aktualnej współpracy.</p>
+              <pre><code>{
+  "id": "partner-001",
+  "name": "Nazwa partnera",
+  "website": "",
+  "note": "Notatka",
+  "logo": "",
+  "verificationStatus": "review"
+}</code></pre>
+            </article>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog">
+            <strong>Uruchom demonstracyjny edytor</strong>
+            <p>Edytor umożliwia dodawanie, edycję i usuwanie projektów oraz partnerów, filtrowanie katalogów, przypisywanie partnerów, dodawanie galerii i załączników oraz budowanie dziennika mobilności. Formularz ma sekcje warunkowe dla trzech typów projektów. Zmiany zapisują się w <code>localStorage</code> tej przeglądarki.</p>
+            <p><a class="news-featured__link" href="admin/project-editor.html">Otwórz edytor projektów i partnerów →</a></p>
+          </div>
+        </section>
+
+
+        <section class="blueprint-section" id="directions-components" aria-labelledby="directions-components-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-yellow">15 · Education directions</p>
+            <h2 id="directions-components-title">Karty kierunków kształcenia</h2>
+            <p>Jeden komponent karty jest wykorzystywany dla Technikum oraz Branżowej Szkoły I stopnia. Poziom szkoły, status weryfikacji i szczegóły pochodzą z rekordu danych.</p>
+          </div>
+          <div class="blueprint-content-card-grid">
+            <div class="blueprint-card-example">
+              <div class="blueprint-card-example__heading"><span class="blueprint-sample-label">Direction card · Przykład</span><strong>Karta kierunku</strong></div>
+              <article class="direction-card" data-direction-item data-direction-id="blueprint-direction-example" data-level="technikum">
+                <div class="direction-card__top">
+                  <span class="direction-card__code" aria-hidden="true">IT</span>
+                  <div class="direction-card__badges"><span class="direction-card__level">Technikum</span><span class="direction-card__verification">Przykład</span></div>
+                </div>
+                <h3 class="direction-card__title">Przykładowy kierunek</h3>
+                <p class="direction-card__summary">Krótki opis kierunku pojawi się tutaj po uzupełnieniu i potwierdzeniu informacji.</p>
+                <div class="direction-card__recruitment"><span class="direction-card__recruitment-label">Próg z poprzedniej rekrutacji</span><strong class="direction-card__recruitment-points">82 pkt</strong><span class="direction-card__recruitment-year">Rok rekrutacji: przykład</span></div>
+                <button class="direction-card__toggle" type="button" aria-expanded="false" aria-controls="blueprint-direction-details">Szczegóły kierunku</button>
+                <div class="direction-card__details" id="blueprint-direction-details" hidden><p class="direction-card__details-empty">Tutaj pojawią się zatwierdzone informacje o kierunku.</p></div>
+              </article>
+              <details class="blueprint-code"><summary>Przykładowy HTML</summary><pre><code>&lt;article class="direction-card"
+         data-direction-item
+         data-direction-id="direction-001"
+         data-level="technikum"&gt;
+  &lt;h3 class="direction-card__title"&gt;
+    Nazwa kierunku
+  &lt;/h3&gt;
+  &lt;p class="direction-card__summary"&gt;
+    Krótki opis kierunku.
+  &lt;/p&gt;
+  &lt;button class="direction-card__toggle"
+          aria-expanded="false"&gt;
+    Szczegóły kierunku
+  &lt;/button&gt;
+&lt;/article&gt;</code></pre></details>
+            </div>
+            <div class="blueprint-card-example">
+              <div class="blueprint-card-example__heading"><span class="blueprint-sample-label">Directory layout · Przykład</span><strong>Podział na poziomy szkoły</strong></div>
+              <div class="direction-level-heading">
+                <div><span class="direction-level-heading__number">01</span><div><p class="eyebrow eyebrow--accent-green">Kształcenie techniczne</p><h2>Technikum</h2></div></div>
+              </div>
+              <div class="direction-level-heading">
+                <div><span class="direction-level-heading__number direction-level-heading__number--red">02</span><div><p class="eyebrow eyebrow--accent-red">Kształcenie branżowe</p><h2>Branżowa Szkoła I stopnia</h2></div></div>
+              </div>
+              <p class="blueprint-guideline">Sekcje są renderowane oddzielnie, ale korzystają z jednego źródła danych i wspólnego komponentu karty.</p>
+            </div>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog">
+            <strong>Ważne: status weryfikacji</strong>
+            <p>Wstępne nazwy kierunków zostały przeniesione z inwentaryzacji i mają status <code>review</code>. Nie są zatwierdzoną ofertą rekrutacyjną. Opisy, kwalifikacje, obszary nauki i ścieżki zawodowe pozostają puste do czasu otrzymania zweryfikowanych informacji. W panelu można zmienić status na <code>verified</code> dopiero po sprawdzeniu danych.</p>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="admin-directions-editor" aria-labelledby="admin-directions-editor-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-red">16 · Direction management</p>
+            <h2 id="admin-directions-editor-title">Edytor kierunków</h2>
+            <p>Jeden formularz służy do dodawania i edycji kierunków obu typów szkół. Pola na kwalifikacje, obszary nauki i ścieżki zawodowe są opcjonalne i powinny zawierać tylko potwierdzone informacje. Można również podać historyczny próg punktowy wraz z rokiem rekrutacji.</p>
+          </div>
+          <div class="blueprint-integration-grid">
+            <article><strong>Rekord kierunku</strong><p>Identyfikator, slug, nazwa, poziom szkoły, skrót na karcie, opis i listy szczegółów.</p><pre><code>{
+  "id": "direction-001",
+  "slug": "technik-informatyk",
+  "name": "Nazwa kierunku",
+  "level": "technikum",
+  "code": "IT",
+  "recruitmentPoints": null,
+  "recruitmentYear": "",
+  "summary": "",
+  "description": "",
+  "qualifications": [],
+  "learningAreas": [],
+  "careerPaths": [],
+  "verificationStatus": "review",
+  "visible": true
+}</code></pre></article>
+            <article><strong>Poziomy, statusy i progi</strong><p><code>technikum</code> — Technikum; <code>vocational</code> — Branżowa Szkoła I stopnia. Status <code>review</code> oznacza, że wpis czeka na weryfikację, a <code>verified</code> potwierdza sprawdzenie danych. Flaga <code>visible</code> pozwala ukryć wpis bez usuwania go z panelu.</p><p><code>recruitmentPoints</code> przechowuje historyczny próg punktowy, a <code>recruitmentYear</code> określa rok rekrutacji. Publiczna karta pokazuje próg, gdy oba pola są uzupełnione. Przy statusie <code>review</code> próg jest wyświetlany z etykietą „do weryfikacji”; po sprawdzeniu można zmienić status na <code>verified</code>.</p><p><a class="news-featured__link" href="admin/directions-editor.html">Otwórz edytor kierunków →</a></p></article>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog"><strong>Przechowywanie w prototypie</strong><p>Edytor korzysta z klucza <code>zst.directions.v1</code> w <code>localStorage</code>. Strona publiczna i panel odczytują ten sam katalog, gdy są otwarte pod tym samym originem. W przyszłości lokalny magazyn zastąpi API Node.js. <a class="news-featured__link" href="admin/index.html">Przejdź do głównego panelu administracyjnego →</a></p></div>
+        </section>
+
+        <section class="blueprint-section" id="home-news-data" aria-labelledby="home-news-data-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-yellow">17 · Homepage content</p>
+            <h2 id="home-news-data-title">Wyróżniona aktualność i dwa najnowsze wpisy</h2>
+            <p>Strona główna pobiera opublikowane rekordy z jednego magazynu. Najpierw pokazuje oznaczony wpis wyróżniony, a obok dwa najnowsze pozostałe artykuły. Wyróżniony wpis jest wykluczany z listy najnowszych, więc nie pojawia się dwa razy.</p>
+          </div>
+          <div class="blueprint-integration-grid">
+            <article><strong>Stałe kontenery</strong><p><code>#home-featured-news</code> otrzymuje jedną kartę wyróżnioną, a <code>#home-latest-news</code> maksymalnie dwie karty najnowszych artykułów. Gdy nie ma jawnie wyróżnionego wpisu, pierwszym wyróżnionym zostaje najnowszy opublikowany artykuł.</p><pre><code>&lt;div id="home-featured-news"&gt;&lt;/div&gt;
+&lt;div id="home-latest-news"&gt;&lt;/div&gt;</code></pre></article>
+            <article><strong>Publikowanie z edytora</strong><p>Checkbox „Wyróżnij na stronie głównej” zapisuje pole <code>featured</code>. W danym momencie tylko jeden wpis może być jawnie wyróżniony. Publikacja lokalna aktualizuje stronę główną i archiwum w tej samej przeglądarce.</p><p><a class="news-featured__link" href="admin/news-editor.html">Otwórz edytor aktualności →</a></p></article>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="admin-documents-editor" aria-labelledby="admin-documents-editor-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-green">18 · Document management</p>
+            <h2 id="admin-documents-editor-title">Edytor biblioteki dokumentów</h2>
+            <p>Jedna pozycja dokumentu może wskazywać albo lokalny plik przesłany przez administratora, albo zewnętrzny adres URL. Nie zapisujemy dwóch źródeł dla jednego rekordu.</p>
+          </div>
+          <div class="blueprint-integration-grid">
+            <article><strong>Źródło: plik</strong><p>W prototypie plik binarny trafia do IndexedDB. Metadane, takie jak nazwa, rozmiar, kategoria i identyfikator pliku, są przechowywane oddzielnie w <code>localStorage</code>.</p><pre><code>{
+  "id": "document-example",
+  "title": "Przykładowy dokument",
+  "category": "school",
+  "sourceType": "file",
+  "fileId": "document-example",
+  "fileName": "dokument.pdf"
+}</code></pre></article>
+            <article><strong>Źródło: link</strong><p>Rekord przechowuje adres URL rozpoczynający się od <code>http://</code> lub <code>https://</code>. Link otwiera się w nowej karcie z atrybutami ochronnymi. Wybór źródła jest rozłączny: plik albo link.</p><pre><code>{
+  "id": "document-link-example",
+  "title": "Zewnętrzny dokument",
+  "category": "school",
+  "sourceType": "link",
+  "externalUrl": "https://example.com/dokument.pdf"
+}</code></pre><p><a class="news-featured__link" href="admin/documents-editor.html">Otwórz edytor dokumentów →</a></p></article>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog"><strong>Przechowywanie prototypowe</strong><p>Metadane używają klucza <code>zst.documents.v1</code> w <code>localStorage</code>, a pliki są zapisane w bazie IndexedDB <code>zst-document-files-v1</code>. Limit pojedynczego pliku w prototypie wynosi 25 MB. Przyszły backend powinien weryfikować typ, rozmiar, uprawnienia i nazwę pliku po stronie serwera.</p></div>
+        </section>
+
+        <section class="blueprint-section" id="admin-dashboard" aria-labelledby="admin-dashboard-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-green">19 · Administration overview</p>
+            <h2 id="admin-dashboard-title">Główny panel administracyjny</h2>
+            <p>Jedno miejsce z odnośnikami do gotowych edytorów i modułów, które dopiero zaprojektujemy.</p>
+          </div>
+          <div class="blueprint-integration-grid">
+            <article><strong>Dostępne edytory</strong><p>Aktualności, pracownicy, projekty i partnerzy oraz kierunki kształcenia. Panel główny odczytuje także liczbę rekordów zapisanych w lokalnych magazynach demonstracyjnych.</p><p><a class="news-featured__link" href="admin/index.html">Otwórz panel główny →</a></p></article>
+            <article><strong>Wspólny styl ikon</strong><p>Kontenery ikon nagłówków edytorów korzystają ze wspólnych reguł w <code>admin.css</code>. Ikony dodawania i edycji mają jednakowy kolor i tło; różni je tylko symbol. Akcje destrukcyjne zachowują semantyczne oznaczenie ostrzegawcze.</p></article>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="student-hub-components" aria-labelledby="student-hub-components-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-green">Nowe podstrony · Dla ucznia</p>
+            <h2 id="student-hub-components-title">Strefa ucznia i biblioteka</h2>
+            <p>Strona „Dla ucznia” jest hubem skrótów do centralnej biblioteki dokumentów, biblioteki szkolnej, wsparcia i informacji organizacyjnych. Sama biblioteka ma osobną, spokojną podstronę bez strumienia aktualności.</p>
+          </div>
+          <div class="blueprint-component-grid">
+            <a class="student-resource-card" data-accent="green" href="documents.html?category=students"><span class="student-resource-card__icon" aria-hidden="true">▤</span><span class="student-resource-card__title">Skrót do dokumentów</span><span class="student-resource-card__description">Link do centralnej biblioteki z aktywnym filtrem kategorii.</span><span class="student-resource-card__link">Otwórz <b aria-hidden="true">→</b></span></a>
+            <article class="student-support-card"><span class="student-support-card__icon" aria-hidden="true">＋</span><div class="student-support-card__body"><p class="eyebrow">Wsparcie w szkole</p><h3>Osoba wspierająca</h3><p class="student-support-card__location">Rola i lokalizacja</p><p class="student-support-card__description">Krótka informacja kontaktowa z widocznym statusem weryfikacji.</p></div><span class="student-review-label">Do potwierdzenia</span></article>
+            <article class="library-resource-card"><span class="library-resource-card__number">01</span><span class="library-resource-card__category">Czytelnictwo</span><h3>Zasób biblioteczny</h3><p>Karta materiału z krótkim opisem i odnośnikiem zewnętrznym.</p><span class="library-resource-card__note">Do migracji / weryfikacji</span><a class="library-resource-card__link" href="biblioteka.html">Zobacz bibliotekę ↗</a></article>
+          </div>
+          <h3 class="blueprint-subheading">Karta członka samorządu</h3>
+          <div class="blueprint-component-grid blueprint-component-grid--single">
+            <article class="staff-card" data-accent="yellow" style="max-width: 290px">
+              <div class="staff-card__media"><img class="staff-card__image" src="assets/images/staff/staff-placeholder-yellow.svg" alt="Przykładowe zdjęcie zastępcze członka samorządu"><span class="staff-card__image-note">Zdjęcie zastępcze</span></div>
+              <div class="staff-card__body"><span class="staff-card__label staff-card__label--partial">Dane do uzupełnienia</span><h3 class="staff-card__name">Imię i nazwisko</h3><span class="staff-card__position">Przewodniczący / przewodnicząca</span><p class="staff-card__description">Krótki opis roli, działań lub zakresu odpowiedzialności.</p></div>
+            </article>
+          </div>
+          <details class="blueprint-code"><summary>Przykład kontenera kart samorządu</summary><pre><code>&lt;div class="staff-card-grid student-council-grid"
+     id="student-council-list"
+     data-source="student-council"&gt;
+  &lt;!-- Cards are rendered from the student council data store. --&gt;
+&lt;/div&gt;</code></pre></details>
+          <details class="blueprint-code"><summary>Przykład linku do filtrowanej kategorii dokumentów</summary><pre><code>&lt;a href="documents.html?category=students"&gt;
+  Podręczniki i plany lekcji
+&lt;/a&gt;</code></pre></details>
+          <p>Wartości takie jak godziny otwarcia biblioteki, dokładna lokalizacja i kontakty nie są domyślane — pozostają oznaczone jako „Do uzupełnienia”, dopóki szkoła ich nie potwierdzi.</p>
+        </section>
+
+        <section class="blueprint-section" id="admin-student-library" aria-labelledby="admin-student-library-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-yellow">Administracja</p>
+            <h2 id="admin-student-library-title">Edytory strefy ucznia i biblioteki</h2>
+            <p>Dwa lekkie edytory utrzymują informacje organizacyjne w lokalnym magazynie prototypu. W przyszłości ich metody odczytu i zapisu zostaną zastąpione API Node.js.</p>
+          </div>
+          <div class="blueprint-example-row">
+            <a class="button button--primary" href="admin/student-content-editor.html">Edytor informacji dla ucznia →</a>
+            <a class="button button--secondary" href="admin/library-editor.html">Edytor biblioteki →</a>
+          </div>
+          <ul class="blueprint-notes-list">
+            <li>Samorząd: kafelki w tym samym stylu co grono pedagogiczne — zdjęcie, imię i nazwisko, funkcja oraz opis. Edytor umożliwia dodawanie, edycję, usuwanie i optymalizację zdjęć.</li>
+            <li>Wsparcie: rola, osoba, lokalizacja oraz opis; dane ze starej witryny wymagają potwierdzenia.</li>
+            <li>Biblioteka: wprowadzenie, godziny, lokalizacja, kontakt i zasoby zewnętrzne.</li>
+            <li>Zmiany są współdzielone przez stronę publiczną i edytor w tym samym profilu przeglądarki.</li>
+            <li>Formularz samorządu korzysta ze wspólnego komponentu uploadu `.admin-upload`: duży, klikalny obszar „Wybierz zdjęcie”, ukryta dostępna kontrolka pliku, dynamiczna nazwa wybranego pliku i podgląd fotografii.</li>
+            <li>W formularzach strefy ucznia pola tekstowe mają większą wysokość i padding; opisy są wygodne do pisania, a rekordy wsparcia na telefonie układają się pionowo.</li>
+          </ul>
+          <details class="blueprint-code"><summary>Przykład pola wyboru zdjęcia w panelu strefy ucznia</summary><pre><code>&lt;label class="admin-upload admin-upload--compact"
+       for="council-photo-input"&gt;
+  &lt;input class="visually-hidden"
+         id="council-photo-input"
+         type="file"
+         accept="image/jpeg,image/png,image/webp,image/avif"&gt;
+  &lt;span class="admin-upload__icon" aria-hidden="true"&gt;▧&lt;/span&gt;
+  &lt;strong&gt;Wybierz zdjęcie członka samorządu&lt;/strong&gt;
+  &lt;span&gt;JPG, PNG, WEBP lub AVIF&lt;/span&gt;
+  &lt;span class="admin-upload__button"&gt;Wybierz plik&lt;/span&gt;
+&lt;/label&gt;</code></pre></details>
+        </section>
+
+        <section class="blueprint-section" id="contact-components" aria-labelledby="contact-components-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-red">20 · Contact form and inbox</p>
+            <h2 id="contact-components-title">Kontakt i zgłoszenia</h2>
+            <p>Publiczna strona kontaktowa zawiera wyłącznie dane kontaktowe szkoły i formularz. Wiadomości w prototypie są zapisywane lokalnie i dostępne w demonstracyjnej skrzynce panelu.</p>
+          </div>
+          <div class="blueprint-integration-grid">
+            <article>
+              <strong>Publiczny formularz</strong>
+              <p>Pola obejmują imię, e-mail, tytuł, wiadomość oraz wymagane potwierdzenie zapoznania się z polityką prywatności i klauzulą informacyjną. Tytuł i wiadomość są wymagane; imię i e-mail pozostają opcjonalne zgodnie z obecnym układem formularza szkoły.</p>
+              <p><a class="news-featured__link" href="contact.html">Otwórz stronę Kontakt →</a></p>
+            </article>
+            <article>
+              <strong>Skrzynka panelu</strong>
+              <p>Wiadomości otrzymują status nowa, przeczytana lub zarchiwizowana. Administrator może otworzyć wiadomość, oznaczyć status, zarchiwizować ją albo usunąć. Gdy nadawca podał e-mail, można otworzyć program pocztowy za pomocą odnośnika mailto.</p>
+              <p><a class="news-featured__link" href="admin/contact-inbox.html">Otwórz skrzynkę zgłoszeń →</a></p>
+            </article>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog">
+            <strong>Ograniczenie prototypu</strong>
+            <p>Formularz zapisuje dane wyłącznie w <code>localStorage</code> pod kluczem <code>zst.contact.submissions.v1</code>. Nie wysyła wiadomości do szkoły ani nie uruchamia powiadomień e-mail. W docelowym wdrożeniu zapis, walidacja, ochrona antyspamowa, kontrola dostępu i retencja danych muszą zostać przeniesione na backend oraz zatwierdzone przez szkołę.</p>
+          </div>
+        </section>
+
+        <section class="blueprint-section" id="integration" aria-labelledby="integration-title">
+          <div class="blueprint-section__heading">
+            <p class="eyebrow eyebrow--accent-gray">21 · Frontend integration</p>
+            <h2 id="integration-title">Identyfikatory i dane</h2>
+            <p>Stabilne kontenery otrzymują pojedyncze identyfikatory. Elementy powtarzalne korzystają z klas i atrybutów danych.</p>
+          </div>
+          <div class="blueprint-integration-grid">
+            <article>
+              <strong>Kontener danych</strong>
+              <p>Jeden identyfikator dla miejsca, w którym JS może wyrenderować dowolną liczbę rekordów.</p>
+              <pre><code>&lt;div id="home-news-list"
+     data-component="news-list"
+     data-source="news"&gt;
+&lt;/div&gt;</code></pre>
+            </article>
+            <article>
+              <strong>Powtarzalny rekord</strong>
+              <p>Nie powielamy ID na każdej karcie. Do selekcji służy klasa lub atrybut data.</p>
+              <pre><code>&lt;article class="news-card"
+         data-news-item
+         data-news-id="example-001"&gt;
+&lt;/article&gt;</code></pre>
+            </article>
+          </div>
+          <div class="blueprint-guideline blueprint-guideline--catalog">
+            <strong>Blueprint jest dokumentacją rozwijaną na bieżąco</strong>
+            <p>W katalogu są już wzorce kart aktualności, dokumentów, pracowników (ze zdjęciem i opisem), projektów, galerii zdjęć, formularzy, tabel i nawigacji. W miarę pracy nad właściwymi podstronami będziemy dopisywać kolejne warianty i sprawdzać je w realnym kontekście.</p>
+          </div>
+          <div class="blueprint-guideline">
+            <strong>Ważne</strong>
+            <p>Wartości takie jak <code>example-001</code> są identyfikatorami demonstracyjnymi. Docelowy format danych ustalimy dopiero podczas projektowania backendu.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main">
+      <div class="site-footer__identity">
+        <a class="brand brand--footer" href="index.html">
+          <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+        </a>
+        <p>Wewnętrzna dokumentacja komponentów prototypu.</p>
+      </div>
+      <div class="site-footer__links">
+        <div><h2 class="site-footer__heading">Projekt</h2><a href="index.html">Strona główna</a><a href="news.html">Aktualności</a><a href="o-szkole.html">O szkole</a><a href="projects.html">Projekty i partnerzy</a><a href="documents.html">Dokumenty</a><a href="kierunki.html">Kierunki kształcenia</a></div>
+        <div><h2 class="site-footer__heading">Blueprint</h2><a href="#colors">Kolory</a><a href="#cards">Komponenty</a><a href="#integration">Integracja</a></div>
+      <div data-server-footer-socials></div></div>
+    </div>
+    <div class="site-footer__bottom"><div class="container site-footer__bottom-inner"><span>Blueprint · ZST website prototype</span><span>Strona narzędziowa — nie jest elementem publicznej witryny.</span></div></div>
+  </footer>
+</body>
+</html>

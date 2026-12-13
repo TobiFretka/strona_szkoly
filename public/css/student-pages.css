@@ -1,0 +1,125 @@
+/* Student hub and library public page components. */
+.student-links-section { padding-top: 3.2rem; }
+.student-resource-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.student-resource-card { --student-accent: var(--color-brand-500); display: flex; min-width: 0; min-height: 238px; flex-direction: column; border: 1px solid var(--color-border); border-top: 4px solid var(--student-accent); border-radius: var(--radius-lg); background: #fff; padding: 1.25rem; color: inherit; transition: transform var(--transition-fast), border-color var(--transition-fast); }
+.student-resource-card:hover { transform: translateY(-2px); border-color: var(--student-accent); }
+.student-resource-card[data-accent="yellow"] { --student-accent: var(--color-logo-yellow); }
+.student-resource-card[data-accent="red"] { --student-accent: var(--color-logo-red); }
+.student-resource-card[data-accent="gray"] { --student-accent: var(--color-logo-gray); }
+.student-resource-card__icon { display: grid; width: 46px; height: 46px; place-items: center; border-radius: var(--radius-md); background: var(--color-brand-100); color: var(--color-brand-900); font-size: 1.45rem; font-weight: 800; }
+.student-resource-card[data-accent="yellow"] .student-resource-card__icon, .student-resource-card__icon--yellow { background: #fffbd1; color: #665500; }
+.student-resource-card[data-accent="red"] .student-resource-card__icon, .student-resource-card__icon--red { background: #fff0f2; color: #a3182c; }
+.student-resource-card[data-accent="gray"] .student-resource-card__icon { background: #efefee; color: #545454; }
+.student-resource-card__title { margin-top: 1.1rem; font-size: 1.03rem; }
+.student-resource-card__description { margin-top: 0.4rem; color: var(--color-muted); font-size: 0.8rem; line-height: 1.55; }
+.student-resource-card__link { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: auto; padding-top: 1.1rem; color: var(--color-brand-800); font-size: 0.77rem; font-weight: 800; }
+.student-two-column { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.student-council-section { background: #f5f8ef; }
+.student-council-card, .library-info-card { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; padding: clamp(1.2rem, 2.5vw, 1.7rem); }
+.student-section-card__heading, .library-info-card__heading { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem; }
+.student-section-card__heading h3, .library-info-card__heading h3 { margin-top: 0.1rem; font-size: 1.15rem; }
+.student-section-card__heading p { color: var(--color-muted); font-size: 0.76rem; }
+.student-person-list { display: grid; }
+.student-person-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--color-border); padding: 0.78rem 0; }
+.student-person-row:last-child { border-bottom: 0; }
+.student-person-row__name { color: var(--color-ink); font-size: 0.86rem; }
+.student-person-row__role { color: var(--color-muted); font-size: 0.75rem; text-align: right; }
+.student-card-footnote, .student-source-note { margin-top: 0.9rem; color: var(--color-muted); font-size: 0.72rem; }
+.student-info-note { display: grid; gap: 0.25rem; margin-top: 1.4rem; border-left: 4px solid var(--color-brand-500); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--color-brand-050); padding: 0.85rem 1rem; }
+.student-info-note strong { color: var(--color-brand-900); font-size: 0.78rem; }
+.student-info-note span { color: var(--color-muted); font-size: 0.75rem; }
+.student-info-note--warning { border-left-color: var(--color-logo-yellow); background: #fffbea; }
+.student-info-note--warning strong { color: #665500; }
+.student-support-section { background: #fff; }
+.student-support-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.student-support-card { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: start; gap: 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; padding: 1.25rem; }
+.student-support-card__icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: var(--radius-md); background: #fff0f2; color: var(--color-logo-red); font-size: 1.4rem; font-weight: 800; }
+.student-support-card__body { min-width: 0; }
+.student-support-card__body h3 { margin-top: 0.25rem; font-size: 1.05rem; }
+.student-support-card__location { margin-top: 0.35rem; color: var(--color-brand-800); font-size: 0.77rem; font-weight: 750; }
+.student-support-card__description { margin-top: 0.5rem; color: var(--color-muted); font-size: 0.75rem; line-height: 1.55; }
+.student-review-label { grid-column: 2; width: fit-content; border-radius: var(--radius-pill); background: #fff4bf; padding: 0.24rem 0.55rem; color: #665500; font-size: 0.64rem; font-weight: 800; }
+.student-guidance-section { background: #f5f8ef; }
+.student-guidance-panel { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: start; gap: 1.5rem; border: 1px solid var(--color-brand-200); border-radius: var(--radius-xl); background: #fff; padding: clamp(1.5rem, 3vw, 2.5rem); }
+.student-guidance-panel__mark { display: grid; width: 76px; height: 76px; place-items: center; border-radius: var(--radius-lg); background: var(--color-brand-100); color: var(--color-brand-900); font-size: 2rem; font-weight: 850; }
+.student-guidance-panel h2 { margin-top: 0.35rem; }
+.student-guidance-panel p:not(.eyebrow) { max-width: 65ch; margin-top: 0.7rem; color: var(--color-muted); }
+.student-guidance-panel .button { margin-top: 1.2rem; }
+.student-route-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.student-route { display: grid; grid-template-columns: 56px minmax(0, 1fr) 18px; align-items: center; gap: 0.8rem; min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; padding: 0.9rem; transition: border-color var(--transition-fast), background var(--transition-fast); }
+.student-route:hover { border-color: var(--color-brand-400); background: var(--color-brand-050); }
+.student-route strong { display: grid; min-height: 38px; place-items: center; border-radius: var(--radius-sm); background: var(--color-brand-100); color: var(--color-brand-900); font-size: 0.9rem; }
+.student-route span { color: var(--color-text); font-size: 0.75rem; line-height: 1.45; }
+.student-route b { color: var(--color-brand-800); }
+
+/* Library page */
+.library-info-grid { display: grid; grid-template-columns: 1.1fr 0.9fr 1fr; gap: 1rem; }
+.library-info-card { min-height: 250px; }
+.library-info-card__icon { display: grid; width: 45px; height: 45px; flex: 0 0 auto; place-items: center; border-radius: var(--radius-md); background: var(--color-brand-100); color: var(--color-brand-900); font-size: 1.45rem; font-weight: 800; }
+.library-info-card__icon--yellow { background: #fffbd1; color: #665500; }
+.library-info-card__icon--red { background: #fff0f2; color: #a3182c; }
+.library-info-card__value { color: var(--color-ink); font-size: 0.9rem; font-weight: 750; }
+.library-info-card__subvalue { margin-top: 0.25rem; color: var(--color-muted); font-size: 0.77rem; }
+.library-info-card__note { margin-top: 0.8rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.5; }
+.library-divider { height: 1px; margin-block: 1rem; background: var(--color-border); }
+.library-hours-list { display: grid; }
+.library-hours-row { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--color-border); padding: 0.56rem 0; font-size: 0.76rem; }
+.library-hours-row:last-child { border-bottom: 0; }
+.library-hours-row span { color: var(--color-muted); }
+.library-hours-row strong { color: var(--color-ink); text-align: right; }
+.library-resources-section { background: #f5f8ef; }
+.library-resource-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.library-resource-card { position: relative; display: flex; min-width: 0; min-height: 250px; flex-direction: column; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; padding: 1.25rem; }
+.library-resource-card__number { color: var(--color-brand-700); font-size: 0.7rem; font-weight: 850; letter-spacing: 0.12em; }
+.library-resource-card__category { width: fit-content; margin-top: 0.8rem; border-radius: var(--radius-sm); background: var(--color-brand-100); padding: 0.25rem 0.5rem; color: var(--color-brand-900); font-size: 0.65rem; font-weight: 800; }
+.library-resource-card h3 { margin-top: 0.8rem; font-size: 1.05rem; }
+.library-resource-card p { margin-top: 0.4rem; color: var(--color-muted); font-size: 0.78rem; line-height: 1.55; }
+.library-resource-card__note { margin-top: auto; padding-top: 1rem; color: #806900; font-size: 0.65rem; font-weight: 700; }
+.library-resource-card__link { width: fit-content; margin-top: 0.55rem; color: var(--color-brand-800); font-size: 0.78rem; font-weight: 800; }
+.library-resource-card__link:hover { color: var(--color-brand-950); }
+.library-resource-note { display: flex; align-items: flex-start; gap: 0.7rem; margin-top: 1.25rem; border: 1px solid var(--color-brand-200); border-radius: var(--radius-md); background: #fff; padding: 0.9rem 1rem; }
+.library-resource-note > span { display: grid; width: 24px; height: 24px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--color-brand-100); color: var(--color-brand-900); font-weight: 850; }
+.library-resource-note p { color: var(--color-muted); font-size: 0.73rem; }
+.library-documents-banner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-radius: var(--radius-xl); background: var(--color-brand-100); padding: clamp(1.4rem, 3vw, 2.2rem); }
+.library-documents-banner h2 { margin-top: 0.35rem; font-size: clamp(1.45rem, 2.6vw, 2rem); }
+.library-documents-banner p:not(.eyebrow) { max-width: 65ch; margin-top: 0.5rem; color: var(--color-muted); font-size: 0.82rem; }
+.library-documents-banner .button { flex: 0 0 auto; }
+
+@media (max-width: 1000px) {
+  .student-resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .library-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .library-info-card--librarian { grid-column: 1 / -1; min-height: auto; }
+  .library-resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .student-two-column { grid-template-columns: 1fr; gap: 1.5rem; }
+  .student-support-grid, .student-route-list { grid-template-columns: 1fr; }
+  .student-guidance-panel { grid-template-columns: 1fr; }
+  .student-guidance-panel__mark { width: 58px; height: 58px; }
+  .library-info-grid, .library-resource-grid { grid-template-columns: 1fr; }
+  .library-info-card--librarian { grid-column: auto; }
+  .library-documents-banner { align-items: flex-start; flex-direction: column; }
+  .student-resource-card { min-height: 210px; }
+}
+@media (max-width: 430px) {
+  .student-resource-grid { grid-template-columns: 1fr; }
+  .student-person-row { align-items: flex-start; flex-direction: column; gap: 0.18rem; }
+  .student-person-row__role { text-align: left; }
+  .student-support-card { grid-template-columns: 44px minmax(0, 1fr); gap: 0.75rem; padding: 1rem; }
+  .student-support-card__icon { width: 42px; height: 42px; }
+  .student-review-label { grid-column: 2; }
+}
+
+/* Student council profiles reuse the same staff-card component and responsive rules. */
+.student-council-section { background: #f5f8ef; }
+.student-council-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; border: 1px solid var(--color-brand-200); border-radius: var(--radius-md); background: #fff; padding: 0.8rem 1rem; }
+.student-council-meta__label { color: var(--color-brand-900); font-size: 0.75rem; font-weight: 850; }
+.student-council-meta > span:last-child { color: var(--color-muted); font-size: 0.72rem; }
+.student-council-meta strong { color: var(--color-ink); }
+.student-council-grid { margin-top: 0; }
+.student-council-grid .staff-card__position { max-width: 100%; white-space: normal; }
+.student-council-empty { margin-top: 1rem; }
+
+@media (max-width: 430px) {
+  .student-council-meta { align-items: flex-start; flex-direction: column; gap: 0.3rem; }
+}

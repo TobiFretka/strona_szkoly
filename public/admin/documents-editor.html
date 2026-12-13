@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#82bb23">
+  <meta name="description" content="Demonstracyjny edytor biblioteki dokumentów ZST Tarnowo Podgórne.">
+  <title>Edytor dokumentów — Panel ZST</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/documents-admin.css">
+  <script src="../js/documents-data.js" defer></script>
+  <script src="../js/admin-documents-editor.js" defer></script>
+</head>
+<body class="admin-page admin-documents-page">
+  <a class="skip-link" href="#main-content">Przejdź do edytora dokumentów</a>
+  <header class="admin-header" id="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../index.html" aria-label="ZST — strona główna" title="Zobacz stronę publiczną">
+        <img class="admin-brand__logo" src="../assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych" width="456" height="67"><span class="admin-brand__context">Panel administracyjny · wersja demonstracyjna</span>
+      </a>
+      <div class="admin-header__actions"><a class="admin-header__dashboard" href="index.html"><span aria-hidden="true">⌂</span> Panel główny</a><a class="admin-header__back" href="../documents.html">Biblioteka dokumentów <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+
+  <main class="admin-main" id="main-content">
+    <div class="admin-page-heading">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne"><a href="../index.html">Strona główna</a><span aria-hidden="true">/</span><a href="index.html">Panel administracyjny</a><span aria-hidden="true">/</span><span aria-current="page">Dokumenty</span></nav>
+      <div class="admin-page-heading__row">
+        <div><p class="eyebrow eyebrow--accent-yellow">Biblioteka plików</p><h1>Dokumenty</h1><p class="admin-page-heading__lead">Dodawaj pliki przechowywane na serwerze lub odnośniki do zewnętrznych zasobów. Każda pozycja trafia do wspólnej biblioteki dokumentów.</p></div>
+        <span class="admin-demo-label"><span aria-hidden="true">●</span> Panel serwerowy</span>
+      </div>
+    </div>
+
+    <div class="admin-notice" role="note"><span class="admin-notice__icon" aria-hidden="true">i</span><p><strong>Dane serwerowe.</strong> Opisy i metadane są zapisywane we wspólnym pliku JSON, a przesłane dokumenty trafiają do magazynu plików serwera. Linki zewnętrzne są zapisywane jako adresy URL i otwierają się w nowej karcie.</p></div>
+
+    <div class="documents-admin-layout">
+      <form class="admin-editor documents-admin-form" id="document-editor-form" novalidate>
+        <section class="admin-panel" aria-labelledby="document-basic-title">
+          <div class="admin-panel__heading">
+            <div><span class="admin-panel__step">01 · PODSTAWY</span><h2 id="document-basic-title">Informacje o dokumencie</h2><p>Nazwa, opis i miejsce dokumentu w bibliotece.</p></div>
+            <span class="admin-panel__icon" aria-hidden="true">▤</span>
+          </div>
+          <input type="hidden" id="document-record-id">
+          <div class="admin-field">
+            <label for="document-title">Nazwa dokumentu <span class="required-mark">*</span></label>
+            <input class="admin-input" id="document-title" name="title" type="text" maxlength="150" placeholder="Np. Regulamin praktyk zawodowych" required>
+          </div>
+          <div class="admin-field-grid">
+            <div class="admin-field">
+              <label for="document-category">Kategoria <span class="required-mark">*</span></label>
+              <select class="admin-input" id="document-category" name="category" required>
+                <option value="school">Dokumenty szkoły</option>
+                <option value="students">Uczniowie</option>
+                <option value="organization">Organizacja</option>
+                <option value="practice">Praktyczna nauka zawodu</option>
+                <option value="exams">Egzaminy</option>
+                <option value="other">Pozostałe</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="document-visible">Widoczność</label>
+              <select class="admin-input" id="document-visible" name="visible">
+                <option value="true">Widoczny na stronie</option>
+                <option value="false">Ukryty</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label for="document-description">Opis <span class="admin-label__optional">Opcjonalny</span></label>
+            <textarea class="admin-input admin-input--textarea" id="document-description" name="description" rows="3" maxlength="320" placeholder="Krótka informacja, czego dotyczy dokument..."></textarea>
+            <span class="admin-field__hint">Opis będzie wyświetlany pod nazwą dokumentu w bibliotece.</span>
+          </div>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="document-source-title">
+          <div class="admin-panel__heading">
+            <div><span class="admin-panel__step">02 · ŹRÓDŁO</span><h2 id="document-source-title">Skąd użytkownik otworzy dokument?</h2><p>Wybierz dokładnie jeden sposób udostępnienia.</p></div>
+            <span class="admin-panel__icon" aria-hidden="true">↗</span>
+          </div>
+          <div class="admin-field">
+            <label for="document-source-type">Rodzaj źródła <span class="required-mark">*</span></label>
+            <select class="admin-input" id="document-source-type" name="sourceType">
+              <option value="file">Plik — prześlij z komputera</option>
+              <option value="link">Link — podaj adres URL</option>
+            </select>
+            <span class="admin-field__hint">Dokument będzie miał plik albo link. Nie można ustawić obu źródeł jednocześnie.</span>
+          </div>
+
+          <div class="document-source-panel" id="document-file-field">
+            <div class="admin-field">
+              <span class="admin-label">Plik do przesłania <span class="required-mark">*</span></span>
+              <label class="admin-upload admin-upload--compact" for="document-file">
+                <input class="visually-hidden" id="document-file" name="file" type="file">
+                <span class="admin-upload__icon" aria-hidden="true">⇧</span>
+                <strong>Wybierz plik z komputera</strong>
+                <span>PDF, DOCX, XLSX, PPTX i inne typy plików.</span>
+                <span class="admin-upload__button">Wybierz plik</span>
+              </label>
+              <div class="document-file-preview" id="document-file-preview" hidden>
+                <span class="document-file-preview__icon" id="document-file-extension">FILE</span>
+                <span class="document-file-preview__details"><strong id="document-file-name">Nazwa pliku</strong><small id="document-file-size"></small></span>
+                <button class="admin-icon-button" id="document-file-clear" type="button" aria-label="Usuń wybrany plik">×</button>
+              </div>
+              <p class="admin-field__hint" id="document-current-file-hint" hidden>Przy edycji możesz pozostawić obecny plik albo wybrać nowy.</p>
+            </div>
+          </div>
+
+          <div class="document-source-panel" id="document-link-field" hidden>
+            <div class="admin-field">
+              <label for="document-url">Adres URL <span class="required-mark">*</span></label>
+              <input class="admin-input" id="document-url" name="url" type="url" inputmode="url" placeholder="https://example.edu/document.pdf">
+              <span class="admin-field__hint">Dozwolone są adresy http:// i https://. Link otworzy się w nowej karcie.</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="admin-editor-actions">
+          <div class="admin-editor-actions__status" id="document-editor-status" role="status" aria-live="polite">Uzupełnij wymagane pola, a następnie zapisz dokument.</div>
+          <div class="admin-editor-actions__buttons">
+            <button class="button button--secondary" id="document-reset-button" type="button">Wyczyść formularz</button>
+            <button class="button button--primary" id="document-save-button" type="submit">Dodaj dokument <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="documents-admin-sidebar">
+        <section class="admin-sidebar-card admin-sidebar-card--green">
+          <span class="admin-sidebar-card__eyebrow">JAK TO DZIAŁA?</span>
+          <h2>Plik albo link</h2>
+          <div class="document-source-explainer"><span class="document-source-explainer__icon">PDF</span><div><strong>Plik</strong><small>Wybierasz plik z komputera. Plik jest zapisywany na serwerze i dostępny dla wszystkich odwiedzających.</small></div></div>
+          <div class="document-source-explainer"><span class="document-source-explainer__icon document-source-explainer__icon--link">↗</span><div><strong>Link</strong><small>Wklejasz adres zewnętrznego dokumentu. Plik pozostaje na wskazanej stronie.</small></div></div>
+        </section>
+        <section class="admin-sidebar-card">
+          <span class="admin-sidebar-card__eyebrow">ZASADA ORGANIZACJI</span>
+          <h2>Jedno miejsce na dokumenty</h2>
+          <p>Plik jest zapisany tylko raz. Na innych podstronach możemy później umieszczać odnośniki do rekordu z tej biblioteki, zamiast tworzyć kopie.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="admin-panel document-admin-records" aria-labelledby="document-records-title">
+      <div class="admin-panel__heading">
+        <div><span class="admin-panel__step">03 · BIBLIOTEKA</span><h2 id="document-records-title">Pozycje w katalogu</h2><p>Edytuj, ukrywaj lub usuwaj dokumenty, które już znajdują się w bibliotece.</p></div>
+        <span class="admin-panel__icon" aria-hidden="true">▦</span>
+      </div>
+      <div class="document-admin-toolbar">
+        <label class="visually-hidden" for="document-record-search">Szukaj pozycji</label>
+        <input class="admin-input" id="document-record-search" type="search" placeholder="Szukaj po nazwie lub kategorii…">
+        <span class="admin-record-count" id="document-record-count">0 pozycji</span>
+      </div>
+      <div class="document-admin-list admin-scroll-list" id="document-record-list" data-component="document-admin-list"></div>
+      <div class="admin-empty-state" id="document-record-empty" hidden><strong>Nie znaleziono dokumentów.</strong><span>Zmień zapytanie albo dodaj nową pozycję.</span></div>
+    </section>
+  </main>
+
+  <footer class="admin-footer"><span>Panel ZST · edytor biblioteki dokumentów</span><a href="../blueprint.html">Blueprint · dokumentacja komponentów</a></footer>
+</body>
+</html>

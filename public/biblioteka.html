@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Biblioteka szkolna ZST — informacje organizacyjne i zasoby czytelnicze.">
+  <meta name="theme-color" content="#82bb23"><title>Biblioteka — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/reset.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/student-pages.css"><link rel="stylesheet" href="css/responsive.css">
+  <script src="js/site.js" defer></script><script src="js/library-data.js" defer></script><script src="js/library.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ZST Tarnowo Podgórne — strona główna">
+        <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+      </a>
+      <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle__label">Menu</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Nawigacja główna">
+        <a class="site-nav__link" href="index.html">Strona główna</a>
+        <a class="site-nav__link" href="news.html">Aktualności</a>
+        <a class="site-nav__link" href="o-szkole.html">O szkole</a>
+        <a class="site-nav__link site-nav__link--active" href="dla-ucznia.html">Dla ucznia</a>
+        <a class="site-nav__link" href="documents.html">Dokumenty</a>
+        <a class="site-nav__link" href="kierunki.html">Kierunki kształcenia</a>
+        <a class="site-nav__link" href="projects.html">Projekty i partnerzy</a>
+        <a class="site-nav__link" href="contact.html">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page-intro" aria-labelledby="page-title"><div class="container">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne"><a href="index.html">Strona główna</a><span aria-hidden="true">/</span><a href="dla-ucznia.html">Dla ucznia</a><span aria-hidden="true">/</span><span aria-current="page">Biblioteka</span></nav>
+      <div class="page-intro__content"><div><p class="eyebrow">Czytelnia i zasoby</p><h1 id="page-title">Biblioteka szkolna</h1><p class="page-intro__lead" id="library-intro">Informacje organizacyjne i zasoby biblioteczne.</p></div><div class="page-intro__stamp page-intro__stamp--library" aria-hidden="true"><span>BOOK</span><small>Biblioteka szkolna</small></div></div>
+    </div></section>
+
+    <section class="section library-overview-section" aria-labelledby="library-overview-title"><div class="container">
+      <div class="section-heading"><div><p class="eyebrow">Odwiedź bibliotekę</p><h2 id="library-overview-title">Najważniejsze informacje</h2></div><p class="section-heading__description">Godziny i lokalizacja zostaną uzupełnione po potwierdzeniu aktualnych danych szkoły.</p></div>
+      <div class="library-info-grid">
+        <section class="library-info-card library-info-card--hours" aria-labelledby="library-hours-title"><div class="library-info-card__heading"><span class="library-info-card__icon" aria-hidden="true">◷</span><div><p class="eyebrow">Godziny pracy</p><h3 id="library-hours-title">Godziny otwarcia</h3></div></div><div class="library-hours-list" id="library-opening-hours"></div><p class="library-info-card__note">Godziny do potwierdzenia przed publikacją.</p></section>
+        <section class="library-info-card" aria-labelledby="library-location-title"><div class="library-info-card__heading"><span class="library-info-card__icon library-info-card__icon--yellow" aria-hidden="true">⌖</span><div><p class="eyebrow eyebrow--accent-yellow">Znajdź nas</p><h3 id="library-location-title">Lokalizacja</h3></div></div><p class="library-info-card__value" id="library-location">Do uzupełnienia</p><div class="library-divider"></div><p class="eyebrow">Kontakt</p><p class="library-info-card__value" id="library-contact">Do uzupełnienia</p></section>
+        <section class="library-info-card library-info-card--librarian" aria-labelledby="library-librarian-title"><div class="library-info-card__heading"><span class="library-info-card__icon library-info-card__icon--red" aria-hidden="true">♙</span><div><p class="eyebrow eyebrow--accent-red">Opiekun biblioteki</p><h3 id="library-librarian-title">Nauczyciel bibliotekarz</h3></div></div><p class="library-info-card__value" id="library-librarian-name">Małgorzata Tomelka</p><p class="library-info-card__subvalue" id="library-librarian-role">Nauczyciel bibliotekarz</p><p class="library-info-card__note" id="library-librarian-note">Dane przeniesione z obecnej strony — wymagają potwierdzenia.</p></section>
+      </div>
+    </div></section>
+
+    <section class="section library-resources-section" aria-labelledby="library-resources-title"><div class="container">
+      <div class="section-heading"><div><p class="eyebrow">Materiały i inicjatywy</p><h2 id="library-resources-title">Zasoby biblioteczne</h2></div><p class="section-heading__description">Wybrane zasoby dostępne na obecnej stronie biblioteki. Odnośniki są tymczasowe — docelowo materiały przeniesiemy do nowej witryny.</p></div>
+      <div class="library-resource-grid" id="library-resource-list" data-source="library-resources"></div>
+      <div class="library-resource-note"><span aria-hidden="true">i</span><p>Nie jest to archiwum aktualności. To katalog przydatnych zasobów czytelniczych i edukacyjnych. Przed publikacją należy sprawdzić aktualność każdego odnośnika.</p></div>
+    </div></section>
+
+    <section class="section library-documents-section" aria-labelledby="library-documents-title"><div class="container"><div class="library-documents-banner"><div><p class="eyebrow">Jedno miejsce na pliki</p><h2 id="library-documents-title">Potrzebujesz podręcznika lub regulaminu?</h2><p>Przejdź do centralnej biblioteki dokumentów. Plany lekcji, podręczniki i materiały szkolne będą gromadzone właśnie tam.</p></div><a class="button button--primary" href="documents.html?category=students">Przejdź do dokumentów <span aria-hidden="true">→</span></a></div></div></section>
+  </main>
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main">
+      <div class="site-footer__identity">
+        <a class="brand brand--footer" href="index.html"><img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67"></a>
+        <p>Projekt nowej strony internetowej — wersja demonstracyjna.</p>
+      </div>
+      <div class="site-footer__links">
+        <div><h2 class="site-footer__heading">Nawigacja</h2><a href="index.html">Strona główna</a><a href="news.html">Aktualności</a><a href="dla-ucznia.html">Dla ucznia</a><a href="biblioteka.html">Biblioteka</a><a href="documents.html">Dokumenty</a></div>
+        <div><h2 class="site-footer__heading">Pozostałe</h2><a href="contact.html">Kontakt</a><span>BIP — odnośnik do potwierdzenia</span><span>Dostępność — treść do weryfikacji</span><a class="footer-dev-link" href="blueprint.html">Blueprint · narzędzia projektu</a></div>
+        <div data-server-footer-socials></div>
+      </div>
+    </div>
+    <div class="site-footer__bottom"><div class="container site-footer__bottom-inner"><span>© ZST Tarnowo Podgórne · projekt demonstracyjny</span><span>Wersja robocza — dane i treści wymagają weryfikacji.</span></div></div>
+  </footer>
+</body>
+</html>

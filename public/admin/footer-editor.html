@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#82bb23">
+  <meta name="description" content="Edycja odnośników do mediów społecznościowych w stopce witryny ZST.">
+  <title>Stopka i media społecznościowe — Panel ZST</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/footer-admin.css">
+  <script src="../js/admin-footer-editor.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main-content">Przejdź do edytora stopki</a>
+  <header class="admin-header" id="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../index.html" aria-label="ZST — strona główna" title="Zobacz stronę publiczną"><img class="admin-brand__logo" src="../assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych" width="456" height="67"><span class="admin-brand__context">Panel administracyjny · dane serwerowe</span></a>
+      <div class="admin-header__actions"><a class="admin-header__dashboard" href="index.html"><span aria-hidden="true">⌂</span> Panel główny</a><a class="admin-header__back" href="../index.html">Strona publiczna <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+
+  <main class="admin-main" id="main-content">
+    <div class="admin-page-heading">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne"><a href="../index.html">Strona publiczna</a><span aria-hidden="true">/</span><a href="index.html">Panel administracyjny</a><span aria-hidden="true">/</span><span aria-current="page">Stopka</span></nav>
+      <div class="admin-page-heading__row"><div><p class="eyebrow eyebrow--accent-green">Ustawienia witryny</p><h1>Stopka i media społecznościowe</h1><p class="admin-page-heading__lead">Zarządzaj profilami szkoły, które są wyświetlane w stopce wszystkich podstron.</p></div><span class="admin-demo-label"><span aria-hidden="true">●</span> Panel serwerowy</span></div>
+    </div>
+
+    <div class="admin-notice" role="note"><span class="admin-notice__icon" aria-hidden="true">i</span><p><strong>Wspólne ustawienia.</strong> Zapisane profile będą widoczne na publicznych podstronach. Zaznacz widoczność dopiero wtedy, gdy adres profilu jest poprawny i gotowy do publikacji.</p></div>
+
+    <section class="admin-panel footer-editor-panel" aria-labelledby="footer-editor-title">
+      <div class="admin-panel__heading"><div><span class="admin-panel__step">USTAWIENIA STOPKI</span><h2 id="footer-editor-title">Profile społecznościowe</h2><p>Wybierz serwis, wprowadź adres profilu i zdecyduj, czy ma być widoczny.</p></div><span class="admin-panel__icon" aria-hidden="true">SOC</span></div>
+      <form id="footer-editor-form" method="post" action="/admin/footer">
+        <input type="hidden" name="_csrf" value="__ZST_CSRF_TOKEN__">
+        <input type="hidden" name="payload" id="footer-editor-payload">
+        <div class="footer-editor-list" id="footer-editor-list"></div>
+        <div class="footer-editor-controls">
+          <button class="button button--secondary" id="footer-add-link" type="button">＋ Dodaj profil</button>
+          <p class="footer-editor-hint">Dostępne serwisy: Facebook, Instagram, TikTok, YouTube, LinkedIn oraz X. Możesz dodać maksymalnie 12 pozycji.</p>
+        </div>
+        <div class="footer-editor-preview" aria-live="polite">
+          <div><strong>Podgląd ikon</strong><span>Takie ikony zobaczą odwiedzający stronę.</span></div>
+          <div class="footer-editor-preview__icons" id="footer-editor-preview"></div>
+        </div>
+        <div class="footer-editor-actions"><p class="footer-editor-status" id="footer-editor-status" role="status" aria-live="polite"></p><button class="button button--primary" type="submit">Zapisz ustawienia stopki</button></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="admin-footer"><span>Panel ZST · edytor stopki</span><a href="../blueprint.html">Otwórz Blueprint</a></footer>
+</body>
+</html>

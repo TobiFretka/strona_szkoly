@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#82bb23">
+  <meta name="description" content="Demonstracyjna skrzynka wiadomości z formularza kontaktowego ZST.">
+  <title>Kontakt i zgłoszenia — Panel ZST</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/contact-admin.css">
+  <script src="../js/contact-data.js" defer></script>
+  <script src="../js/admin-contact-settings.js" defer></script>
+  <script src="../js/admin-contact-inbox.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main-content">Przejdź do skrzynki zgłoszeń</a>
+  <header class="admin-header" id="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../index.html" aria-label="ZST — strona główna" title="Zobacz stronę publiczną"><img class="admin-brand__logo" src="../assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych" width="456" height="67"><span class="admin-brand__context">Panel administracyjny · dane serwerowe</span></a>
+      <div class="admin-header__actions"><a class="admin-header__dashboard" href="index.html"><span aria-hidden="true">⌂</span> Panel główny</a><a class="admin-header__back" href="../contact.html">Strona kontaktowa <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+
+  <main class="admin-main" id="main-content">
+    <div class="admin-page-heading">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne"><a href="../index.html">Strona publiczna</a><span aria-hidden="true">/</span><a href="index.html">Panel administracyjny</a><span aria-hidden="true">/</span><span aria-current="page">Kontakt i zgłoszenia</span></nav>
+      <div class="admin-page-heading__row"><div><p class="eyebrow eyebrow--accent-red">Dane szkoły i wiadomości</p><h1>Kontakt i zgłoszenia</h1><p class="admin-page-heading__lead">Edytuj dane wyświetlane na publicznej stronie Kontakt i zarządzaj wiadomościami z formularza.</p></div><span class="admin-demo-label"><span aria-hidden="true">●</span> Panel serwerowy</span></div>
+    </div>
+
+    <div class="admin-notice" role="note"><span class="admin-notice__icon" aria-hidden="true">i</span><p><strong>Dane serwerowe.</strong> Zmiany danych kontaktowych i obsługa zgłoszeń są zapisywane na serwerze i współdzielone między zalogowanymi administratorami.</p></div>
+
+    <div class="contact-admin-tabs" role="tablist" aria-label="Wybierz obszar panelu kontaktowego">
+      <button class="contact-admin-tab is-active" id="contact-settings-tab" type="button" role="tab" aria-selected="true" aria-controls="contact-settings-panel" data-editor-tab="settings">Edycja strony</button>
+      <button class="contact-admin-tab" id="contact-inbox-tab" type="button" role="tab" aria-selected="false" aria-controls="contact-inbox-section" data-editor-tab="inbox">Skrzynka zgłoszeń <span id="contact-tab-count">0</span></button>
+    </div>
+
+    <section class="admin-panel contact-settings-panel is-active" id="contact-settings-panel" role="tabpanel" aria-labelledby="contact-settings-tab" data-editor-panel="settings">
+      <div class="admin-panel__heading"><div><span class="admin-panel__step">01 · EDYCJA PODSTRONY</span><h2 id="contact-settings-title">Dane na stronie kontakt</h2><p>Edytuj nazwę i adres szkoły, dyrekcję, kierownika szkolenia praktycznego, sekretariaty i odnośniki do informacji prawnych.</p></div><span class="admin-panel__icon" aria-hidden="true">INFO</span></div>
+      <form id="contact-settings-form" class="contact-settings-form" method="post" action="/admin/contact/settings">
+        <input type="hidden" name="_csrf" value="__ZST_CSRF_TOKEN__">
+        <input type="hidden" name="payload" id="contact-settings-payload">
+        <div class="contact-settings-grid">
+          <label class="contact-settings-field">Nazwa szkoły<input class="admin-input" id="contact-setting-school-name" type="text" required maxlength="180"></label>
+          <label class="contact-settings-field">Adres szkoły<input class="admin-input" id="contact-setting-address" type="text" required maxlength="220"></label>
+          <label class="contact-settings-field">Polityka prywatności (URL)<input class="admin-input" id="contact-setting-privacy" type="url" maxlength="500"></label>
+          <label class="contact-settings-field">Klauzula informacyjna (URL)<input class="admin-input" id="contact-setting-clause" type="url" maxlength="500"></label>
+        </div>
+
+        <section class="contact-settings-subsection" aria-labelledby="contact-management-settings-title">
+          <div class="contact-settings-subheading"><div><h3 id="contact-management-settings-title">Dyrekcja</h3><p>Osoby, stanowiska i adresy e-mail wyświetlane na stronie.</p></div><button class="button button--secondary button--small" type="button" id="contact-management-add">＋ Dodaj osobę</button></div>
+          <div class="contact-settings-repeater" id="contact-management-fields"></div>
+        </section>
+
+        <section class="contact-settings-subsection" aria-labelledby="contact-manager-settings-title">
+          <div class="contact-settings-subheading"><div><h3 id="contact-manager-settings-title">Kierownik szkolenia praktycznego</h3><p>Dane osoby odpowiedzialnej za szkolenie praktyczne.</p></div></div>
+          <div class="contact-settings-grid">
+            <label class="contact-settings-field">Imię i nazwisko<input class="admin-input" id="contact-setting-manager-name" type="text" maxlength="140"></label>
+            <label class="contact-settings-field">Stanowisko<input class="admin-input" id="contact-setting-manager-role" type="text" maxlength="140"></label>
+            <label class="contact-settings-field">E-mail<input class="admin-input" id="contact-setting-manager-email" type="email" maxlength="180"></label>
+          </div>
+        </section>
+
+        <section class="contact-settings-subsection" aria-labelledby="contact-office-settings-title">
+          <div class="contact-settings-subheading"><div><h3 id="contact-office-settings-title">Sekretariaty</h3><p>Dodawaj i edytuj różne punkty kontaktu szkoły.</p></div><button class="button button--secondary button--small" type="button" id="contact-office-add">＋ Dodaj sekretariat</button></div>
+          <div class="contact-settings-repeater" id="contact-office-fields"></div>
+        </section>
+        <div class="contact-settings-actions"><p id="contact-settings-status" class="contact-settings-status" role="status" aria-live="polite"></p><button class="button button--primary" type="submit">Zapisz dane kontaktowe</button></div>
+      </form>
+    </section>
+
+    <section class="contact-admin-section" id="contact-inbox-section" role="tabpanel" aria-labelledby="contact-inbox-tab" data-editor-panel="inbox" hidden>
+      <div class="contact-admin-section__heading">
+        <div><p class="eyebrow eyebrow--accent-red">02 · OBSŁUGA WIADOMOŚCI</p><h2 id="contact-inbox-section-title">Skrzynka zgłoszeń</h2><p>Wiadomości przesłane z formularza kontaktowego. Wybierz zgłoszenie, aby przeczytać treść i zmienić jego status.</p></div>
+        <span class="contact-admin-section__mark" aria-hidden="true">MAIL</span>
+      </div>
+      <section class="contact-inbox-stats" aria-label="Podsumowanie zgłoszeń">
+      <article class="contact-inbox-stat"><span>Nowe</span><strong id="contact-new-count">0</strong></article>
+      <article class="contact-inbox-stat"><span>Przeczytane</span><strong id="contact-read-count">0</strong></article>
+      <article class="contact-inbox-stat"><span>Zarchiwizowane</span><strong id="contact-archived-count">0</strong></article>
+    </section>
+
+    <section class="contact-inbox-layout" aria-label="Wiadomości kontaktowe">
+      <div class="admin-panel contact-inbox-list-panel">
+        <div class="admin-panel__heading"><div><span class="admin-panel__step">02A · LISTA WIADOMOŚCI</span><h2>Odebrane wiadomości</h2><p>Wybierz zgłoszenie, aby zobaczyć jego treść.</p></div><span class="admin-panel__icon admin-panel__icon--red" aria-hidden="true">✉</span></div>
+        <div class="contact-inbox-tools">
+          <label class="visually-hidden" for="contact-inbox-search">Szukaj wiadomości</label>
+          <input class="admin-input" id="contact-inbox-search" type="search" placeholder="Szukaj po temacie, osobie lub e-mailu…">
+          <label class="visually-hidden" for="contact-inbox-filter">Filtruj wiadomości</label>
+          <select class="admin-input" id="contact-inbox-filter"><option value="all">Wszystkie</option><option value="new">Nowe</option><option value="read">Przeczytane</option><option value="archived">Zarchiwizowane</option></select>
+        </div>
+        <div class="admin-record-list-heading"><span>Lista zgłoszeń</span><span id="contact-inbox-count" aria-live="polite">0 wiadomości</span></div>
+        <div class="contact-inbox-list admin-scroll-list" id="contact-inbox-list"></div>
+        <div class="admin-record-empty" id="contact-inbox-empty"><strong>Brak wiadomości</strong><span>Wyślij testową wiadomość z publicznej strony Kontakt.</span></div>
+      </div>
+
+      <section class="admin-panel contact-inbox-detail" id="contact-inbox-detail" aria-labelledby="contact-detail-title">
+        <div class="admin-panel__heading"><div><span class="admin-panel__step">02B · SZCZEGÓŁY</span><h2 id="contact-detail-title">Wybierz wiadomość</h2><p>Treść wybranego zgłoszenia pojawi się tutaj.</p></div><span class="admin-panel__icon" aria-hidden="true">▤</span></div>
+        <div class="contact-inbox-detail__empty" id="contact-detail-empty"><span aria-hidden="true">✉</span><strong>Nie wybrano wiadomości</strong><p>Wybierz element z listy po lewej stronie.</p></div>
+        <div class="contact-inbox-detail__content" id="contact-detail-content" hidden>
+          <div class="contact-inbox-detail__meta" id="contact-detail-meta"></div>
+          <h3 id="contact-detail-subject"></h3>
+          <div class="contact-inbox-detail__message" id="contact-detail-message"></div>
+          <div class="contact-inbox-detail__actions" id="contact-detail-actions"></div>
+        </div>
+      </section>
+    </section>
+    </section>
+  </main>
+
+  <footer class="admin-footer"><span>Panel ZST · Kontakt i zgłoszenia</span><a href="../blueprint.html">Blueprint · dokumentacja komponentów</a></footer>
+</body>
+</html>

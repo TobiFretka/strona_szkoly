@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Artykuł — demonstracyjny projekt nowej strony ZST Tarnowo Podgórne.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Aktualność — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/news.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/news-data.js" defer></script>
+  <script src="js/news-article.js" defer></script>
+</head>
+<body class="news-article-page">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ZST Tarnowo Podgórne — strona główna">
+        <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+      </a>
+
+      <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Nawigacja główna">
+        <a class="site-nav__link" href="index.html">Strona główna</a>
+        <a class="site-nav__link site-nav__link--active" href="news.html" aria-current="page">Aktualności</a>
+        <a class="site-nav__link" href="o-szkole.html">O szkole</a>
+        <a class="site-nav__link" href="dla-ucznia.html">Dla ucznia</a>
+        <a class="site-nav__link" href="documents.html">Dokumenty</a>
+        <a class="site-nav__link" href="kierunki.html">Kierunki kształcenia</a>
+        <a class="site-nav__link" href="projects.html">Projekty i partnerzy</a>
+        <a class="site-nav__link" href="contact.html">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="article-section">
+      <div class="container article-container">
+        <nav class="breadcrumbs article-breadcrumbs" aria-label="Okruszki nawigacyjne">
+          <a href="index.html">Strona główna</a>
+          <span aria-hidden="true">/</span>
+          <a href="news.html">Aktualności</a>
+          <a href="dla-ucznia.html">Dla ucznia</a>
+          <a href="biblioteka.html">Biblioteka</a>
+          <span aria-hidden="true">/</span>
+          <span id="article-breadcrumb-title" aria-current="page">Przykładowy artykuł</span>
+        </nav>
+
+        <article class="news-article" id="news-article" data-component="news-article" data-source="news">
+          <header class="news-article__header">
+            <div class="news-article__meta">
+              <span class="news-card__category" id="article-category" data-accent="yellow">Wydarzenie</span>
+              <span id="article-date">Data demonstracyjna</span>
+              <span class="news-demo-badge">Treść demonstracyjna</span>
+            </div>
+            <h1 class="news-article__title" id="article-title">Przykładowa relacja z wydarzenia szkolnego</h1>
+            <p class="news-article__lead" id="article-excerpt">Przykładowy wstęp do artykułu. Właściwa treść zostanie dodana po otrzymaniu materiałów szkoły.</p>
+          </header>
+
+          <figure class="news-article__cover" id="article-cover">
+            <img id="article-cover-image" src="assets/images/school/students-mechatronics-lab-01.webp" alt="Uczniowie podczas pracy w szkolnej pracowni mechatronicznej." width="1672" height="941" fetchpriority="high">
+            <figcaption id="article-cover-caption">Fotografia z materiałów przekazanych do projektu; treść artykułu jest przykładowa.</figcaption>
+          </figure>
+
+          <div class="news-article__layout">
+            <div class="news-article__main-column">
+              <div class="news-article__notice" id="article-demo-notice">
+                <span class="news-article__notice-mark" aria-hidden="true">i</span>
+                <p>To jest szablon artykułu z przykładowymi danymi. Tytuł, treść, data i fotografie nie opisują rzeczywistego wydarzenia ZST.</p>
+              </div>
+              <div class="news-article__body" id="article-body" data-component="article-body">
+                <p>W tym miejscu pojawi się treść artykułu. Przykładowe akapity są wstawiane na podstawie demonstracyjnego wpisu wybranego na liście aktualności.</p>
+              </div>
+              <section class="news-article__attachments" id="article-attachments" data-component="article-attachments" aria-labelledby="article-attachments-title" hidden>
+                <div class="news-article__attachments-heading">
+                  <p class="eyebrow eyebrow--accent-yellow">Materiały dodatkowe</p>
+                  <h2 id="article-attachments-title">Pliki do pobrania</h2>
+                </div>
+                <ul id="article-attachments-list"></ul>
+              </section>
+              <div class="news-article__back-row">
+                <a class="button button--secondary" href="news.html"><span aria-hidden="true">←</span> Wróć do aktualności</a>
+              </div>
+            </div>
+
+            <aside class="news-article__sidebar" aria-label="Informacje o artykule">
+              <div class="article-info-card">
+                <p class="eyebrow eyebrow--accent-red">Informacja</p>
+                <h2>Archiwum aktualności</h2>
+                <p>Docelowo artykuły będą publikowane i edytowane z panelu administracyjnego.</p>
+                <a class="article-info-card__link" href="news.html">Zobacz wszystkie aktualności <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="article-info-card article-info-card--muted">
+                <span class="article-info-card__icon" aria-hidden="true">▤</span>
+                <h2>Dokumenty szkoły</h2>
+                <p>Materiały i pliki szkolne znajdą się w centralnej bibliotece dokumentów.</p>
+                <a class="article-info-card__link" href="documents.html">Przejdź do dokumentów <span aria-hidden="true">→</span></a>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <section class="news-related-section" aria-labelledby="news-related-title">
+          <div class="news-section-heading">
+            <div>
+              <p class="eyebrow eyebrow--accent-yellow">Czytaj również</p>
+              <h2 id="news-related-title">Inne aktualności</h2>
+            </div>
+            <a class="text-link" href="news.html">Całe archiwum <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="news-related-grid" id="related-news-list" data-component="related-news-list">
+            <a class="news-related-card" href="news-article.html?slug=komunikat-dla-uczniow"><span>Komunikat</span><strong>Przykładowy komunikat dla uczniów</strong><span aria-hidden="true">↗</span></a>
+            <a class="news-related-card" href="news-article.html?slug=projekt-edukacyjny"><span>Projekt</span><strong>Przykładowa prezentacja projektu edukacyjnego</strong><span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main">
+      <div class="site-footer__identity">
+        <a class="brand brand--footer" href="index.html">
+          <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+        </a>
+        <p>Projekt nowej strony internetowej — wersja demonstracyjna.</p>
+      </div>
+      <div class="site-footer__links">
+        <div>
+          <h2 class="site-footer__heading">Nawigacja</h2>
+          <a href="index.html">Strona główna</a>
+          <a href="news.html">Aktualności</a>
+          <a href="dla-ucznia.html">Dla ucznia</a>
+          <a href="biblioteka.html">Biblioteka</a>
+          <a href="o-szkole.html">O szkole</a>
+          <a href="projects.html">Projekty i partnerzy</a>
+          <a href="documents.html">Dokumenty</a><a href="kierunki.html">Kierunki kształcenia</a>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Pozostałe</h2>
+          <a href="contact.html">Kontakt</a>
+          <span>BIP — odnośnik do potwierdzenia</span>
+          <span>Dostępność — treść do weryfikacji</span>
+          <a class="footer-dev-link" href="blueprint.html">Blueprint · narzędzia projektu</a>
+        </div>
+        <div data-server-footer-socials></div>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <div class="container site-footer__bottom-inner">
+        <span>© ZST Tarnowo Podgórne · projekt demonstracyjny</span>
+        <span>Wersja robocza — dane i treści wymagają weryfikacji.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

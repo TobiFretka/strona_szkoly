@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#82bb23">
+  <title>Edytor informacji dla ucznia — ZST</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/staff-admin.css">
+  <link rel="stylesheet" href="../css/student-admin.css">
+  <script src="../js/student-data.js" defer></script>
+  <script src="../js/admin-student-editor.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main-content">Przejdź do edytora</a>
+  <header class="admin-header" id="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../index.html" aria-label="ZST — strona główna" title="Zobacz stronę publiczną">
+        <img class="admin-brand__logo" src="../assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych" width="456" height="67"><span class="admin-brand__context">Panel administracyjny · wersja demonstracyjna</span>
+      </a>
+      <div class="admin-header__actions">
+        <a class="admin-header__dashboard" href="index.html">← Panel główny</a>
+        <a class="admin-header__back" href="../dla-ucznia.html#student-council">Samorząd na stronie ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main" id="main-content">
+    <div class="admin-page-heading">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne"><a href="index.html">Panel główny</a><span>/</span><span aria-current="page">Dla ucznia</span></nav>
+      <div class="admin-page-heading__row">
+        <div><p class="eyebrow eyebrow--accent-green">Treści publiczne</p><h1>Informacje dla ucznia</h1><p class="admin-page-heading__lead">Zarządzaj kartami samorządu uczniowskiego, informacjami o wsparciu i treścią doradztwa zawodowego.</p></div>
+        <span class="admin-demo-label"><span>●</span> Panel serwerowy</span>
+      </div>
+    </div>
+
+    <div class="admin-notice" role="note"><span class="admin-notice__icon">i</span><p><strong>Dane serwerowe.</strong> Zmiany są zapisywane na serwerze i współdzielone między administratorami. Zdjęcia są optymalizowane przed wysłaniem. Dane uczniów i funkcji należy potwierdzić przed publikacją; nie dodawaj danych osobowych bez zgody szkoły.</p></div>
+
+    <form id="student-hub-form" class="admin-editor student-admin-editor">
+      <section class="admin-panel admin-panel--mode-add" id="student-council-panel">
+        <div class="admin-panel__heading">
+          <div><span class="admin-panel__step">01 · SAMORZĄD</span><h2>Samorząd uczniowski</h2><p>Karty samorządu używają tego samego układu co karty grona pedagogicznego: zdjęcie, imię i nazwisko, funkcja oraz opis.</p></div>
+          <span class="admin-panel__icon admin-panel__icon--add" id="council-section-icon" aria-hidden="true">＋</span>
+        </div>
+
+        <div class="admin-field student-council-year-field"><label for="student-school-year">Rok szkolny</label><input class="admin-input" id="student-school-year" maxlength="20" placeholder="2026/2027"></div>
+
+        <div class="staff-admin-layout student-council-admin-layout">
+          <section class="student-council-records-panel" aria-labelledby="student-council-records-title">
+            <div class="staff-admin-list-tools">
+              <label class="admin-field" for="council-list-search"><span>Wyszukaj członka samorządu</span><input class="admin-input" id="council-list-search" type="search" placeholder="Imię, nazwisko lub funkcja"></label>
+            </div>
+            <div class="staff-admin-list-heading"><strong id="student-council-records-title">Karty samorządu</strong><span id="student-council-count">0 kart</span></div>
+            <div class="staff-record-list admin-scroll-list" id="student-council-editor-list"></div>
+            <div class="staff-list-empty" id="student-council-list-empty" hidden><strong>Brak pasujących kart.</strong><span>Dodaj nową osobę lub zmień kryteria wyszukiwania.</span></div>
+            <button class="button button--secondary staff-add-button" id="council-new-member" type="button">＋ Dodaj osobę do samorządu</button>
+          </section>
+
+          <section class="admin-panel admin-panel--mode-add student-council-form-panel" id="council-member-editor-panel" aria-labelledby="council-form-title">
+            <div class="admin-panel__heading">
+              <div><span class="admin-panel__step" id="council-form-mode">NOWA KARTA</span><h3 id="council-form-title">Dodaj członka samorządu</h3><p>Uzupełnij dane, a następnie dodaj kartę do zestawu zmian.</p></div>
+              <span class="admin-panel__icon admin-panel__icon--add" id="council-form-icon" aria-hidden="true">＋</span>
+            </div>
+            <input id="council-record-id" type="hidden">
+            <div class="student-council-form-grid">
+              <div class="admin-field"><label for="council-position">Funkcja *</label><input class="admin-input" id="council-position" maxlength="100" placeholder="Np. Przewodniczący / przewodnicząca"></div>
+              <div class="admin-field"><label for="council-first-name">Imię *</label><input class="admin-input" id="council-first-name" maxlength="70" autocomplete="given-name" placeholder="Imię"></div>
+              <div class="admin-field"><label for="council-last-name">Nazwisko *</label><input class="admin-input" id="council-last-name" maxlength="90" autocomplete="family-name" placeholder="Nazwisko"></div>
+            </div>
+            <div class="admin-field"><label for="council-description">Opis</label><textarea class="admin-input admin-input--textarea" id="council-description" rows="4" maxlength="700" placeholder="Krótki opis roli, działań lub zakresu odpowiedzialności"></textarea><span class="admin-field__hint" id="council-description-counter">0 / 700</span></div>
+            <div class="admin-field student-photo-field">
+              <div class="admin-field__label-row">
+                <span class="admin-label">Zdjęcie osoby</span>
+                <span class="admin-label__optional">Opcjonalne</span>
+              </div>
+              <label class="admin-upload admin-upload--compact student-photo-upload" for="council-photo-input" id="council-photo-dropzone">
+                <input class="visually-hidden" id="council-photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-describedby="council-photo-hint">
+                <span class="admin-upload__icon" aria-hidden="true">▧</span>
+                <strong>Wybierz zdjęcie członka samorządu</strong>
+                <span id="council-photo-picker-status">JPG, PNG, WEBP lub AVIF · maks. 12 MB przed optymalizacją</span>
+                <span class="admin-upload__button">Wybierz plik</span>
+              </label>
+              <span class="admin-field__hint" id="council-photo-hint">Zdjęcie zostanie zmniejszone przed zapisaniem. Jeżeli nie wybierzesz fotografii, karta otrzyma neutralny placeholder.</span>
+            </div>
+            <label class="student-council-verified"><input id="council-verified" type="checkbox"><span><strong>Informacje zatwierdzone do publikacji</strong><small>Zaznacz dopiero po potwierdzeniu składu oraz uzyskaniu wymaganych zgód na publikację nazwiska i zdjęcia.</small></span></label>
+            <div class="staff-photo-preview" id="council-photo-preview" hidden><img id="council-photo-preview-image" src="" alt="Podgląd zdjęcia osoby"><div class="staff-photo-preview__details"><strong id="council-photo-file-name">Zdjęcie</strong><span>Podgląd zdjęcia przypisanego do karty.</span><button class="button button--small button--danger-outline" id="council-photo-remove" type="button">Usuń zdjęcie</button></div></div>
+            <div class="staff-form-actions"><button class="button button--secondary" id="council-form-reset" type="button">Wyczyść formularz</button><button class="button button--primary" id="council-member-save" type="button">＋ Dodaj kartę</button></div>
+            <p class="staff-editor-status" id="council-form-status" role="status" aria-live="polite" hidden></p>
+          </section>
+        </div>
+        <p class="student-card-footnote">Dodanie, edycja i usunięcie kart zmieniają roboczy zestaw danych. Aby zatwierdzić wszystkie zmiany na tej stronie, użyj przycisku „Zapisz zmiany” na dole.</p>
+      </section>
+
+      <section class="admin-panel admin-panel--mode-add" id="student-support-panel">
+        <div class="admin-panel__heading"><div><span class="admin-panel__step">02 · WSPARCIE</span><h2>Pedagog i psycholog</h2><p>Edytuj dane kontaktowe i opisy osób wspierających uczniów.</p></div><span class="admin-panel__icon admin-panel__icon--add" aria-hidden="true">＋</span></div>
+        <div id="student-support-editor-list" class="student-admin-record-list admin-scroll-list"></div>
+        <div class="student-admin-add-row"><div class="admin-field"><label for="new-support-position">Funkcja</label><input class="admin-input" id="new-support-position" maxlength="80" placeholder="Np. Pedagog specjalny"></div><div class="admin-field"><label for="new-support-name">Imię i nazwisko</label><input class="admin-input" id="new-support-name" maxlength="100" placeholder="Imię i nazwisko"></div><button class="button button--secondary" id="add-support-person" type="button">＋ Dodaj</button></div>
+      </section>
+
+      <section class="admin-panel admin-panel--mode-add">
+        <div class="admin-panel__heading"><div><span class="admin-panel__step">03 · DORADZTWO</span><h2>Doradztwo zawodowe</h2><p>Krótki opis wyświetlany na stronie „Dla ucznia”.</p></div><span class="admin-panel__icon admin-panel__icon--add" aria-hidden="true">＋</span></div>
+        <div class="admin-field"><label for="career-guidance-text">Opis sekcji</label><textarea class="admin-input admin-input--textarea" id="career-guidance-text" rows="4" maxlength="700"></textarea><span class="admin-field__hint">Nie wpisuj danych kontaktowych, których szkoła jeszcze nie potwierdziła.</span></div>
+      </section>
+
+      <div class="admin-editor-actions"><div class="admin-editor-actions__status" id="student-editor-status" role="status" aria-live="polite">Uzupełnij informacje, a następnie zapisz zmiany.</div><div class="admin-editor-actions__buttons"><button class="button button--secondary" id="student-reset-button" type="button">Przywróć dane początkowe</button><button class="button button--primary" type="submit">Zapisz zmiany →</button></div></div>
+    </form>
+  </main>
+  <footer class="admin-footer"><span>Panel ZST · informacje dla ucznia</span><a href="../blueprint.html#student-hub-components">Blueprint</a></footer>
+</body>
+</html>

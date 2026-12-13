@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#82bb23">
+  <title>Edytor kierunków — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/directions-admin.css">
+  <script src="../js/site-media.js" defer></script>
+  <script src="../js/directions-data.js" defer></script>
+  <script src="../js/admin-directions-editor.js" defer></script>
+</head>
+<body class="admin-page directions-admin-page">
+  <a class="skip-link" href="#main-content">Przejdź do edytora</a>
+
+  <header class="admin-header" id="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../index.html" aria-label="ZST — strona główna" title="Zobacz stronę publiczną">
+        <img class="admin-brand__logo" src="../assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych" width="456" height="67"><span class="admin-brand__context">Panel administracyjny · wersja demonstracyjna</span>
+      </a>
+      <div class="admin-header__actions"><a class="admin-header__dashboard" href="index.html"><span aria-hidden="true">⌂</span> Panel główny</a><a class="admin-header__back" href="../kierunki.html">Zobacz stronę kierunków <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+
+  <div class="direction-toast" id="direction-editor-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <main class="admin-main" id="main-content">
+    <div class="admin-page-heading">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+        <a href="../index.html">Strona główna</a><span aria-hidden="true">/</span><a href="../kierunki.html">Kierunki kształcenia</a><span aria-hidden="true">/</span><span aria-current="page">Panel administracyjny</span>
+      </nav>
+      <div class="admin-page-heading__row">
+        <div><p class="eyebrow eyebrow--accent-yellow">Oferta edukacyjna</p><h1>Zarządzanie kierunkami</h1><p class="admin-page-heading__lead">Jeden formularz służy do dodawania i edycji kierunków Technikum oraz Branżowej Szkoły I stopnia.</p></div>
+        <span class="admin-demo-label"><span aria-hidden="true">●</span> Panel serwerowy</span>
+      </div>
+    </div>
+
+    <div class="admin-notice" role="note">
+      <span class="admin-notice__icon" aria-hidden="true">i</span>
+      <p><strong>Dane serwerowe.</strong> Zmiany są zapisywane we wspólnym pliku JSON i widoczne na publicznej stronie. Wstępne nazwy kierunków nadal wymagają potwierdzenia z aktualną ofertą rekrutacyjną.</p>
+    </div>
+
+    <div class="directions-admin-layout">
+      <section class="admin-panel directions-records-panel" aria-labelledby="direction-records-title">
+        <div class="admin-panel__heading">
+          <div><span class="admin-panel__step">01 · KATALOG</span><h2 id="direction-records-title">Istniejące kierunki</h2><p>Wybierz wpis, aby go edytować. Poziom szkoły określa sekcję na stronie publicznej.</p></div>
+          <span class="admin-panel__icon" aria-hidden="true">⌂</span>
+        </div>
+        <div class="directions-record-tools">
+          <label class="visually-hidden" for="direction-record-search">Szukaj kierunku</label>
+          <input class="admin-input" id="direction-record-search" type="search" placeholder="Szukaj kierunku…" autocomplete="off">
+          <label class="visually-hidden" for="direction-record-filter">Filtruj poziom szkoły</label>
+          <select class="admin-input" id="direction-record-filter">
+            <option value="all">Wszystkie poziomy</option>
+            <option value="technikum">Technikum</option>
+            <option value="vocational">Branżowa Szkoła I stopnia</option>
+          </select>
+        </div>
+        <div class="staff-admin-list-heading"><span>Pozycje w katalogu:</span><span id="direction-record-count" aria-live="polite">0 / 0</span></div>
+        <div class="direction-record-list admin-scroll-list" id="direction-record-list" data-component="direction-record-list" data-source="directions"></div>
+        <div class="staff-list-empty" id="direction-list-empty" hidden><strong>Brak pasujących kierunków</strong><span>Zmień wyszukiwanie lub filtr poziomu szkoły.</span></div>
+        <button class="button button--primary staff-add-button" id="direction-add-button" type="button">＋ Dodaj kierunek</button>
+      </section>
+
+      <section class="admin-panel directions-form-panel" id="direction-form-panel" aria-labelledby="direction-form-title">
+        <div class="admin-panel__heading">
+          <div><span class="admin-panel__step" id="direction-editor-mode">NOWY WPIS</span><h2 id="direction-form-title">Dodaj kierunek</h2><p>Uzupełnij nazwę, przypisz poziom szkoły i dodaj szczegóły po ich potwierdzeniu.</p></div>
+          <span class="admin-panel__icon admin-panel__icon--add" id="direction-form-icon" aria-hidden="true">＋</span>
+        </div>
+
+        <form id="direction-editor-form" data-component="direction-editor" data-source="directions">
+          <input type="hidden" id="direction-record-id" name="id">
+          <div class="admin-field"><label for="direction-name">Nazwa kierunku <span class="required-mark">*</span></label><input class="admin-input" id="direction-name" name="name" type="text" maxlength="140" placeholder="Np. Technik informatyk" required></div>
+
+          <div class="admin-field-grid directions-admin-grid">
+            <div class="admin-field"><label for="direction-level">Poziom szkoły <span class="required-mark">*</span></label><select class="admin-input" id="direction-level" name="level" required><option value="technikum">Technikum</option><option value="vocational">Branżowa Szkoła I stopnia</option></select></div>
+            <div class="admin-field"><label for="direction-code">Skrót na karcie</label><input class="admin-input" id="direction-code" name="code" type="text" maxlength="8" placeholder="Np. IT"></div>
+          </div>
+          <div class="admin-field direction-image-field">
+            <div class="admin-field__label-row"><label for="direction-image-input">Zdjęcie kierunku</label><span class="admin-label__optional">Opcjonalne</span></div>
+            <label class="admin-upload admin-upload--compact" for="direction-image-input"><input class="visually-hidden" id="direction-image-input" type="file" accept="image/jpeg,image/png,image/webp"><span class="admin-upload__icon" aria-hidden="true">▧</span><strong>Wybierz zdjęcie</strong><span>JPG, PNG lub WEBP · maks. 12 MB przed optymalizacją</span><span class="admin-upload__button">Wybierz plik</span></label>
+            <div class="direction-image-preview" id="direction-image-preview" hidden><img id="direction-image-preview-image" src="" alt="Podgląd zdjęcia kierunku"><div><strong id="direction-image-file-name">Wybrane zdjęcie</strong><span>Zdjęcie wyświetlane na publicznej karcie kierunku.</span></div><button class="admin-icon-button admin-icon-button--danger" id="direction-image-remove" type="button" aria-label="Usuń zdjęcie kierunku">×</button></div>
+          </div>
+
+          <section class="direction-recruitment-editor" aria-labelledby="direction-recruitment-title">
+            <div class="direction-recruitment-editor__heading">
+              <div>
+                <span class="admin-panel__step">DANE REKRUTACYJNE</span>
+                <h3 id="direction-recruitment-title">Próg punktowy z poprzedniej rekrutacji</h3>
+                <p>Wpisz minimalny wynik ostatniej przyjętej osoby i rok rekrutacji. Dane pojawią się publicznie po uzupełnieniu obu pól i potwierdzeniu informacji.</p>
+              </div>
+              <span class="direction-recruitment-editor__icon" aria-hidden="true">#</span>
+            </div>
+            <p class="admin-field__hint direction-recruitment-subject-note">Kalkulator publiczny uwzględnia na stałe język angielski i informatykę jako dwa dodatkowe przedmioty.</p>
+            <div class="admin-field-grid directions-admin-grid">
+              <div class="admin-field">
+                <label for="direction-recruitment-points">Minimalna liczba punktów</label>
+                <input class="admin-input" id="direction-recruitment-points" name="recruitmentPoints" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Np. 84">
+                <span class="admin-field__hint">Wartość z poprzedniej zakończonej rekrutacji.</span>
+              </div>
+              <div class="admin-field">
+                <label for="direction-recruitment-year">Rok rekrutacji</label>
+                <input class="admin-input" id="direction-recruitment-year" name="recruitmentYear" type="text" maxlength="20" placeholder="Np. 2025/2026">
+                <span class="admin-field__hint">Rok szkolny, którego dotyczy próg punktowy.</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="admin-field"><label for="direction-summary">Krótki opis na karcie</label><textarea class="admin-input admin-input--textarea" id="direction-summary" name="summary" rows="3" maxlength="260" placeholder="Krótki opis kierunku — wpisz wyłącznie potwierdzone informacje."></textarea><span class="admin-field__hint">Jeżeli pole pozostanie puste, karta pokaże informację, że opis jest w przygotowaniu.</span></div>
+          <div class="admin-field"><label for="direction-description">Pełny opis</label><textarea class="admin-input admin-input--textarea" id="direction-description" name="description" rows="5" maxlength="1000" placeholder="Opis kierunku, organizacji nauki lub profilu kształcenia…"></textarea><div class="admin-field__footnote"><span>Opcjonalny opis wyświetlany po rozwinięciu karty.</span><span id="direction-description-counter" aria-live="polite">0 / 1000</span></div></div>
+
+          <div class="admin-field"><label for="direction-qualifications">Kwalifikacje zawodowe</label><textarea class="admin-input admin-input--textarea" id="direction-qualifications" name="qualifications" rows="3" placeholder="Jedna kwalifikacja w każdym wierszu"></textarea><span class="admin-field__hint">Dodawaj wyłącznie zweryfikowane nazwy i oznaczenia kwalifikacji.</span></div>
+          <div class="admin-field"><label for="direction-learning-areas">Czego obejmuje nauka</label><textarea class="admin-input admin-input--textarea" id="direction-learning-areas" name="learningAreas" rows="4" placeholder="Jeden obszar nauki w każdym wierszu"></textarea></div>
+          <div class="admin-field"><label for="direction-career-paths">Możliwe ścieżki zawodowe</label><textarea class="admin-input admin-input--textarea" id="direction-career-paths" name="careerPaths" rows="3" placeholder="Jedna ścieżka w każdym wierszu"></textarea></div>
+
+          <div class="admin-field-grid directions-admin-grid">
+            <div class="admin-field"><label for="direction-verification">Status informacji <span class="required-mark">*</span></label><select class="admin-input" id="direction-verification" name="verificationStatus" required><option value="review">Do potwierdzenia</option><option value="verified">Potwierdzono</option></select></div>
+            <label class="direction-visible-toggle" for="direction-visible"><input id="direction-visible" name="visible" type="checkbox" checked><span><strong>Wyświetlaj na stronie</strong><small>Wyłącz, aby zachować wpis w panelu, ale ukryć go publicznie.</small></span></label>
+          </div>
+
+          <div class="staff-form-actions"><button class="button button--primary" id="direction-save-button" type="submit">Dodaj kierunek</button><button class="button button--secondary" id="direction-reset-button" type="button">Wyczyść formularz</button><button class="button button--danger" id="direction-delete-button" type="button" hidden>Usuń kierunek</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="admin-footer"><span>Panel ZST · demonstracyjny edytor kierunków</span><a href="../blueprint.html#directions-components">Dokumentacja komponentu w Blueprint</a></footer>
+</body>
+</html>

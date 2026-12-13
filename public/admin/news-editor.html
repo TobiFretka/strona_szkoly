@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstracyjny edytor aktualności dla przyszłego panelu administracyjnego ZST.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Edytor aktualności — Panel ZST</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/news-data.js" defer></script>
+  <script src="../js/admin-news-editor.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main-content">Przejdź do formularza</a>
+
+  <header class="admin-header" id="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../index.html" aria-label="ZST — strona główna" title="Zobacz stronę publiczną">
+        <img class="admin-brand__logo" src="../assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych" width="456" height="67"><span class="admin-brand__context">Panel administracyjny · wersja demonstracyjna</span>
+      </a>
+      <div class="admin-header__actions"><a class="admin-header__dashboard" href="index.html"><span aria-hidden="true">⌂</span> Panel główny</a><a class="admin-header__back" href="../news.html">Wróć do aktualności <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+
+  <main class="admin-main" id="main-content">
+    <div class="admin-page-heading">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+        <a href="../index.html">Strona główna</a>
+        <span aria-hidden="true">/</span>
+        <span>Panel administracyjny</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" id="news-breadcrumb-title">Aktualności</span>
+      </nav>
+      <div class="admin-page-heading__row">
+        <div>
+          <p class="eyebrow eyebrow--accent-red">Zarządzanie treścią</p>
+          <h1 id="news-page-title">Aktualności</h1>
+          <p class="admin-page-heading__lead">Przygotuj wpis, dodaj moduły treści i sprawdź jego wygląd przed publikacją.</p>
+        </div>
+        <span class="admin-demo-label"><span aria-hidden="true">●</span> Panel serwerowy</span>
+      </div>
+    </div>
+
+    <div class="admin-notice" role="note">
+      <span class="admin-notice__icon" aria-hidden="true">i</span>
+      <p><strong>Dane serwerowe.</strong> Szkice i opublikowane wpisy są zapisywane we wspólnym pliku JSON. Zdjęcia i załączniki są przesyłane do magazynu plików serwera.</p>
+    </div>
+
+
+    <section class="admin-panel admin-record-manager" aria-labelledby="news-records-title">
+      <div class="admin-panel__heading">
+        <div>
+          <span class="admin-panel__step">01 · KATALOG</span>
+          <h2 id="news-records-title">Istniejące artykuły</h2>
+          <p>Wybierz wpis, aby go edytować. Możesz również sprawdzić status lub usunąć artykuł.</p>
+        </div>
+        <span class="admin-panel__icon" aria-hidden="true">▤</span>
+      </div>
+      <div class="admin-record-tools">
+        <label class="visually-hidden" for="news-record-search">Szukaj artykułu</label>
+        <input class="admin-input" id="news-record-search" type="search" placeholder="Szukaj artykułu…" autocomplete="off">
+        <label class="visually-hidden" for="news-record-filter">Filtruj artykuły</label>
+        <select class="admin-input" id="news-record-filter">
+          <option value="all">Wszystkie wpisy</option>
+          <option value="published">Opublikowane</option>
+          <option value="draft">Szkice</option>
+        </select>
+      </div>
+      <div class="admin-record-list-heading">
+        <span>Artykuły w katalogu</span>
+        <span id="news-record-count" aria-live="polite">0 wpisów</span>
+      </div>
+      <div class="admin-record-list admin-scroll-list" id="news-record-list" data-component="news-record-list" data-source="news"></div>
+      <div class="admin-record-empty" id="news-record-empty" hidden>
+        <strong>Brak pasujących artykułów</strong>
+        <span>Zmień wyszukiwanie lub filtr albo utwórz nowy wpis.</span>
+      </div>
+      <button class="button button--primary admin-record-add" id="news-new-article" type="button">＋ Nowy artykuł</button>
+    </section>
+
+    <div class="admin-editor-layout">
+      <form class="admin-editor" id="news-editor-form" data-component="news-editor" data-source="news" novalidate>
+        <section class="admin-panel" data-news-form-panel aria-labelledby="basic-info-title">
+          <div class="admin-panel__heading">
+            <div>
+              <span class="admin-panel__step" id="news-form-mode">NOWY WPIS · 01 PODSTAWY</span>
+              <h2 id="basic-info-title">Informacje o artykule</h2>
+              <p>Tytuł, kategoria i elementy widoczne na liście aktualności.</p>
+            </div>
+            <span class="admin-panel__icon admin-panel__icon--add" id="news-form-icon" aria-hidden="true">＋</span>
+          </div>
+
+          <div class="admin-field">
+            <label for="news-title">Tytuł artykułu <span class="required-mark">*</span></label>
+            <input class="admin-input" id="news-title" name="title" type="text" maxlength="140" placeholder="Wprowadź tytuł artykułu" required autocomplete="off">
+            <span class="admin-field__hint">Tytuł będzie głównym nagłówkiem artykułu.</span>
+          </div>
+
+          <div class="admin-field-grid">
+            <div class="admin-field">
+              <label for="news-category">Kategoria <span class="required-mark">*</span></label>
+              <select class="admin-input" id="news-category" name="category" required>
+                <option value="">Wybierz kategorię</option>
+                <option value="event">Wydarzenia</option>
+                <option value="notice">Komunikaty</option>
+                <option value="project">Projekty</option>
+                <option value="life">Życie szkoły</option>
+              </select>
+              <span class="admin-field__hint">Wybierz kategorię najlepiej opisującą wpis.</span>
+            </div>
+            <div class="admin-field">
+              <label for="news-publish-date">Data publikacji</label>
+              <div class="admin-input admin-input--readonly" id="news-publish-date" aria-describedby="news-date-hint">
+                <span class="admin-input__icon" aria-hidden="true">◷</span>
+                <span id="news-publish-date-label">Ustalana przy publikacji</span>
+              </div>
+              <span class="admin-field__hint" id="news-date-hint">Data nie jest ustawiana ręcznie.</span>
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <span class="admin-label">Zdjęcie główne <span class="admin-label__optional">Opcjonalne</span></span>
+            <label class="admin-upload" for="news-cover-input" id="news-cover-dropzone">
+              <input class="visually-hidden" id="news-cover-input" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+              <span class="admin-upload__icon" aria-hidden="true">▧</span>
+              <strong>Wybierz zdjęcie główne</strong>
+              <span>JPG, PNG, WEBP lub AVIF</span>
+              <span class="admin-upload__button">Wybierz plik</span>
+            </label>
+            <div class="admin-file-preview admin-file-preview--cover" id="news-cover-preview" data-preview-for="cover" hidden>
+              <img id="news-cover-preview-image" src="" alt="Podgląd wybranego zdjęcia głównego">
+              <div class="admin-file-preview__details">
+                <strong id="news-cover-file-name">Wybrane zdjęcie</strong>
+                <span id="news-cover-file-size"></span>
+              </div>
+              <button class="admin-icon-button" id="news-cover-remove" type="button" aria-label="Usuń zdjęcie główne">×</button>
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <div class="admin-field__label-row">
+              <label for="news-excerpt">Opis na liście aktualności</label>
+              <span class="admin-label__optional">Opcjonalny</span>
+            </div>
+            <textarea class="admin-input admin-input--textarea" id="news-excerpt" name="excerpt" rows="3" maxlength="280" placeholder="Krótki opis wyświetlany na karcie aktualności..."></textarea>
+            <div class="admin-field__footnote">
+              <span>Jeśli zostawisz to pole puste, opis zostanie wygenerowany z początku pierwszego modułu treści.</span>
+              <span id="news-excerpt-counter">0 / 280</span>
+            </div>
+            <div class="admin-generated-excerpt" id="news-generated-excerpt" aria-live="polite">
+              <span class="admin-generated-excerpt__label">Opis użyty na karcie aktualności</span>
+              <p id="news-generated-excerpt-text">Dodaj treść modułu, aby wygenerować opis.</p>
+            </div>
+          </div>
+
+          <label class="admin-featured-toggle" for="news-featured-toggle">
+            <input id="news-featured-toggle" name="featured" type="checkbox">
+            <span class="admin-featured-toggle__indicator" aria-hidden="true"></span>
+            <span class="admin-featured-toggle__copy"><strong>Wyróżnij na stronie głównej</strong><small>Wyróżniony wpis będzie wyświetlany osobno. Pozostałe dwa miejsca zajmą najnowsze artykuły.</small></span>
+          </label>
+        </section>
+
+        <section class="admin-panel" data-news-form-panel aria-labelledby="content-title">
+          <div class="admin-panel__heading">
+            <div>
+              <span class="admin-panel__step">02 · TREŚĆ</span>
+              <h2 id="content-title">Treść artykułu</h2>
+              <p>Podziel artykuł na moduły. Każdy moduł zawiera temat i treść.</p>
+            </div>
+            <span class="admin-panel__icon" aria-hidden="true">¶</span>
+          </div>
+
+          <div class="admin-modules" id="news-editor-modules" data-component="news-content-modules">
+            <article class="admin-module" data-news-module>
+              <div class="admin-module__heading">
+                <div>
+                  <span class="admin-module__number" data-module-number>Moduł 1</span>
+                  <strong>Sekcja artykułu</strong>
+                </div>
+                <div class="admin-module__actions" aria-label="Kolejność modułu">
+                  <button class="admin-icon-button" type="button" data-module-action="up" aria-label="Przenieś moduł wyżej" disabled>↑</button>
+                  <button class="admin-icon-button" type="button" data-module-action="down" aria-label="Przenieś moduł niżej" disabled>↓</button>
+                  <button class="admin-icon-button admin-icon-button--danger" type="button" data-module-action="remove" aria-label="Usuń moduł">×</button>
+                </div>
+              </div>
+              <div class="admin-field">
+                <label data-module-heading-label for="news-module-heading-1">Temat / nagłówek <span class="required-mark">*</span></label>
+                <input class="admin-input" id="news-module-heading-1" data-module-field="heading" type="text" maxlength="120" placeholder="Np. Przebieg wydarzenia" required>
+              </div>
+              <div class="admin-field">
+                <label data-module-body-label for="news-module-body-1">Treść modułu <span class="required-mark">*</span></label>
+                <textarea class="admin-input admin-input--textarea admin-module__body" id="news-module-body-1" data-module-field="body" rows="6" placeholder="Wprowadź treść tej części artykułu..." required></textarea>
+                <span class="admin-field__hint">Możesz używać akapitów, oddzielając je pustą linią. Formatowanie tekstu będzie można rozbudować później.</span>
+              </div>
+            </article>
+          </div>
+
+          <button class="admin-add-module" id="news-add-module" type="button">
+            <span aria-hidden="true">＋</span>
+            Dodaj kolejny moduł
+          </button>
+          <template id="news-module-template">
+            <article class="admin-module" data-news-module>
+              <div class="admin-module__heading">
+                <div>
+                  <span class="admin-module__number" data-module-number></span>
+                  <strong>Sekcja artykułu</strong>
+                </div>
+                <div class="admin-module__actions" aria-label="Kolejność modułu">
+                  <button class="admin-icon-button" type="button" data-module-action="up" aria-label="Przenieś moduł wyżej">↑</button>
+                  <button class="admin-icon-button" type="button" data-module-action="down" aria-label="Przenieś moduł niżej">↓</button>
+                  <button class="admin-icon-button admin-icon-button--danger" type="button" data-module-action="remove" aria-label="Usuń moduł">×</button>
+                </div>
+              </div>
+              <div class="admin-field">
+                <label data-module-heading-label>Temat / nagłówek <span class="required-mark">*</span></label>
+                <input class="admin-input" data-module-field="heading" type="text" maxlength="120" placeholder="Np. Przebieg wydarzenia" required>
+              </div>
+              <div class="admin-field">
+                <label data-module-body-label>Treść modułu <span class="required-mark">*</span></label>
+                <textarea class="admin-input admin-input--textarea admin-module__body" data-module-field="body" rows="6" placeholder="Wprowadź treść tej części artykułu..." required></textarea>
+                <span class="admin-field__hint">Możesz używać akapitów, oddzielając je pustą linią.</span>
+              </div>
+            </article>
+          </template>
+        </section>
+
+        <section class="admin-panel" data-news-form-panel aria-labelledby="materials-title">
+          <div class="admin-panel__heading">
+            <div>
+              <span class="admin-panel__step">03 · MATERIAŁY</span>
+              <h2 id="materials-title">Dodatkowe materiały</h2>
+              <p>Opcjonalna galeria zdjęć i pliki udostępniane czytelnikom.</p>
+            </div>
+            <span class="admin-panel__icon" aria-hidden="true">▧</span>
+          </div>
+
+          <div class="admin-field">
+            <span class="admin-label">Galeria zdjęć <span class="admin-label__optional">Opcjonalna</span></span>
+            <label class="admin-upload admin-upload--compact" for="news-gallery-input">
+              <input class="visually-hidden" id="news-gallery-input" name="gallery" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
+              <span class="admin-upload__icon" aria-hidden="true">▦</span>
+              <strong>Dodaj zdjęcia do galerii</strong>
+              <span>Możesz wybrać kilka plików jednocześnie.</span>
+              <span class="admin-upload__button">Wybierz zdjęcia</span>
+            </label>
+            <div class="admin-gallery-preview" id="news-gallery-preview" data-component="news-gallery-preview" aria-live="polite"></div>
+            <div class="admin-upload-actions"><span class="admin-field__hint">Możesz zaznaczyć wiele zdjęć.</span><button class="admin-text-button" id="news-gallery-clear" type="button" disabled>Wyczyść galerię</button></div>
+          </div>
+
+          <div class="admin-field">
+            <span class="admin-label">Pliki do pobrania <span class="admin-label__optional">Opcjonalne</span></span>
+            <label class="admin-upload admin-upload--compact" for="news-attachments-input">
+              <input class="visually-hidden" id="news-attachments-input" name="attachments" type="file" multiple>
+              <span class="admin-upload__icon" aria-hidden="true">⇩</span>
+              <strong>Dodaj pliki do pobrania</strong>
+              <span>PDF, DOCX, XLSX i inne materiały.</span>
+              <span class="admin-upload__button">Wybierz pliki</span>
+            </label>
+            <ul class="admin-attachment-list" id="news-attachments-list" data-component="news-attachments-list" aria-live="polite"></ul>
+            <div class="admin-upload-actions"><span class="admin-field__hint">Każdy plik będzie widoczny jako osobny odnośnik.</span><button class="admin-text-button" id="news-attachments-clear" type="button" disabled>Wyczyść pliki</button></div>
+          </div>
+        </section>
+
+        <div class="admin-editor-actions">
+          <div class="admin-editor-actions__status" id="news-editor-status" role="status" aria-live="polite">Wypełnij wymagane pola, aby przygotować artykuł.</div>
+          <div class="admin-editor-actions__buttons">
+            <button class="button button--danger-outline" id="news-delete-button" type="button" hidden>Usuń artykuł</button>
+            <button class="button button--secondary" id="news-cancel-edit" type="button" hidden>Anuluj edycję</button>
+            <button class="button button--secondary" id="news-save-draft" type="button">Zapisz szkic</button>
+            <button class="button button--secondary" id="news-preview-button" type="button">Podgląd artykułu</button>
+            <button class="button button--primary" id="news-publish-button" type="button">Opublikuj <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="admin-sidebar" aria-label="Informacje o edytorze">
+        <section class="admin-sidebar-card admin-sidebar-card--green">
+          <span class="admin-sidebar-card__eyebrow">PODGLĄD OPISU</span>
+          <h2>Tak wpis będzie wyglądał na liście aktualności</h2>
+          <div class="admin-mini-news-card" id="news-mini-card">
+            <div class="admin-mini-news-card__image" id="news-mini-card-image"><span>Zdjęcie główne</span></div>
+            <div class="admin-mini-news-card__body">
+              <span class="news-card__category" id="news-mini-category" data-accent="green">Kategoria</span>
+              <strong id="news-mini-title">Tytuł artykułu</strong>
+              <p id="news-mini-excerpt">Tutaj pojawi się opis artykułu.</p>
+              <span class="admin-mini-news-card__date" id="news-mini-date">Data publikacji: automatyczna</span>
+            </div>
+          </div>
+          <p class="admin-sidebar-card__hint">Podgląd aktualizuje się podczas edycji. To karta poglądowa, nie prawdziwy wpis na publicznej stronie.</p>
+        </section>
+
+        <section class="admin-sidebar-card">
+          <span class="admin-sidebar-card__eyebrow">JAK DZIAŁA DATA?</span>
+          <h2>Automatyczne znaczniki czasu</h2>
+          <dl class="admin-timestamp-list">
+            <div><dt>Utworzono</dt><dd>Przy pierwszym zapisie szkicu</dd></div>
+            <div><dt>Opublikowano</dt><dd>W chwili publikacji</dd></div>
+            <div><dt>Zmieniono</dt><dd>Przy każdym kolejnym zapisie</dd></div>
+          </dl>
+        </section>
+
+        <section class="admin-sidebar-card admin-sidebar-card--accent">
+          <span class="admin-sidebar-card__eyebrow">WAŻNE</span>
+          <h2>Pliki w wersji demonstracyjnej</h2>
+          <p>Zdjęcie główne i zdjęcia galerii są optymalizowane przed wysłaniem. Dokumenty i pozostałe załączniki są zapisywane na serwerze.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog class="admin-preview-dialog" id="news-preview-dialog" aria-labelledby="news-preview-dialog-title">
+    <div class="admin-preview-dialog__header">
+      <div>
+        <span class="admin-panel__step">PODGLĄD</span>
+        <h2 id="news-preview-dialog-title">Podgląd artykułu</h2>
+      </div>
+      <button class="admin-icon-button" id="news-preview-close" type="button" aria-label="Zamknij podgląd">×</button>
+    </div>
+    <div class="admin-preview-dialog__content" id="news-preview-content"></div>
+    <div class="admin-preview-dialog__footer">
+      <span>To tylko podgląd — wpis nie jest jeszcze publikowany.</span>
+      <button class="button button--primary" id="news-preview-close-bottom" type="button">Wróć do edycji</button>
+    </div>
+  </dialog>
+
+  <footer class="admin-footer" id="admin-footer">
+    <span>© ZST Tarnowo Podgórne · demonstracyjny panel administracyjny</span>
+    <a href="../blueprint.html">Blueprint · dokumentacja komponentów</a>
+  </footer>
+</body>
+</html>

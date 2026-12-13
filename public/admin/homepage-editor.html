@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#82bb23">
+  <meta name="description" content="Edytor zdjęć i ustawień nagłówka strony głównej ZST Tarnowo Podgórne.">
+  <title>Strona główna — Panel administracyjny — ZST</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/homepage-admin.css">
+  <script src="../js/site-media.js" defer></script>
+  <script src="../js/homepage-data.js" defer></script>
+  <script src="../js/admin-homepage-editor.js" defer></script>
+</head>
+<body class="admin-page homepage-admin-page">
+  <a class="skip-link" href="#main-content">Przejdź do edytora</a>
+  <header class="admin-header" id="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../index.html" aria-label="ZST — strona główna" title="Zobacz stronę publiczną">
+        <img class="admin-brand__logo" src="../assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych" width="456" height="67"><span class="admin-brand__context">Panel administracyjny · wersja demonstracyjna</span>
+      </a>
+      <div class="admin-header__actions"><a class="admin-header__dashboard" href="index.html">⌂ Panel główny</a><a class="admin-header__back" href="../index.html">Zobacz stronę publiczną ↗</a></div>
+    </div>
+  </header>
+
+  <div class="homepage-editor-toast" id="homepage-editor-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <main class="admin-main" id="main-content">
+    <div class="admin-page-heading">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne"><a href="../index.html">Strona główna</a><span aria-hidden="true">/</span><a href="index.html">Panel administracyjny</a><span aria-hidden="true">/</span><span aria-current="page">Nagłówek strony</span></nav>
+      <div class="admin-page-heading__row">
+        <div><p class="eyebrow eyebrow--accent-yellow">Wygląd strony publicznej</p><h1>Nagłówek strony głównej</h1><p class="admin-page-heading__lead">Zarządzaj zdjęciami w karuzeli, ich kolejnością oraz tempem zmiany slajdów.</p></div>
+        <span class="admin-demo-label"><span aria-hidden="true">●</span> Panel serwerowy</span>
+      </div>
+    </div>
+
+    <div class="admin-notice" role="note"><span class="admin-notice__icon" aria-hidden="true">i</span><p><strong>Dane serwerowe.</strong> Ustawienia karuzeli są zapisywane na serwerze, a zdjęcia trafiają do wspólnego magazynu plików. Zmiany są widoczne dla wszystkich odwiedzających.</p></div>
+
+    <div class="homepage-admin-layout">
+      <section class="admin-panel homepage-settings-panel" aria-labelledby="homepage-settings-title">
+        <div class="admin-panel__heading"><div><span class="admin-panel__step">01 · ANIMACJA</span><h2 id="homepage-settings-title">Tempo karuzeli</h2><p>Ustaw czas prezentowania zdjęcia i szybkość samego przesunięcia.</p></div><span class="admin-panel__icon">◷</span></div>
+        <div class="admin-field"><label for="hero-display-time">Czas wyświetlania jednego zdjęcia</label><div class="homepage-admin-number"><input class="admin-input" id="hero-display-time" type="number" min="2" max="30" step="0.5" value="5.5"><span>sekund</span></div><span class="admin-field__hint">Po upływie tego czasu karuzela przejdzie do kolejnego zdjęcia. Zakres: 2–30 sekund.</span></div>
+        <div class="admin-field"><label for="hero-transition-time">Czas przesunięcia zdjęcia</label><div class="homepage-admin-number"><input class="admin-input" id="hero-transition-time" type="number" min="0.25" max="4" step="0.05" value="1.1"><span>sekund</span></div><span class="admin-field__hint">Określa, jak długo trwa animacja przejścia między zdjęciami. Zakres: 0,25–4 sekundy.</span></div>
+        <div class="homepage-admin-settings-note"><strong>Wskazówka</strong><span>Przykładowe ustawienie: zdjęcie widoczne przez 5,5 s, a przesunięcie trwa 1,1 s.</span></div>
+      </section>
+
+      <section class="admin-panel homepage-slides-panel" aria-labelledby="homepage-slides-title">
+        <div class="admin-panel__heading"><div><span class="admin-panel__step">02 · ZDJĘCIA</span><h2 id="homepage-slides-title">Zdjęcia w nagłówku</h2><p>Dodawaj własne zdjęcia i zmieniaj ich kolejność. Możesz dodać maksymalnie 10 slajdów.</p></div><span class="admin-panel__icon">▧</span></div>
+        <label class="admin-upload homepage-upload" for="hero-image-input">
+          <input class="visually-hidden" id="hero-image-input" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          <span class="admin-upload__icon" aria-hidden="true">＋</span><strong>Dodaj zdjęcia do karuzeli</strong><span>JPG, PNG lub WEBP · maks. 12 MB na plik przed optymalizacją</span><span class="admin-upload__button">Wybierz zdjęcia</span>
+        </label>
+        <div class="homepage-slide-list" id="homepage-slide-list" aria-live="polite"></div>
+        <p class="homepage-slide-limit" id="homepage-slide-limit">0 / 10 zdjęć</p>
+        <div class="homepage-admin-actions"><button class="button button--primary" id="homepage-save-button" type="button">Zapisz ustawienia</button><button class="button button--secondary" id="homepage-reset-button" type="button">Przywróć domyślne</button></div>
+      </section>
+    </div>
+  </main>
+  <footer class="admin-footer"><span>Panel ZST · edytor nagłówka strony głównej</span><a href="../blueprint.html">Otwórz Blueprint</a></footer>
+</body>
+</html>

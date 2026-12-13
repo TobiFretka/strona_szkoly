@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#82bb23">
+  <meta name="description" content="Główny panel administracyjny demonstracyjnej witryny ZST Tarnowo Podgórne.">
+  <title>Panel administracyjny — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/admin-dashboard.css">
+  <script src="../js/staff-data.js" defer></script>
+  <script src="../js/projects-data.js" defer></script>
+  <script src="../js/directions-data.js" defer></script>
+  <script src="../js/news-data.js" defer></script>
+  <script src="../js/documents-data.js" defer></script>
+  <script src="../js/student-data.js" defer></script>
+  <script src="../js/library-data.js" defer></script>
+  <script src="../js/contact-data.js" defer></script>
+  <script src="../js/admin-dashboard.js" defer></script>
+</head>
+<body class="admin-page admin-dashboard-page">
+  <a class="skip-link" href="#main-content">Przejdź do panelu</a>
+  <header class="admin-header" id="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../index.html" aria-label="ZST — strona główna" title="Zobacz stronę publiczną">
+        <img class="admin-brand__logo" src="../assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych" width="456" height="67"><span class="admin-brand__context">Panel administracyjny</span>
+      </a>
+      <a class="admin-header__back" href="../index.html">Strona publiczna <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="admin-main" id="main-content">
+    <div class="admin-page-heading">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne"><a href="../index.html">Strona publiczna</a><span aria-hidden="true">/</span><span aria-current="page">Panel administracyjny</span></nav>
+      <div class="admin-page-heading__row">
+        <div><p class="eyebrow eyebrow--accent-yellow">Zarządzanie witryną</p><h1>Panel główny</h1><p class="admin-page-heading__lead">Wybierz obszar strony, który chcesz edytować. W jednym miejscu znajdziesz wszystkie dostępne narzędzia demonstracyjne.</p></div>
+        <span class="admin-demo-label"><span aria-hidden="true">●</span> Etap integracji</span>
+      </div>
+    </div>
+
+    <div class="admin-notice" role="note"><span class="admin-notice__icon" aria-hidden="true">i</span><p><strong>Panel serwerowy.</strong> Wszystkie główne edytory treści zapisują teraz dane we wspólnym magazynie JSON i plików na serwerze. Każdy administrator ma osobne konto z jednakowymi uprawnieniami.</p><p><a href="/admin/history">Historia działań (tylko do odczytu)</a> · <a href="/admin/logout">Wyloguj</a></p></div>
+
+    <section class="admin-dashboard-stats" aria-label="Stan zawartości strony">
+      <article class="admin-dashboard-stat"><span class="admin-dashboard-stat__label">Karty pracowników</span><strong id="dashboard-staff-count">—</strong><span class="admin-dashboard-stat__hint">Dyrekcja, nauczyciele i kierownictwo</span></article>
+      <article class="admin-dashboard-stat"><span class="admin-dashboard-stat__label">Kierunki kształcenia</span><strong id="dashboard-directions-count">—</strong><span class="admin-dashboard-stat__hint" id="dashboard-directions-points">Dane rekrutacyjne do uzupełnienia</span></article>
+      <article class="admin-dashboard-stat"><span class="admin-dashboard-stat__label">Projekty</span><strong id="dashboard-projects-count">—</strong><span class="admin-dashboard-stat__hint">Projekty szkolne, uczniowskie i mobilności</span></article>
+      <article class="admin-dashboard-stat"><span class="admin-dashboard-stat__label">Partnerzy</span><strong id="dashboard-partners-count">—</strong><span class="admin-dashboard-stat__hint">Wstępny katalog wymagający weryfikacji</span></article>
+      <article class="admin-dashboard-stat"><span class="admin-dashboard-stat__label">Opublikowane aktualności</span><strong id="dashboard-news-count">—</strong><span class="admin-dashboard-stat__hint">Wpisy widoczne na stronie publicznej</span></article>
+      <article class="admin-dashboard-stat"><span class="admin-dashboard-stat__label">Dokumenty</span><strong id="dashboard-documents-count">—</strong><span class="admin-dashboard-stat__hint">Widoczne pliki, linki i przykłady</span></article>
+      <article class="admin-dashboard-stat"><span class="admin-dashboard-stat__label">Pozycje samorządu</span><strong id="dashboard-council-count">—</strong><span class="admin-dashboard-stat__hint">Skład samorządu uczniowskiego</span></article>
+      <article class="admin-dashboard-stat"><span class="admin-dashboard-stat__label">Zasoby biblioteki</span><strong id="dashboard-library-count">—</strong><span class="admin-dashboard-stat__hint">Linki i materiały czytelnicze</span></article>
+      <article class="admin-dashboard-stat"><span class="admin-dashboard-stat__label">Nowe zgłoszenia</span><strong id="dashboard-contact-count">—</strong><span class="admin-dashboard-stat__hint">Wiadomości z formularza kontaktowego</span></article>
+    </section>
+
+    <section class="admin-dashboard-section" aria-labelledby="available-editors-title">
+      <div class="admin-dashboard-section__heading"><div><p class="eyebrow eyebrow--accent-green">Dostępne narzędzia</p><h2 id="available-editors-title">Edytory witryny</h2><p>Otwórz wybrany moduł, aby zarządzać jego zawartością.</p></div><span class="admin-dashboard-section__count">10 edytorów</span></div>
+      <div class="admin-dashboard-grid">
+        <a class="admin-dashboard-card" href="homepage-editor.html">
+          <span class="admin-dashboard-card__icon" aria-hidden="true">▧</span>
+          <span class="admin-dashboard-card__content"><strong>Strona główna</strong><span>Zdjęcia w nagłówku, ich kolejność oraz tempo karuzeli.</span><small>Otwórz edytor <b aria-hidden="true">→</b></small></span>
+          <span class="admin-dashboard-card__status">Dostępny</span>
+        </a>
+        <a class="admin-dashboard-card" href="news-editor.html" data-dashboard-news>
+          <span class="admin-dashboard-card__icon" aria-hidden="true">▤</span>
+          <span class="admin-dashboard-card__content"><strong>Aktualności</strong><span>Tworzenie szkiców, modułów treści, galerii i załączników.</span><small>Otwórz edytor <b aria-hidden="true">→</b></small></span>
+          <span class="admin-dashboard-card__status">Dostępny</span>
+        </a>
+        <a class="admin-dashboard-card" href="staff-editor.html">
+          <span class="admin-dashboard-card__icon" aria-hidden="true">♙</span>
+          <span class="admin-dashboard-card__content"><strong>Pracownicy</strong><span>Dyrekcja, grono pedagogiczne i kierownik szkolenia praktycznego.</span><small>Otwórz edytor <b aria-hidden="true">→</b></small></span>
+          <span class="admin-dashboard-card__status">Dostępny</span>
+        </a>
+        <a class="admin-dashboard-card" href="project-editor.html">
+          <span class="admin-dashboard-card__icon" aria-hidden="true">▧</span>
+          <span class="admin-dashboard-card__content"><strong>Projekty i partnerzy</strong><span>Projekty szkolne, uczniowskie, Erasmus+ oraz katalog partnerów.</span><small>Otwórz edytor <b aria-hidden="true">→</b></small></span>
+          <span class="admin-dashboard-card__status">Dostępny</span>
+        </a>
+        <a class="admin-dashboard-card" href="directions-editor.html">
+          <span class="admin-dashboard-card__icon" aria-hidden="true">⌂</span>
+          <span class="admin-dashboard-card__content"><strong>Kierunki kształcenia</strong><span>Katalog zawodów, opisy, kwalifikacje i progi punktowe z poprzedniej rekrutacji.</span><small>Otwórz edytor <b aria-hidden="true">→</b></small></span>
+          <span class="admin-dashboard-card__status">Dostępny</span>
+        </a>
+        <a class="admin-dashboard-card" href="student-content-editor.html">
+          <span class="admin-dashboard-card__icon" aria-hidden="true">♙</span>
+          <span class="admin-dashboard-card__content"><strong>Dla ucznia</strong><span>Karty samorządu ze zdjęciami, osoby wspierające uczniów i treść doradztwa zawodowego.</span><small>Otwórz edytor <b aria-hidden="true">→</b></small></span>
+          <span class="admin-dashboard-card__status">Dostępny</span>
+        </a>
+        <a class="admin-dashboard-card" href="library-editor.html">
+          <span class="admin-dashboard-card__icon" aria-hidden="true">▣</span>
+          <span class="admin-dashboard-card__content"><strong>Biblioteka</strong><span>Godziny otwarcia, lokalizacja, kontakt i zasoby biblioteczne.</span><small>Otwórz edytor <b aria-hidden="true">→</b></small></span>
+          <span class="admin-dashboard-card__status">Dostępny</span>
+        </a>
+        <a class="admin-dashboard-card" href="documents-editor.html" data-dashboard-documents>
+          <span class="admin-dashboard-card__icon" aria-hidden="true">⇩</span>
+          <span class="admin-dashboard-card__content"><strong>Dokumenty</strong><span>Dodawanie pliku lub linku, kategorie, opisy, widoczność i zarządzanie biblioteką.</span><small>Otwórz edytor <b aria-hidden="true">→</b></small></span>
+          <span class="admin-dashboard-card__status">Dostępny</span>
+        </a>
+        <a class="admin-dashboard-card" href="contact-inbox.html" data-dashboard-contact>
+          <span class="admin-dashboard-card__icon" aria-hidden="true">✉</span>
+          <span class="admin-dashboard-card__content"><strong>Kontakt i zgłoszenia</strong><span>Edycja danych na publicznej stronie Kontakt oraz obsługa wiadomości z formularza.</span><small>Otwórz edytor <b aria-hidden="true">→</b></small></span>
+          <span class="admin-dashboard-card__status">Dostępny</span>
+        </a>
+        <a class="admin-dashboard-card" href="footer-editor.html">
+          <span class="admin-dashboard-card__icon" aria-hidden="true">◎</span>
+          <span class="admin-dashboard-card__content"><strong>Stopka i media społecznościowe</strong><span>Ustawianie linków i widoczności ikon profili społecznościowych na wszystkich podstronach.</span><small>Otwórz edytor <b aria-hidden="true">→</b></small></span>
+          <span class="admin-dashboard-card__status">Dostępny</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="admin-dashboard-section" aria-labelledby="planned-editors-title">
+      <div class="admin-dashboard-section__heading"><div><p class="eyebrow eyebrow--accent-red">Kolejne etapy</p><h2 id="planned-editors-title">Moduły planowane</h2><p>Miejsce przygotowane na kolejne narzędzie administracyjne.</p></div><span class="admin-dashboard-section__count">1 moduł</span></div>
+      <div class="admin-dashboard-grid admin-dashboard-grid--planned">
+        <article class="admin-dashboard-card admin-dashboard-card--planned" aria-disabled="true"><span class="admin-dashboard-card__icon" aria-hidden="true">⚙</span><span class="admin-dashboard-card__content"><strong>Ustawienia witryny</strong><span>Ustawienia publicznej strony, menu, stopki i danych kontaktowych.</span><small>Moduł nie został jeszcze przygotowany.</small></span><span class="admin-dashboard-card__status admin-dashboard-card__status--planned">Wkrótce</span></article>
+      </div>
+    </section>
+
+    <div class="admin-dashboard-footnote"><strong>Informacja o przechowywaniu danych</strong><p>Wszystkie moduły treści zapisują dane na serwerze w plikach JSON, a przesłane obrazy i dokumenty w katalogu storage/uploads. Dziennik działań jest zapisywany po stronie serwera i dostępny wyłącznie do odczytu.</p></div>
+  </main>
+
+  <footer class="admin-footer"><span>Panel ZST · etap integracji backendu</span><a href="../blueprint.html">Otwórz Blueprint</a></footer>
+</body>
+</html>

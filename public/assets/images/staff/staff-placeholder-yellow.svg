@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder zdjęcia pracownika</title>
+  <desc id="desc">Prosta ilustracja zastępcza sylwetki osoby na jasnożółtym tle, bez dekoracyjnej poświaty.</desc>
+  <rect width="640" height="760" fill="#fffbd1"/>
+  <circle cx="320" cy="246" r="92" fill="#6f6f6e"/>
+  <path d="M132 700c8-150 83-244 188-244s180 94 188 244" fill="#6f6f6e"/>
+  <path d="M0 0h640v16H0z" fill="#fbea00"/>
+</svg>

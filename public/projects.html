@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projekty szkolne, uczniowskie i mobilności zagraniczne ZST Tarnowo Podgórne.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Projekty i partnerzy — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/projects-data.js" defer></script>
+  <script src="js/projects.js" defer></script>
+</head>
+<body class="projects-page">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ZST Tarnowo Podgórne — strona główna">
+        <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+      </a>
+      <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle__label">Menu</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Nawigacja główna">
+        <a class="site-nav__link" href="index.html">Strona główna</a>
+        <a class="site-nav__link" href="news.html">Aktualności</a>
+        <a class="site-nav__link" href="o-szkole.html">O szkole</a>
+        <a class="site-nav__link" href="dla-ucznia.html">Dla ucznia</a>
+        <a class="site-nav__link" href="documents.html">Dokumenty</a>
+        <a class="site-nav__link" href="kierunki.html">Kierunki kształcenia</a>
+        <a class="site-nav__link site-nav__link--active" href="projects.html" aria-current="page">Projekty i partnerzy</a>
+        <a class="site-nav__link" href="contact.html">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro projects-page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+          <a href="index.html">Strona główna</a><span aria-hidden="true">/</span><span aria-current="page">Projekty i partnerzy</span>
+        </nav>
+        <div class="page-intro__content">
+          <div>
+            <p class="eyebrow eyebrow--accent-yellow">Współpraca · rozwój · inicjatywy</p>
+            <h1 id="page-title">Projekty i partnerzy</h1>
+            <p class="page-intro__lead">Szkolne inicjatywy, pomysły uczniów i doświadczenia zdobywane podczas mobilności zagranicznych — pokazane w formie dopasowanej do ich charakteru.</p>
+            <div class="projects-intro__actions">
+              <a class="button button--primary" href="#projects-school">Poznaj projekty <span aria-hidden="true">↓</span></a>
+              <a class="button button--secondary" href="#projects-partners">Nasi partnerzy</a>
+            </div>
+          </div>
+          <div class="page-intro__stamp page-intro__stamp--projects" aria-hidden="true"><span>PROJ</span><small>Projekty<br>i partnerzy</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-overview section" aria-label="Kategorie projektów">
+      <div class="container">
+        <div class="projects-overview__grid">
+          <a class="projects-overview-card projects-overview-card--school" href="#projects-school"><span class="projects-overview-card__number">01</span><span class="projects-overview-card__icon" aria-hidden="true">▤</span><strong>Projekty szkolne</strong><span>Programy, inicjatywy i dokumentacja</span><span class="projects-overview-card__link">Przejdź do sekcji →</span></a>
+          <a class="projects-overview-card projects-overview-card--student" href="#projects-student"><span class="projects-overview-card__number">02</span><span class="projects-overview-card__icon" aria-hidden="true">✳</span><strong>Projekty uczniowskie</strong><span>Pomysły, działania i osiągnięcia</span><span class="projects-overview-card__link">Przejdź do sekcji →</span></a>
+          <a class="projects-overview-card projects-overview-card--erasmus" href="#projects-erasmus"><span class="projects-overview-card__number">03</span><span class="projects-overview-card__icon" aria-hidden="true">↗</span><strong>Erasmus+ i mobilności</strong><span>Praktyki, relacje i doświadczenia</span><span class="projects-overview-card__link">Przejdź do sekcji →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-search-section" aria-label="Wyszukiwarka projektów">
+      <div class="container projects-search-section__inner">
+        <div><p class="eyebrow eyebrow--accent-red">Znajdź inicjatywę</p><h2>Wyszukaj projekt</h2></div>
+        <label class="projects-search" for="project-search"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Wpisz nazwę lub słowo kluczowe…" autocomplete="off"></label>
+        <p class="projects-search-status" id="project-results-status" aria-live="polite">Wczytywanie projektów…</p>
+      </div>
+    </section>
+
+    <section class="projects-section projects-school-section section" id="projects-school" aria-labelledby="projects-school-title">
+      <div class="container">
+        <div class="projects-section-heading">
+          <div><p class="eyebrow eyebrow--accent-green">01 · Inicjatywy szkoły</p><h2 id="projects-school-title">Projekty szkolne</h2><p>Projekty realizowane przez szkołę. Przy części z nich ważnym elementem są dokumenty, harmonogramy i materiały organizacyjne — dlatego pokazujemy je w uporządkowanym katalogu.</p></div>
+          <span class="projects-section-heading__mark" aria-hidden="true">01</span>
+        </div>
+        <div class="school-project-list" id="school-project-list" data-component="school-project-list" data-source="projects"></div>
+        <div class="projects-empty-state" id="school-projects-empty" hidden><strong>Nie znaleziono projektów szkolnych.</strong><span>Zmień wyszukiwaną frazę.</span></div>
+        <div class="projects-records-note"><strong>Dokumentacja towarzysząca</strong><p>Pozycje takie jak zmiany danych administratora lub numeru projektu zostaną przypisane do właściwych projektów jako dokumenty lub informacje uzupełniające — nie będą osobnymi projektami.</p></div>
+      </div>
+    </section>
+
+    <section class="projects-section projects-student-section section section--muted" id="projects-student" aria-labelledby="projects-student-title">
+      <div class="container">
+        <div class="projects-section-heading">
+          <div><p class="eyebrow eyebrow--accent-red">02 · Pomysły młodych</p><h2 id="projects-student-title">Projekty uczniowskie</h2><p>Inicjatywy uczniów zasługują na własną prezentację — z opisem pomysłu, działań, zespołu i rezultatów, a nie tylko jako pozycje na liście.</p></div>
+          <span class="projects-section-heading__mark projects-section-heading__mark--red" aria-hidden="true">02</span>
+        </div>
+        <div class="student-project-grid" id="student-project-grid" data-component="student-project-grid" data-source="projects"></div>
+        <div class="projects-empty-state" id="student-projects-empty" hidden><strong>Nie znaleziono projektów uczniowskich.</strong><span>Zmień wyszukiwaną frazę.</span></div>
+      </div>
+    </section>
+
+    <section class="projects-section projects-erasmus-section section" id="projects-erasmus" aria-labelledby="projects-erasmus-title">
+      <div class="container">
+        <div class="projects-section-heading projects-section-heading--erasmus">
+          <div><p class="eyebrow eyebrow--accent-yellow">03 · Doświadczenie poza szkołą</p><h2 id="projects-erasmus-title">Erasmus+ i mobilności zagraniczne</h2><p>Mobilności przedstawiamy jako osobne historie: miejsce, praktyki zawodowe, kolejne relacje, fotografie i dokumenty projektu.</p></div>
+          <span class="projects-section-heading__mark projects-section-heading__mark--yellow" aria-hidden="true">03</span>
+        </div>
+        <div class="erasmus-project-list" id="erasmus-project-list" data-component="erasmus-project-list" data-source="projects"></div>
+        <div class="projects-empty-state" id="erasmus-projects-empty" hidden><strong>Nie znaleziono mobilności.</strong><span>Zmień wyszukiwaną frazę.</span></div>
+        <div class="erasmus-funding-note" id="erasmus-funding-note"><span class="erasmus-funding-note__symbol" aria-hidden="true">EU</span><div><strong>Oznaczenia i informacje o finansowaniu</strong><p>Oficjalne logotypy, formuły i informacje o finansowaniu pokażemy przy konkretnym projekcie — zgodnie z jego dokumentacją. Nie używamy jednego zestawu znaków dla wszystkich mobilności.</p></div></div>
+      </div>
+    </section>
+
+    <section class="projects-partners-section section" id="projects-partners" aria-labelledby="projects-partners-title">
+      <div class="container">
+        <div class="projects-partners-heading">
+          <div><p class="eyebrow eyebrow--accent-red">Współpraca ze środowiskiem</p><h2 id="projects-partners-title">Partnerzy i przedsiębiorstwa</h2><p>Lista nazw przeniesiona z dotychczasowej witryny. Przed publikacją należy potwierdzić aktualność współpracy i pisownię nazw.</p></div>
+          <div class="projects-partner-controls" aria-label="Przewijanie listy partnerów"><button class="admin-icon-button" type="button" data-partner-scroll="previous" aria-label="Przewiń listę partnerów w lewo">←</button><button class="admin-icon-button" type="button" data-partner-scroll="next" aria-label="Przewiń listę partnerów w prawo">→</button></div>
+        </div>
+        <div class="projects-partners-viewport" id="projects-partner-viewport" tabindex="0" role="region" aria-label="Lista partnerów — przewijana poziomo"><div class="projects-partners-track" id="projects-partner-track" data-component="partner-list" data-source="partners"></div></div>
+        <p class="partner-note">Kafelki prezentują nazwy tekstowe lub dodane logotypy. Wstępny katalog nie potwierdza aktualnego statusu współpracy.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main">
+      <div class="site-footer__identity">
+        <a class="brand brand--footer" href="index.html"><img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67"></a>
+        <p>Wersja demonstracyjna nowej witryny szkoły.</p>
+      </div>
+      <div class="site-footer__links">
+        <div><h2 class="site-footer__heading">Nawigacja</h2><a href="index.html">Strona główna</a><a href="news.html">Aktualności</a><a href="o-szkole.html">O szkole</a><a href="projects.html">Projekty i partnerzy</a><a href="documents.html">Dokumenty</a><a href="kierunki.html">Kierunki kształcenia</a></div>
+        <div><h2 class="site-footer__heading">Informacje</h2><span>BIP — do uzupełnienia</span><span>Dostępność — do uzupełnienia</span><a href="blueprint.html">Blueprint (narzędzie)</a></div>
+      <div data-server-footer-socials></div></div>
+    </div>
+    <div class="site-footer__bottom"><div class="container site-footer__bottom-inner"><span>© ZST Tarnowo Podgórne · projekt demonstracyjny</span><span>Przykładowe dane nie są przeznaczone do publikacji.</span></div></div>
+  </footer>
+</body>
+</html>

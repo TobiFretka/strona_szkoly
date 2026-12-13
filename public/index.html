@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zespół Szkół Technicznych w Tarnowie Podgórnym — oferta kształcenia, aktualności, informacje dla uczniów i projekty szkoły.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Zespół Szkół Technicznych — Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/news.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/news-data.js" defer></script>
+  <script src="js/homepage-news.js" defer></script>
+  <script src="js/projects-data.js" defer></script>
+  <script src="js/homepage-partners.js" defer></script>
+  <script src="js/site-media.js" defer></script>
+  <script src="js/homepage-data.js" defer></script>
+  <script src="js/hero-slider.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ZST Tarnowo Podgórne — strona główna">
+        <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+      </a>
+
+      <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Nawigacja główna">
+        <a class="site-nav__link" href="news.html">Aktualności</a>
+        <a class="site-nav__link" href="o-szkole.html">O szkole</a>
+        <a class="site-nav__link" href="dla-ucznia.html">Dla ucznia</a>
+        <a class="site-nav__link" href="documents.html">Dokumenty</a>
+        <a class="site-nav__link" href="kierunki.html">Kierunki kształcenia</a>
+        <a class="site-nav__link" href="projects.html">Projekty i partnerzy</a>
+        <a class="site-nav__link" href="contact.html">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="container home-hero__inner">
+        <div class="home-hero__content">
+          <span class="home-hero__brand-stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <p class="eyebrow eyebrow--light">Zespół Szkół Technicznych · Tarnowo Podgórne</p>
+          <!-- Copy below is provisional and must be approved before public launch. -->
+          <h1 id="home-title">Wiedza, umiejętności i <span>możliwości.</span></h1>
+          <p class="home-hero__lead">Poznaj szkołę, ofertę kształcenia i informacje, które pomagają być na bieżąco.</p>
+          <div class="home-hero__actions">
+            <a class="button button--hero" href="kierunki.html">Poznaj kierunki <span aria-hidden="true">→</span></a>
+            <a class="home-hero__secondary" href="news.html">Zobacz aktualności</a>
+            <a class="home-hero__secondary" href="kierunki.html#recruitment-calculator">Kalkulator punktów</a>
+          </div>
+        </div>
+
+        <figure class="home-hero__media" id="home-hero-media" data-component="hero-slider" data-slide-delay="5500" role="group" aria-roledescription="karuzela zdjęć" aria-label="Zdjęcia prezentujące szkołę">
+          <div class="home-hero__track" id="home-hero-track" data-hero-track>
+            <div class="home-hero__slide" data-hero-slide>
+              <img src="assets/images/school/school-building-03.webp" alt="Budynek Zespołu Szkół Technicznych w Tarnowie Podgórnym — widok z lotu ptaka." width="1600" height="1198" fetchpriority="high">
+            </div>
+            <div class="home-hero__slide" data-hero-slide>
+              <img src="assets/images/school/students-mechatronics-lab-01.webp" alt="Uczniowie podczas pracy przy stanowisku w pracowni mechatronicznej." width="1600" height="1067" loading="lazy">
+            </div>
+            <div class="home-hero__slide" data-hero-slide>
+              <img src="assets/images/school/students-computer-lab-01.webp" alt="Uczniowie podczas zajęć w pracowni informatycznej." width="1600" height="1067" loading="lazy">
+            </div>
+            <div class="home-hero__slide" data-hero-slide>
+              <img src="assets/images/school/cnc-workshop-01.webp" alt="Wyposażenie pracowni obróbki CNC w Zespole Szkół Technicznych." width="1600" height="1067" loading="lazy">
+            </div>
+          </div>
+          <figcaption class="home-hero__media-note">Budynek i pracownie ZST</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section home-shortcuts" aria-labelledby="shortcuts-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Szybki dostęp</p>
+            <h2 id="shortcuts-title">Najważniejsze informacje</h2>
+          </div>
+          <p class="section-heading__description">Szybkie przejścia do materiałów i informacji najczęściej potrzebnych uczniom oraz rodzicom.</p>
+        </div>
+
+        <!-- Stable container for future shortcuts supplied by the backend. -->
+        <div class="shortcut-grid" id="home-student-shortcuts" data-component="shortcut-list">
+          <a class="shortcut-card shortcut-card--available" href="documents.html" data-accent="green">
+            <span class="shortcut-card__icon" aria-hidden="true">▤</span>
+            <span class="shortcut-card__title">Dokumenty</span>
+            <span class="shortcut-card__description">Pliki i materiały szkolne w jednym miejscu.</span>
+            <span class="shortcut-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="shortcut-card shortcut-card--available" href="news.html" data-accent="red">
+            <span class="shortcut-card__icon" aria-hidden="true">▦</span>
+            <span class="shortcut-card__title">Aktualności</span>
+            <span class="shortcut-card__description">Wydarzenia, komunikaty i informacje z życia szkoły.</span>
+            <span class="shortcut-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="shortcut-card shortcut-card--available" href="kierunki.html" data-accent="yellow">
+            <span class="shortcut-card__icon" aria-hidden="true">⌂</span>
+            <span class="shortcut-card__title">Kierunki kształcenia</span>
+            <span class="shortcut-card__description">Poznaj wstępną listę kierunków technikum i szkoły branżowej.</span>
+            <span class="shortcut-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="shortcut-card shortcut-card--available" href="dla-ucznia.html" data-accent="gray">
+            <span class="shortcut-card__icon" aria-hidden="true">♙</span>
+            <span class="shortcut-card__title">Dla ucznia</span>
+            <span class="shortcut-card__description">Samorząd, wsparcie, biblioteka i najważniejsze materiały.</span>
+            <span class="shortcut-card__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-news-section" id="home-news-section" aria-labelledby="home-news-title">
+      <div class="container">
+        <div class="section-heading home-news-section__heading">
+          <div>
+            <p class="eyebrow eyebrow--accent-red">Co słychać w szkole?</p>
+            <h2 id="home-news-title">Aktualności</h2>
+            <p class="section-heading__description">Wyróżnione informacje i najnowsze wpisy z życia szkoły.</p>
+          </div>
+          <a class="text-link" href="news.html">Wszystkie aktualności <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-news-layout" id="home-news-list" data-component="home-news-list" data-source="news">
+          <div id="home-featured-news" data-component="featured-news" aria-label="Wyróżniona aktualność"></div>
+          <div class="home-news-latest" id="home-latest-news" data-component="latest-news" aria-label="Dwie najnowsze aktualności"></div>
+        </div>
+        <div class="home-news-empty" id="home-news-empty" hidden>
+          <strong>Brak opublikowanych aktualności.</strong>
+          <span>Gdy pojawią się nowe wpisy, zostaną wyświetlone w tym miejscu.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-spaces-section" aria-labelledby="home-spaces-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow--accent-yellow">Nauka w praktyce</p>
+            <h2 id="home-spaces-title">Poznaj szkołę od środka</h2>
+          </div>
+          <p class="section-heading__description">Wybrane fotografie budynku i pracowni udostępnione na potrzeby projektu nowej witryny.</p>
+        </div>
+        <div class="home-spaces-grid" id="home-school-gallery">
+          <a class="home-space-card home-space-card--featured" href="kierunki.html">
+            <img src="assets/images/school/students-mechatronics-lab-01.webp" alt="Uczniowie pracujący przy stanowisku w pracowni mechatronicznej" loading="lazy" width="1600" height="1067">
+            <span class="home-space-card__copy"><strong>Pracownie mechatroniczne</strong><small>Poznaj ofertę kształcenia</small></span>
+          </a>
+          <a class="home-space-card" href="kierunki.html">
+            <img src="assets/images/school/students-computer-lab-01.webp" alt="Uczniowie podczas zajęć w pracowni informatycznej" loading="lazy" width="1600" height="1067">
+            <span class="home-space-card__copy"><strong>Pracownia informatyczna</strong><small>Kierunki kształcenia</small></span>
+          </a>
+          <a class="home-space-card" href="kierunki.html">
+            <img src="assets/images/school/cnc-workshop-01.webp" alt="Wyposażenie pracowni CNC" loading="lazy" width="1600" height="1067">
+            <span class="home-space-card__copy"><strong>Pracownie CNC</strong><small>Techniczne umiejętności</small></span>
+          </a>
+          <a class="home-space-card" href="o-szkole.html">
+            <img src="assets/images/school/school-building-02.webp" alt="Budynek szkoły z widocznym logo Zespołu Szkół Technicznych" loading="lazy" width="1600" height="900">
+            <span class="home-space-card__copy"><strong>Nasza szkoła</strong><small>Poznaj ZST</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-projects-teaser" aria-labelledby="home-projects-title">
+      <div class="container home-projects-teaser__inner">
+        <div>
+          <p class="eyebrow eyebrow--light">Inicjatywy i współpraca</p>
+          <h2 id="home-projects-title">Projekty, które łączą naukę z praktyką</h2>
+          <p>Przegląd projektów szkolnych, inicjatyw uczniowskich oraz mobilności zagranicznych znajdziesz w jednej sekcji.</p>
+        </div>
+        <a class="button button--hero" href="projects.html">Poznaj projekty <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- Official local institutional marks and partner gallery. -->
+    <section class="section home-partners-section" id="home-partners" aria-labelledby="home-partners-title">
+      <div class="container">
+        <div class="home-partners-section__intro">
+          <p class="eyebrow">Tożsamość i współpraca</p>
+          <h2 id="home-partners-title">Instytucje i partnerzy szkoły</h2>
+          <p>Oryginalne znaki przekazane w materiałach ZST. Szczegółowe zestawy wymagane dla projektów unijnych będą przypisane do konkretnych projektów.</p>
+        </div>
+
+        <!-- Local image assets are used where supplied; unverified destination URLs remain text. -->
+        <div class="institutional-marks" id="home-institutional-marks" data-component="institutional-marks">
+          <div class="institutional-mark" data-mark="eu-funds">
+            <img class="institutional-mark__image" src="assets/images/logos/eu-flag.webp" alt="Flaga Unii Europejskiej" width="3840" height="2560" loading="lazy">
+            <span class="institutional-mark__name">Unia Europejska</span>
+            <span class="institutional-mark__status">Pełne oznaczenia programu przy odpowiednich projektach</span>
+          </div>
+          <div class="institutional-mark" data-mark="bip">
+            <img class="institutional-mark__image institutional-mark__image--bip" src="assets/images/logos/bip.webp" alt="Biuletyn Informacji Publicznej" width="1095" height="389" loading="lazy">
+            <span class="institutional-mark__name">Biuletyn Informacji Publicznej</span>
+            <span class="institutional-mark__status">Adres BIP do potwierdzenia</span>
+          </div>
+          <div class="institutional-mark" data-mark="tarnowo-podgorne">
+            <img class="institutional-mark__image institutional-mark__image--crest" src="assets/images/logos/tarnowo-podgorne-coat-of-arms.webp" alt="Herb Gminy Tarnowo Podgórne" width="960" height="1074" loading="lazy">
+            <span class="institutional-mark__name">Herb Gminy Tarnowo Podgórne</span>
+          </div>
+          <div class="institutional-mark" data-mark="polish-emblem">
+            <img class="institutional-mark__image institutional-mark__image--crest" src="assets/images/logos/polish-emblem.webp" alt="Godło Rzeczypospolitej Polskiej" width="250" height="295" loading="lazy">
+            <span class="institutional-mark__name">Godło Rzeczypospolitej Polskiej</span>
+          </div>
+        </div>
+
+        <div class="home-partners__heading">
+          <div>
+            <p class="eyebrow">Współpraca</p>
+            <h3 id="home-partners-gallery-title">Partnerzy i przedsiębiorstwa</h3>
+          </div>
+          <p class="partner-gallery-description">Logotypy przedsiębiorstw pochodzą z przekazanej paczki materiałów. Brakująca grafika jest zastępowana nazwą firmy.</p>
+        </div>
+
+        <!-- The second identical group creates a seamless visual loop and is hidden from assistive technology. -->
+        <div class="partner-marquee" id="home-partners-gallery" data-component="partner-gallery" role="region" tabindex="0" aria-labelledby="home-partners-gallery-title">
+          <div class="partner-marquee__track" id="home-partners-track">
+          <ul class="partner-marquee__group">
+              <li class="partner-card"><span class="partner-card__name">Adams</span></li>
+              <li class="partner-card"><span class="partner-card__name">Balma</span></li>
+              <li class="partner-card"><span class="partner-card__name">Bea Beleza Hair Studio</span></li>
+              <li class="partner-card"><span class="partner-card__name">Cukiernia Ryszard Gembiak</span></li>
+              <li class="partner-card"><span class="partner-card__name">Curtis Health</span></li>
+              <li class="partner-card"><span class="partner-card__name">Delta Box</span></li>
+              <li class="partner-card"><span class="partner-card__name">feNOmeble</span></li>
+              <li class="partner-card"><span class="partner-card__name">Fibaro</span></li>
+              <li class="partner-card"><span class="partner-card__name">Glutenex</span></li>
+              <li class="partner-card"><span class="partner-card__name">Gusma</span></li>
+              <li class="partner-card"><span class="partner-card__name">Herlitz</span></li>
+              <li class="partner-card"><span class="partner-card__name">Hochland Polska</span></li>
+              <li class="partner-card"><span class="partner-card__name">HSF ECommerce</span></li>
+              <li class="partner-card"><span class="partner-card__name">Imperial Tobacco</span></li>
+              <li class="partner-card"><span class="partner-card__name">Intrex</span></li>
+              <li class="partner-card"><span class="partner-card__name">Kimball</span></li>
+              <li class="partner-card"><span class="partner-card__name">Komplet</span></li>
+              <li class="partner-card"><span class="partner-card__name">Lidl Polska</span></li>
+              <li class="partner-card"><span class="partner-card__name">Millano</span></li>
+              <li class="partner-card"><span class="partner-card__name">Mondelez</span></li>
+              <li class="partner-card"><span class="partner-card__name">Noti</span></li>
+              <li class="partner-card"><span class="partner-card__name">NTT DATA Business Solutions</span></li>
+              <li class="partner-card"><span class="partner-card__name">Preston Packaging</span></li>
+              <li class="partner-card"><span class="partner-card__name">Schattdecor</span></li>
+              <li class="partner-card"><span class="partner-card__name">Solid Logistics</span></li>
+              <li class="partner-card"><span class="partner-card__name">TPBus</span></li>
+          </ul>
+          <ul class="partner-marquee__group" aria-hidden="true">
+              <li class="partner-card"><span class="partner-card__name">Adams</span></li>
+              <li class="partner-card"><span class="partner-card__name">Balma</span></li>
+              <li class="partner-card"><span class="partner-card__name">Bea Beleza Hair Studio</span></li>
+              <li class="partner-card"><span class="partner-card__name">Cukiernia Ryszard Gembiak</span></li>
+              <li class="partner-card"><span class="partner-card__name">Curtis Health</span></li>
+              <li class="partner-card"><span class="partner-card__name">Delta Box</span></li>
+              <li class="partner-card"><span class="partner-card__name">feNOmeble</span></li>
+              <li class="partner-card"><span class="partner-card__name">Fibaro</span></li>
+              <li class="partner-card"><span class="partner-card__name">Glutenex</span></li>
+              <li class="partner-card"><span class="partner-card__name">Gusma</span></li>
+              <li class="partner-card"><span class="partner-card__name">Herlitz</span></li>
+              <li class="partner-card"><span class="partner-card__name">Hochland Polska</span></li>
+              <li class="partner-card"><span class="partner-card__name">HSF ECommerce</span></li>
+              <li class="partner-card"><span class="partner-card__name">Imperial Tobacco</span></li>
+              <li class="partner-card"><span class="partner-card__name">Intrex</span></li>
+              <li class="partner-card"><span class="partner-card__name">Kimball</span></li>
+              <li class="partner-card"><span class="partner-card__name">Komplet</span></li>
+              <li class="partner-card"><span class="partner-card__name">Lidl Polska</span></li>
+              <li class="partner-card"><span class="partner-card__name">Millano</span></li>
+              <li class="partner-card"><span class="partner-card__name">Mondelez</span></li>
+              <li class="partner-card"><span class="partner-card__name">Noti</span></li>
+              <li class="partner-card"><span class="partner-card__name">NTT DATA Business Solutions</span></li>
+              <li class="partner-card"><span class="partner-card__name">Preston Packaging</span></li>
+              <li class="partner-card"><span class="partner-card__name">Schattdecor</span></li>
+              <li class="partner-card"><span class="partner-card__name">Solid Logistics</span></li>
+              <li class="partner-card"><span class="partner-card__name">TPBus</span></li>
+          </ul>
+          </div>
+        </div>
+        <p class="partner-note">Lista i logotypy zostały przeniesione z materiałów źródłowych. Aktualność współpracy oraz kompletność znaków wymagają potwierdzenia przed publikacją.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main">
+      <div class="site-footer__identity">
+        <a class="brand brand--footer" href="index.html">
+          <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+        </a>
+        <p>Zespół Szkół Technicznych w Tarnowie Podgórnym.</p>
+      </div>
+      <div class="site-footer__links">
+        <div>
+          <h2 class="site-footer__heading">Nawigacja</h2>
+          <a href="index.html">Strona główna</a>
+          <a href="news.html">Aktualności</a>
+          <a href="dla-ucznia.html">Dla ucznia</a>
+          <a href="biblioteka.html">Biblioteka</a>
+          <a href="o-szkole.html">O szkole</a>
+          <a href="projects.html">Projekty i partnerzy</a>
+          <a href="documents.html">Dokumenty</a><a href="kierunki.html">Kierunki kształcenia</a>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Pozostałe</h2>
+          <a href="contact.html">Kontakt</a>
+          <span>BIP — adres do uzupełnienia</span>
+          <a href="https://zst-tp.pl/deklaracja-dostepnosci/">Deklaracja dostępności</a>
+          <a class="footer-dev-link" href="blueprint.html">Blueprint · narzędzia projektu</a>
+        </div>
+        <div data-server-footer-socials></div>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <div class="container site-footer__bottom-inner">
+        <span>© Zespół Szkół Technicznych w Tarnowie Podgórnym</span>
+        <span>Witryna demonstracyjna — dane i treści wymagają końcowej akceptacji szkoły.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

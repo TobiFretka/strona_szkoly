@@ -1,0 +1,43 @@
+/* Library admin editor. */
+.library-hours-editor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.library-hours-editor__row { display: grid; grid-template-columns: minmax(92px, 0.55fr) minmax(0, 1fr); align-items: center; gap: 0.7rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; padding: 0.65rem; }
+.library-hours-editor__row strong { color: var(--color-text); font-size: 0.75rem; }
+.library-admin-resource-list { max-height: 480px; }
+.library-admin-resource { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; padding: 0.85rem; }
+.library-admin-resource__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; min-width: 0; }
+.library-admin-inline-field { display: grid; min-width: 0; gap: 0.3rem; color: var(--color-muted); font-size: 0.66rem; font-weight: 750; }
+.library-admin-inline-field .admin-input { width: 100%; min-width: 0; }
+.library-admin-inline-field--wide { grid-column: 1 / -1; }
+.library-admin-resource__controls { display: flex; align-items: flex-start; gap: 0.45rem; }
+.library-admin-checkbox { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--color-muted); font-size: 0.68rem; white-space: nowrap; }
+.library-resource-add { display: grid; gap: 0.85rem; margin-top: 1.2rem; border: 1px dashed var(--color-brand-300); border-radius: var(--radius-md); background: var(--color-brand-050); padding: 1rem; }
+.library-resource-add h3 { font-size: 1rem; }
+.library-resource-add .admin-field { margin: 0; }
+@media (max-width: 760px) {
+  .library-hours-editor { grid-template-columns: 1fr; }
+  .library-admin-resource { grid-template-columns: 1fr; }
+  .library-admin-resource__controls { justify-content: space-between; }
+}
+@media (max-width: 520px) {
+  .library-admin-resource__fields { grid-template-columns: 1fr; }
+  .library-admin-inline-field--wide { grid-column: auto; }
+}
+
+/* One shared save bar commits library details and resource-list changes together. */
+.library-editor-actions--unified {
+  margin-top: 1.25rem;
+  border-color: var(--color-brand-300);
+  box-shadow: 0 10px 28px rgb(52 83 21 / 13%);
+}
+.library-editor-actions--unified .admin-editor-actions__status {
+  line-height: 1.5;
+}
+.library-editor-actions--unified .admin-editor-actions__buttons {
+  justify-content: space-between;
+}
+@media (max-width: 520px) {
+  .library-editor-actions--unified .admin-editor-actions__buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}

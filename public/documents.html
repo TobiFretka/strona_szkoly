@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Biblioteka dokumentów — wstępny prototyp nowej strony ZST Tarnowo Podgórne.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Dokumenty — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/documents-data.js" defer></script>
+  <script src="js/documents.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ZST Tarnowo Podgórne — strona główna">
+        <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+      </a>
+
+      <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Nawigacja główna">
+        <a class="site-nav__link" href="index.html">Strona główna</a>
+        <a class="site-nav__link" href="news.html">Aktualności</a>
+        <a class="site-nav__link" href="o-szkole.html">O szkole</a>
+        <a class="site-nav__link" href="dla-ucznia.html">Dla ucznia</a>
+        <a class="site-nav__link site-nav__link--active" href="documents.html" aria-current="page">Dokumenty</a>
+        <a class="site-nav__link" href="kierunki.html">Kierunki kształcenia</a>
+        <a class="site-nav__link" href="projects.html">Projekty i partnerzy</a>
+        <a class="site-nav__link" href="contact.html">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+          <a href="index.html">Strona główna</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Dokumenty</span>
+        </nav>
+        <div class="page-intro__content">
+          <div>
+            <p class="eyebrow">Strefa informacji</p>
+            <h1 id="page-title">Dokumenty</h1>
+            <p class="page-intro__lead">Najważniejsze pliki i materiały szkolne zebrane w jednym, uporządkowanym miejscu.</p>
+          </div>
+          <div class="page-intro__stamp page-intro__stamp--documents" aria-hidden="true"><span>PDF</span><small>Dokumenty i pliki</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section documents-section" aria-labelledby="documents-section-title">
+      <div class="container">
+        <div class="documents-toolbar">
+          <div class="documents-toolbar__heading">
+            <p class="eyebrow">Biblioteka plików</p>
+            <h2 id="documents-section-title">Znajdź potrzebny dokument</h2>
+            <p>Wyszukaj plik po nazwie albo wybierz kategorię.</p>
+          </div>
+          <div class="documents-search" role="search">
+            <label class="visually-hidden" for="document-search">Szukaj dokumentu</label>
+            <span class="documents-search__icon" aria-hidden="true">⌕</span>
+            <input id="document-search" name="q" type="search" placeholder="Wpisz nazwę dokumentu…" autocomplete="off" data-document-search>
+            <kbd>Ctrl K</kbd>
+          </div>
+        </div>
+
+        <!-- Filter controls are intentionally separate from the document list. -->
+        <div class="document-filters" id="document-category-filters" data-component="document-filters" aria-label="Filtruj dokumenty według kategorii">
+          <button class="filter-chip filter-chip--active" type="button" data-category-filter="all" aria-pressed="true">Wszystkie <span data-filter-count="all">4</span></button>
+          <button class="filter-chip" type="button" data-category-filter="school" aria-pressed="false">Dokumenty szkoły <span data-filter-count="school"></span></button>
+          <button class="filter-chip" type="button" data-category-filter="students" aria-pressed="false">Uczniowie <span data-filter-count="students"></span></button>
+          <button class="filter-chip" type="button" data-category-filter="organization" aria-pressed="false">Organizacja <span data-filter-count="organization"></span></button>
+          <button class="filter-chip" type="button" data-category-filter="practice" aria-pressed="false">Praktyczna nauka zawodu <span data-filter-count="practice"></span></button>
+          <button class="filter-chip" type="button" data-category-filter="exams" aria-pressed="false">Egzaminy <span data-filter-count="exams"></span></button>
+          <button class="filter-chip" type="button" data-category-filter="other" aria-pressed="false">Pozostałe <span data-filter-count="other"></span></button>
+        </div>
+
+        <div class="documents-results-bar">
+          <p id="document-results-status" class="documents-results-bar__status" aria-live="polite">Wyświetlono 4 przykładowe pozycje</p>
+          <span class="demo-note"><span aria-hidden="true">●</span> Dane demonstracyjne</span>
+        </div>
+
+        <!-- Stable integration point: future document records will be rendered inside this element. -->
+        <div class="document-list" id="document-list" data-component="document-list" data-source="documents"></div>
+
+        <div class="empty-state" id="document-empty-state" hidden>
+          <span class="empty-state__icon" aria-hidden="true">⌕</span>
+          <h3>Nie znaleziono dokumentów</h3>
+          <p>Spróbuj zmienić wyszukiwaną frazę albo wybrać inną kategorię.</p>
+          <button class="button button--secondary" id="document-clear-filters" type="button">Wyczyść filtry</button>
+        </div>
+
+        <div class="documents-footnote">
+          <span class="documents-footnote__icon" aria-hidden="true">i</span>
+          <p>Wpisy oznaczone jako przykłady są pozycjami demonstracyjnymi. Opublikowane dokumenty mogą prowadzić do pliku przechowywanego w bibliotece albo do zewnętrznego adresu URL.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main">
+      <div class="site-footer__identity">
+        <a class="brand brand--footer" href="index.html">
+          <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+        </a>
+        <p>Projekt nowej strony internetowej — wersja demonstracyjna.</p>
+      </div>
+      <div class="site-footer__links">
+        <div>
+          <h2 class="site-footer__heading">Nawigacja</h2>
+          <a href="index.html">Strona główna</a>
+          <a href="news.html">Aktualności</a>
+          <a href="dla-ucznia.html">Dla ucznia</a>
+          <a href="biblioteka.html">Biblioteka</a>
+          <a href="documents.html" aria-current="page">Dokumenty</a>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Pozostałe</h2>
+          <a href="contact.html">Kontakt</a>
+          <span>BIP — odnośnik do potwierdzenia</span>
+          <span>Dostępność — treść do weryfikacji</span>
+          <a class="footer-dev-link" href="blueprint.html">Blueprint · narzędzia projektu</a>
+        </div>
+        <div data-server-footer-socials></div>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <div class="container site-footer__bottom-inner">
+        <span>© ZST Tarnowo Podgórne · projekt demonstracyjny</span>
+        <span>Wersja robocza — dane i treści wymagają weryfikacji.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

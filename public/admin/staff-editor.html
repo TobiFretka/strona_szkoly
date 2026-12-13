@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstracyjny edytor kart pracowników ZST.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Edytor kart pracowników — Panel ZST</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/staff-admin.css">
+  <script src="../js/staff-data.js" defer></script>
+  <script src="../js/admin-staff-editor.js" defer></script>
+</head>
+<body class="admin-page staff-admin-page">
+  <a class="skip-link" href="#main-content">Przejdź do edytora</a>
+
+  <header class="admin-header" id="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../index.html" aria-label="ZST — strona główna" title="Zobacz stronę publiczną">
+        <img class="admin-brand__logo" src="../assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych" width="456" height="67"><span class="admin-brand__context">Panel administracyjny · wersja demonstracyjna</span>
+      </a>
+      <div class="admin-header__actions"><a class="admin-header__dashboard" href="index.html"><span aria-hidden="true">⌂</span> Panel główny</a><a class="admin-header__back" href="../o-szkole.html">Zobacz stronę O szkole <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+
+  <div class="staff-toast" id="staff-editor-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <main class="admin-main" id="main-content">
+    <div class="admin-page-heading">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+        <a href="../index.html">Strona główna</a>
+        <span aria-hidden="true">/</span>
+        <a href="../o-szkole.html">O szkole</a>
+        <span aria-hidden="true">/</span>
+        <span>Panel administracyjny</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Karty pracowników</span>
+      </nav>
+      <div class="admin-page-heading__row">
+        <div>
+          <p class="eyebrow eyebrow--accent-yellow">Zarządzanie pracownikami</p>
+          <h1>Karty pracowników</h1>
+          <p class="admin-page-heading__lead">Jeden formularz służy do dodawania i edycji dyrekcji, nauczycieli oraz kierownika szkolenia praktycznego.</p>
+        </div>
+        <span class="admin-demo-label"><span aria-hidden="true">●</span> Panel serwerowy</span>
+      </div>
+    </div>
+
+    <div class="admin-notice" role="note">
+      <span class="admin-notice__icon" aria-hidden="true">i</span>
+      <p><strong>Dane serwerowe.</strong> Zmiany są zapisywane na serwerze i współdzielone między administratorami. Zdjęcia są automatycznie zmniejszane przed wysłaniem.</p>
+    </div>
+
+    <div class="staff-admin-layout">
+      <section class="admin-panel staff-admin-list-panel" aria-labelledby="staff-list-title">
+        <div class="admin-panel__heading">
+          <div>
+            <span class="admin-panel__step">01 · KATALOG</span>
+            <h2 id="staff-list-title">Istniejące karty</h2>
+            <p>Wybierz osobę, aby edytować jej dane, lub usuń niepotrzebny wpis.</p>
+          </div>
+          <span class="admin-panel__icon" aria-hidden="true">♙</span>
+        </div>
+
+        <div class="staff-admin-list-tools">
+          <label class="visually-hidden" for="staff-list-search">Szukaj karty pracownika</label>
+          <input class="admin-input" id="staff-list-search" type="search" placeholder="Szukaj osoby…" autocomplete="off">
+          <label class="visually-hidden" for="staff-list-filter">Filtruj według kategorii</label>
+          <select class="admin-input" id="staff-list-filter">
+            <option value="all">Wszystkie kategorie</option>
+            <option value="management">Dyrekcja</option>
+            <option value="teachers">Grono pedagogiczne</option>
+            <option value="trainingManager">Kierownik szkolenia praktycznego</option>
+          </select>
+        </div>
+
+        <div class="staff-admin-list-heading">
+          <span>Osoby w katalogu</span>
+          <span id="staff-record-count" aria-live="polite">0 kart</span>
+        </div>
+        <div class="staff-record-list admin-scroll-list" id="staff-record-list" data-component="staff-record-list" data-source="staff"></div>
+        <div class="staff-list-empty" id="staff-list-empty" hidden>
+          <strong>Brak pasujących kart</strong>
+          <span>Zmień wyszukiwanie lub filtr kategorii.</span>
+        </div>
+        <button class="button button--primary staff-add-button" id="staff-add-button" type="button">＋ Dodaj nową kartę</button>
+      </section>
+
+      <section class="admin-panel staff-admin-form-panel" id="staff-editor-panel" aria-labelledby="staff-form-title">
+        <div class="admin-panel__heading">
+          <div>
+            <span class="admin-panel__step" id="staff-editor-mode">NOWY WPIS</span>
+            <h2 id="staff-form-title">Dodaj kartę pracownika</h2>
+            <p>Wypełnij podstawowe dane. Kategoria określi miejsce wyświetlenia karty.</p>
+          </div>
+          <span class="admin-panel__icon admin-panel__icon--add" id="staff-form-icon" aria-hidden="true">＋</span>
+        </div>
+
+        <form id="staff-editor-form" data-component="staff-editor" data-source="staff">
+          <input type="hidden" id="staff-record-id" name="id">
+
+          <div class="admin-field-grid staff-name-grid">
+            <div class="admin-field">
+              <label for="staff-first-name">Imię <span class="required-mark">*</span></label>
+              <input class="admin-input" id="staff-first-name" name="firstName" type="text" maxlength="70" placeholder="Wpisz imię" autocomplete="given-name" required>
+            </div>
+            <div class="admin-field">
+              <label for="staff-last-name">Nazwisko <span class="required-mark">*</span></label>
+              <input class="admin-input" id="staff-last-name" name="lastName" type="text" maxlength="90" placeholder="Wpisz nazwisko" autocomplete="family-name" required>
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label for="staff-category">Kategoria / miejsce wyświetlenia <span class="required-mark">*</span></label>
+            <select class="admin-input" id="staff-category" name="category" required>
+              <option value="">Wybierz kategorię</option>
+              <option value="management">Dyrekcja</option>
+              <option value="teachers">Grono pedagogiczne</option>
+              <option value="trainingManager">Kierownik szkolenia praktycznego</option>
+            </select>
+            <span class="admin-field__hint">Po zapisaniu karta pojawi się w odpowiedniej sekcji strony „O szkole”. Zmiana kategorii przeniesie ją do innej sekcji.</span>
+          </div>
+
+          <div class="admin-field" id="staff-management-role-field" hidden>
+            <label for="staff-management-role">Funkcja w dyrekcji <span class="required-mark">*</span></label>
+            <select class="admin-input" id="staff-management-role" name="managementRole">
+              <option value="">Wybierz funkcję</option>
+              <option value="director">Dyrektor</option>
+              <option value="deputyDirector">Wicedyrektor</option>
+            </select>
+            <span class="admin-field__hint">Wybierz, czy dana osoba pełni funkcję dyrektora, czy wicedyrektora.</span>
+          </div>
+
+          <div class="admin-field">
+            <div class="admin-field__label-row">
+              <label for="staff-description">Opis</label>
+              <span class="admin-label__optional">Opcjonalny</span>
+            </div>
+            <textarea class="admin-input admin-input--textarea staff-description-input" id="staff-description" name="description" rows="5" maxlength="700" placeholder="Krótki opis osoby, nauczanych przedmiotów lub pełnionej funkcji…"></textarea>
+            <div class="admin-field__footnote"><span>Opis będzie wyświetlany pod imieniem i nazwiskiem.</span><span id="staff-description-counter" aria-live="polite">0 / 700</span></div>
+          </div>
+
+          <div class="admin-field">
+            <div class="admin-field__label-row">
+              <span class="admin-label">Zdjęcie pracownika</span>
+              <span class="admin-label__optional">Opcjonalne</span>
+            </div>
+            <label class="admin-upload admin-upload--compact" for="staff-photo-input" id="staff-photo-dropzone">
+              <input class="visually-hidden" id="staff-photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+              <span class="admin-upload__icon" aria-hidden="true">▧</span>
+              <strong>Wybierz zdjęcie pracownika</strong>
+              <span>JPG, PNG, WEBP lub AVIF · maks. 12 MB przed optymalizacją</span>
+              <span class="admin-upload__button">Wybierz plik</span>
+            </label>
+            <div class="staff-photo-preview" id="staff-photo-preview" hidden>
+              <img id="staff-photo-preview-image" src="" alt="Podgląd zdjęcia pracownika">
+              <div class="staff-photo-preview__details">
+                <strong id="staff-photo-file-name">Wybrane zdjęcie</strong>
+                <span>Podgląd zdjęcia w karcie pracownika.</span>
+              </div>
+              <button class="admin-icon-button admin-icon-button--danger" id="staff-photo-remove" type="button" aria-label="Usuń wybrane zdjęcie">×</button>
+            </div>
+            <span class="admin-field__hint">Jeżeli zdjęcie nie zostanie dodane, karta otrzyma neutralny placeholder.</span>
+          </div>
+
+          <div class="staff-form-actions">
+            <button class="button button--primary" id="staff-save-button" type="submit">Dodaj kartę</button>
+            <button class="button button--secondary" id="staff-form-reset" type="button">Wyczyść formularz</button>
+          </div>
+          <p class="staff-editor-status" id="staff-editor-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="admin-footer">
+    <span>Panel ZST · demonstracyjny edytor kart pracowników</span>
+    <a href="../blueprint.html#staff-components">Dokumentacja komponentu w Blueprint</a>
+  </footer>
+</body>
+</html>

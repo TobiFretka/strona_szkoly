@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dane kontaktowe Zespołu Szkół Technicznych w Tarnowie Podgórnym oraz formularz kontaktowy.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Kontakt — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/contact-data.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ZST Tarnowo Podgórne — strona główna">
+        <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+      </a>
+      <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Nawigacja główna">
+        <a class="site-nav__link" href="index.html">Strona główna</a>
+        <a class="site-nav__link" href="news.html">Aktualności</a>
+        <a class="site-nav__link" href="o-szkole.html">O szkole</a>
+        <a class="site-nav__link" href="dla-ucznia.html">Dla ucznia</a>
+        <a class="site-nav__link" href="documents.html">Dokumenty</a>
+        <a class="site-nav__link" href="kierunki.html">Kierunki kształcenia</a>
+        <a class="site-nav__link" href="projects.html">Projekty i partnerzy</a>
+        <a class="site-nav__link site-nav__link--active" href="contact.html" aria-current="page">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+          <a href="index.html">Strona główna</a><span aria-hidden="true">/</span><span aria-current="page">Kontakt</span>
+        </nav>
+        <div class="page-intro__content">
+          <div>
+            <p class="eyebrow">Zespół Szkół Technicznych</p>
+            <h1 id="page-title">Kontakt</h1>
+            <p class="page-intro__lead">Dane kontaktowe szkoły oraz formularz wiadomości.</p>
+          </div>
+          <div class="page-intro__stamp page-intro__stamp--contact" aria-hidden="true"><span>INFO</span><small>Dane kontaktowe</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" aria-labelledby="contact-details-title">
+      <div class="container contact-layout">
+        <div class="contact-details" id="contact-details" data-component="contact-details">
+          <section class="contact-school-card" aria-labelledby="contact-details-title">
+            <p class="eyebrow eyebrow--accent-green">Dane szkoły</p>
+            <h2 id="contact-details-title">Zespół Szkół Technicznych Tarnowo Podgórne</h2>
+            <address id="contact-school-address">ul. Nowa 60, 62-080 Tarnowo Podgórne</address>
+          </section>
+
+          <section class="contact-group" aria-labelledby="contact-management-title">
+            <h2 id="contact-management-title">Dyrekcja</h2>
+            <div class="contact-person-list" id="contact-management-list"></div>
+          </section>
+
+          <section class="contact-group contact-group--wide" aria-labelledby="contact-practical-title">
+            <h2 id="contact-practical-title">Kierownik szkolenia praktycznego</h2>
+            <div class="contact-person-list" id="contact-practical-manager"></div>
+          </section>
+
+          <section class="contact-group" aria-labelledby="contact-office-title">
+            <h2 id="contact-office-title">Sekretariat</h2>
+            <div class="contact-office-list" id="contact-office-list"></div>
+          </section>
+        </div>
+
+        <section class="contact-form-panel" aria-labelledby="contact-form-title">
+          <div class="contact-form-panel__heading">
+            <p class="eyebrow eyebrow--accent-red">Napisz do nas</p>
+            <h2 id="contact-form-title">Formularz kontaktowy</h2>
+            <p>Wypełnij formularz, aby przekazać wiadomość do szkoły.</p>
+          </div>
+          <div class="contact-demo-notice" role="note">
+            <strong>Informacja:</strong> wiadomość zostanie przekazana do wewnętrznej skrzynki kontaktowej szkoły. Formularz nie wysyła automatycznie wiadomości e-mail.
+          </div>
+
+          <form class="contact-form" id="contact-form" method="post" action="/contact/submit">
+            <input type="hidden" name="_csrf" value="__ZST_PUBLIC_CSRF__">
+            <div class="contact-form__honeypot" aria-hidden="true"><label for="contact-website">Pozostaw to pole puste</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="contact-form__field-grid">
+              <div class="contact-form__field">
+                <label for="contact-name">Twoje imię</label>
+                <input class="contact-form__input" id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Imię i nazwisko">
+              </div>
+              <div class="contact-form__field">
+                <label for="contact-email">Twój e-mail</label>
+                <input class="contact-form__input" id="contact-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="adres@przyklad.pl">
+              </div>
+            </div>
+            <div class="contact-form__field">
+              <label for="contact-subject">Tytuł <span class="required-mark">*</span></label>
+              <input class="contact-form__input" id="contact-subject" name="subject" type="text" maxlength="160" required placeholder="Temat wiadomości">
+            </div>
+            <div class="contact-form__field">
+              <label for="contact-message">Wiadomość <span class="required-mark">*</span></label>
+              <textarea class="contact-form__input contact-form__input--textarea" id="contact-message" name="message" rows="7" maxlength="5000" required placeholder="Wpisz treść wiadomości..."></textarea>
+            </div>
+            <label class="contact-consent" for="contact-consent">
+              <input id="contact-consent" name="consent" type="checkbox" required>
+              <span>
+                Przyjmuję do wiadomości i akceptuję
+                <a id="contact-privacy-policy" href="https://zst-tp.pl/polityka-prywatnosci/" target="_blank" rel="noopener noreferrer">politykę prywatności</a>
+                oraz <a id="contact-information-clause" href="https://zst-tp.pl/klauzula-informacyjna/" target="_blank" rel="noopener noreferrer">klauzulę informacyjną</a>.
+                Wyrażam zgodę na przetwarzanie danych osobowych w zakresie podanym w formularzu kontaktowym w celu przygotowania i przekazania mi odpowiedzi na moją wiadomość.
+              </span>
+            </label>
+            <p class="contact-form__required-note">* Pola wymagane</p>
+            <div class="contact-form__actions">
+              <p class="contact-form__feedback" id="contact-form-feedback" role="status" aria-live="polite"></p>
+              <button class="button button--primary" type="submit">Wyślij wiadomość <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main">
+      <div class="site-footer__identity">
+        <a class="brand brand--footer" href="index.html"><img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67"></a>
+        <p>Projekt nowej strony internetowej — wersja demonstracyjna.</p>
+      </div>
+      <div class="site-footer__links">
+        <div><h2 class="site-footer__heading">Nawigacja</h2><a href="index.html">Strona główna</a><a href="news.html">Aktualności</a><a href="dla-ucznia.html">Dla ucznia</a><a href="biblioteka.html">Biblioteka</a><a href="o-szkole.html">O szkole</a><a href="projects.html">Projekty i partnerzy</a><a href="documents.html">Dokumenty</a><a href="kierunki.html">Kierunki kształcenia</a></div>
+        <div><h2 class="site-footer__heading">Pozostałe</h2><a href="contact.html" aria-current="page">Kontakt</a><span>BIP — odnośnik do potwierdzenia</span><span>Dostępność — treść do weryfikacji</span><a class="footer-dev-link" href="blueprint.html">Blueprint · narzędzia projektu</a></div>
+        <div data-server-footer-socials></div>
+      </div>
+    </div>
+    <div class="site-footer__bottom"><div class="container site-footer__bottom-inner"><span>© ZST Tarnowo Podgórne · projekt demonstracyjny</span><span>Wersja robocza — dane i treści wymagają weryfikacji.</span></div></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,306 @@
+/* Public project archive, project detail and partner directory. */
+.projects-archive { background: var(--color-surface-soft); padding-block: 3.2rem 5rem; }
+.projects-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 390px); align-items: end; gap: 2rem; border: 1px solid var(--color-brand-200); border-left: 6px solid var(--color-brand-500); border-radius: var(--radius-lg); background: var(--color-brand-100); padding: clamp(1.25rem, 3vw, 2rem); }
+.projects-toolbar h2 { margin-top: 0.45rem; }
+.projects-toolbar p:last-child { max-width: 58ch; margin-top: 0.55rem; color: var(--color-muted); font-size: 0.88rem; }
+.projects-search { display: flex; min-width: 0; min-height: 52px; align-items: center; gap: 0.7rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: #fff; padding-inline: 0.9rem; }
+.projects-search:focus-within { border-color: var(--color-brand-700); box-shadow: 0 0 0 3px rgb(130 187 35 / 18%); }
+.projects-search > span { color: var(--color-brand-800); font-size: 1.45rem; }
+.projects-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--color-ink); font-size: 0.86rem; }
+.projects-filters { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.5rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--color-border); }
+.projects-results-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem 1.35rem; }
+.projects-results-bar > p { color: var(--color-muted); font-size: 0.72rem; }
+.projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 1.15rem; }
+.projects-grid .project-card { min-width: 0; }
+.project-card__media { position: relative; }
+.project-card__placeholder { display: grid; width: 100%; height: 100%; min-height: 190px; place-content: center; justify-items: center; gap: 0.35rem; background: linear-gradient(135deg, var(--color-brand-100), #fff 62%, #fff8cc); color: var(--color-brand-900); }
+.project-card__placeholder span { font-size: 2rem; font-weight: 900; letter-spacing: -0.08em; }
+.project-card__placeholder small { color: var(--color-muted); font-size: 0.65rem; }
+.project-card__category { display: inline-flex; align-items: center; border-radius: var(--radius-sm); background: var(--color-brand-100); padding: 0.25rem 0.5rem; color: var(--color-brand-900); font-size: 0.66rem; font-weight: 800; }
+.project-card__category[data-accent="red"] { background: #fff0f2; color: var(--color-logo-red); }
+.project-card__category[data-accent="yellow"] { background: #fffbd1; color: #5d5200; }
+.project-card__status[data-status="completed"] { background: #efefee; color: var(--color-logo-gray); }
+.project-card__status[data-status="active"] { background: var(--color-brand-100); color: var(--color-brand-900); }
+.project-card__status[data-status="planned"] { background: #fffbd1; color: #5d5200; }
+.project-card__status[data-status="demo"] { background: #fff0f2; color: var(--color-logo-red); }
+.project-card__partners { margin-top: 0.55rem; color: var(--color-logo-gray); font-size: 0.68rem; line-height: 1.5; }
+.projects-empty-state { display: grid; justify-items: center; gap: 0.45rem; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-lg); background: #fff; padding: 3rem 1rem; text-align: center; }
+.projects-empty-state[hidden] { display: none; }
+.projects-empty-state > span { color: var(--color-brand-700); font-size: 1.7rem; }
+.projects-empty-state h2 { font-size: 1.2rem; }
+.projects-empty-state p { color: var(--color-muted); font-size: 0.78rem; }
+.projects-institutional-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+.projects-editorial-note { margin-top: 1.1rem; border-left: 4px solid var(--color-logo-yellow); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: #fffbea; padding: 0.8rem 1rem; color: #514d27; font-size: 0.73rem; line-height: 1.6; }
+.projects-partners-section { padding-block: 4rem 5rem; }
+.projects-partners-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 1.35rem; }
+.projects-partners-heading h2 { margin-top: 0.45rem; }
+.projects-partners-heading p:last-child { max-width: 680px; margin-top: 0.65rem; color: var(--color-muted); font-size: 0.84rem; line-height: 1.6; }
+.projects-partner-controls { display: flex; flex: 0 0 auto; gap: 0.45rem; }
+.projects-partners-viewport { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-color: var(--color-brand-400) var(--color-brand-050); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface-soft); padding: 0.9rem; }
+.projects-partners-track { display: flex; width: max-content; align-items: stretch; gap: 0.75rem; }
+.projects-partner-card { display: flex; width: 205px; min-height: 100px; flex: 0 0 205px; flex-direction: column; justify-content: center; gap: 0.4rem; scroll-snap-align: start; border: 1px solid var(--color-border); border-left: 4px solid var(--color-brand-500); border-radius: var(--radius-md); background: #fff; padding: 0.9rem 1rem; }
+.projects-partner-card:nth-child(4n + 2) { border-left-color: var(--color-logo-red); }
+.projects-partner-card:nth-child(4n + 3) { border-left-color: var(--color-logo-yellow); }
+.projects-partner-card:nth-child(4n + 4) { border-left-color: var(--color-logo-gray); }
+.projects-partner-card img { width: 100%; height: 58px; object-fit: contain; }
+.projects-partner-card__name { color: var(--color-text); font-size: 0.82rem; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
+.projects-partner-card__status { width: fit-content; border-radius: var(--radius-pill); background: var(--color-warning-soft); padding: 0.16rem 0.45rem; color: var(--color-warning-ink); font-size: 0.57rem; font-weight: 750; }
+.partner-note { margin-top: 0.9rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.5; }
+
+/* Project detail template. */
+.project-detail-main { min-height: 55vh; background: var(--color-surface-soft); padding-block: 1.35rem 5rem; }
+.project-detail-breadcrumbs { flex-wrap: wrap; margin-bottom: 1.5rem; }
+.project-detail { max-width: 1040px; margin-inline: auto; border: 1px solid var(--color-border); border-radius: var(--radius-xl); background: #fff; padding: clamp(1.1rem, 3vw, 2.5rem); box-shadow: var(--shadow-soft); }
+.project-detail__header { max-width: 850px; }
+.project-detail__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.project-detail__title { margin-top: 1rem; }
+.project-detail__header h1 { margin-top: 0.85rem; font-size: clamp(2rem, 4.5vw, 3.6rem); }
+.project-detail__summary { max-width: 70ch; margin-top: 0.9rem; color: var(--color-muted); font-size: 1.02rem; line-height: 1.7; }
+.project-detail__demo-notice { margin-top: 1.3rem; border-left: 4px solid var(--color-logo-yellow); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: #fffbea; padding: 0.8rem 1rem; color: #514d27; font-size: 0.76rem; line-height: 1.6; }
+.project-detail__cover { overflow: hidden; margin-top: 1.6rem; border-radius: var(--radius-lg); background: var(--color-brand-100); }
+.project-detail__cover[hidden] { display: none; }
+.project-detail__cover img { display: block; width: 100%; max-height: 560px; object-fit: cover; }
+.project-detail__layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 2rem; margin-top: 2rem; }
+.project-detail__content { min-width: 0; }
+.project-detail__content p { margin-top: 0; color: var(--color-text); font-size: 0.95rem; line-height: 1.85; }
+.project-detail__content p + p { margin-top: 1.2rem; }
+.project-detail__sidebar { display: grid; align-content: start; gap: 1rem; }
+.project-detail-partners { border: 1px solid var(--color-brand-200); border-radius: var(--radius-md); background: var(--color-brand-050); padding: 1rem; }
+.project-detail-partners h2 { font-size: 1rem; }
+.project-detail-partners__list { display: grid; gap: 0.4rem; margin-top: 0.7rem; }
+.project-detail-partners__item { border-radius: var(--radius-sm); background: #fff; padding: 0.55rem 0.65rem; color: var(--color-text); font-size: 0.72rem; font-weight: 700; }
+.project-detail-sidebar-note { border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-soft); padding: 1rem; }
+.project-detail-sidebar-note strong { color: var(--color-ink); font-size: 0.78rem; }
+.project-detail-sidebar-note p { margin-top: 0.45rem; color: var(--color-muted); font-size: 0.68rem; line-height: 1.6; }
+.project-detail__back { display: inline-flex; margin-top: 2rem; border-bottom: 2px solid var(--color-brand-500); padding-bottom: 0.25rem; color: var(--color-brand-900); font-size: 0.8rem; font-weight: 800; }
+.project-not-found { display: grid; max-width: 560px; justify-items: start; gap: 0.7rem; margin: 3rem auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; padding: 2rem; }
+.project-not-found[hidden] { display: none; }
+.project-not-found > span { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--color-brand-100); color: var(--color-brand-900); font-size: 1.3rem; font-weight: 850; }
+.project-not-found p { color: var(--color-muted); font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects-toolbar { grid-template-columns: 1fr; align-items: stretch; gap: 1.2rem; }
+  .project-detail__layout { grid-template-columns: minmax(0, 1fr) 220px; gap: 1.2rem; }
+}
+@media (max-width: 650px) {
+  .projects-grid, .projects-institutional-grid { grid-template-columns: 1fr; }
+  .projects-results-bar, .projects-partners-heading { align-items: flex-start; flex-direction: column; }
+  .projects-search { width: 100%; }
+  .projects-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.8rem; }
+  .projects-filters .filter-chip { flex: 0 0 auto; }
+  .projects-partner-controls { align-self: flex-end; }
+  .project-detail { border-radius: var(--radius-lg); }
+  .project-detail__layout { grid-template-columns: 1fr; }
+  .project-detail__sidebar { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .project-card__media img { transition: none; }
+  .projects-partners-viewport { scroll-behavior: auto; }
+}
+.project-detail-external { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-brand-300); border-radius: var(--radius-md); background: var(--color-brand-050); padding: 0.75rem 0.85rem; color: var(--color-brand-900); font-size: 0.72rem; font-weight: 800; line-height: 1.4; }
+.project-detail-external:hover { border-color: var(--color-brand-700); background: var(--color-brand-100); }
+.projects-partner-controls .admin-icon-button { display: inline-grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; color: var(--color-brand-900); font-size: 1.1rem; font-weight: 800; }
+.projects-partner-controls .admin-icon-button:hover { border-color: var(--color-brand-600); background: var(--color-brand-050); }
+.projects-partner-controls .admin-icon-button:focus-visible { outline: 3px solid var(--color-brand-400); outline-offset: 2px; }
+.projects-partner-card__website { width: fit-content; color: var(--color-brand-800); font-size: 0.62rem; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.projects-partner-card__website:hover { color: var(--color-logo-red); }
+
+/* v0.17 — differentiated project categories */
+.projects-page-intro .page-intro__lead { max-width: 760px; }
+.projects-intro__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.35rem; }
+.projects-overview { padding-block: 1.6rem 2.2rem; background: #fff; }
+.projects-overview__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+.projects-overview-card { position: relative; display: grid; min-width: 0; min-height: 205px; align-content: start; gap: 0.55rem; overflow: hidden; border: 1px solid var(--color-border); border-top: 5px solid var(--color-brand-500); border-radius: var(--radius-lg); background: var(--color-surface-soft); padding: 1.15rem; transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+.projects-overview-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+.projects-overview-card--student { border-top-color: var(--color-logo-red); }
+.projects-overview-card--erasmus { border-top-color: var(--color-logo-yellow); }
+.projects-overview-card__number { position: absolute; top: 0.85rem; right: 1rem; color: var(--color-logo-gray); font-size: 0.7rem; font-weight: 850; }
+.projects-overview-card__icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: var(--radius-md); background: var(--color-brand-100); color: var(--color-brand-900); font-size: 1.4rem; font-weight: 900; }
+.projects-overview-card--student .projects-overview-card__icon { background: #fff0f2; color: var(--color-logo-red); }
+.projects-overview-card--erasmus .projects-overview-card__icon { background: #fffbd1; color: #5d5200; }
+.projects-overview-card strong { margin-top: 0.25rem; font-size: 1rem; }
+.projects-overview-card > span:not(.projects-overview-card__number):not(.projects-overview-card__icon) { color: var(--color-muted); font-size: 0.75rem; line-height: 1.5; }
+.projects-overview-card__link { margin-top: auto; color: var(--color-brand-900) !important; font-weight: 850; }
+.projects-search-section { border-block: 1px solid var(--color-border); background: var(--color-surface-soft); padding-block: 1.5rem; }
+.projects-search-section__inner { display: grid; grid-template-columns: minmax(180px, 0.6fr) minmax(280px, 1fr) auto; align-items: end; gap: 1.4rem; }
+.projects-search-section h2 { margin-top: 0.3rem; font-size: 1.35rem; }
+.projects-search-section .projects-search { width: 100%; }
+.projects-search-status { max-width: 230px; padding-bottom: 0.35rem; color: var(--color-muted); font-size: 0.68rem; text-align: right; }
+.projects-section { padding-block: 4.25rem; }
+.projects-school-section { background: #fff; }
+.projects-student-section { background: var(--color-surface-soft); }
+.projects-erasmus-section { background: #fff; }
+.projects-section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; margin-bottom: 1.75rem; }
+.projects-section-heading > div { max-width: 760px; }
+.projects-section-heading h2 { margin-top: 0.35rem; font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.projects-section-heading p:last-child { max-width: 74ch; margin-top: 0.7rem; color: var(--color-muted); font-size: 0.86rem; line-height: 1.7; }
+.projects-section-heading__mark { display: grid; width: 76px; height: 76px; flex: 0 0 auto; place-items: center; border: 1px solid var(--color-brand-300); border-radius: 50%; background: var(--color-brand-100); color: var(--color-brand-900); font-size: 1.4rem; font-weight: 900; }
+.projects-section-heading__mark--red { border-color: #f3b4be; background: #fff0f2; color: var(--color-logo-red); }
+.projects-section-heading__mark--yellow { border-color: #eee18d; background: #fffbd1; color: #5d5200; }
+.school-project-list { display: grid; gap: 0.65rem; }
+.school-project-row { display: grid; grid-template-columns: 38px 48px minmax(0, 1fr) auto; align-items: center; gap: 0.95rem; min-width: 0; border: 1px solid var(--color-border); border-left: 4px solid var(--color-brand-500); border-radius: var(--radius-md); background: #fff; padding: 1rem 1.1rem; transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
+.school-project-row:hover { border-color: var(--color-brand-400); box-shadow: var(--shadow-soft); transform: translateY(-1px); }
+.school-project-row__number { color: var(--color-logo-gray); font-size: 0.72rem; font-weight: 900; }
+.school-project-row__icon { display: grid; width: 44px; height: 44px; place-items: center; border-radius: var(--radius-md); background: var(--color-brand-100); color: var(--color-brand-900); font-size: 1.2rem; font-weight: 900; }
+.school-project-row__copy { min-width: 0; }
+.school-project-row__copy h3 { margin-top: 0.48rem; font-size: 0.97rem; line-height: 1.4; }
+.school-project-row__copy > p { margin-top: 0.35rem; color: var(--color-muted); font-size: 0.73rem; line-height: 1.55; }
+.school-project-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.project-category-tag { display: inline-flex; width: fit-content; align-items: center; border-radius: var(--radius-sm); background: var(--color-brand-100); padding: 0.24rem 0.52rem; color: var(--color-brand-900); font-size: 0.64rem; font-weight: 850; }
+.project-category-tag--student { background: #fff0f2; color: var(--color-logo-red); }
+.project-category-tag--erasmus { background: #fffbd1; color: #5d5200; }
+.project-status-badge { display: inline-flex; width: fit-content; align-items: center; border-radius: var(--radius-pill); background: #f0f0ef; padding: 0.23rem 0.5rem; color: var(--color-logo-gray); font-size: 0.6rem; font-weight: 800; }
+.project-status-badge[data-status="active"] { background: var(--color-brand-100); color: var(--color-brand-900); }
+.project-status-badge[data-status="completed"] { background: #ededeb; color: #565654; }
+.project-status-badge[data-status="review"] { background: #fff5d5; color: #6a5400; }
+.project-status-badge[data-status="planned"] { background: #fffbd1; color: #5d5200; }
+.school-project-row__materials { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; color: var(--color-muted); font-size: 0.64rem; line-height: 1.5; }
+.school-project-row__materials strong { color: var(--color-logo-gray); font-weight: 700; }
+.school-project-row .project-card__link { align-self: center; white-space: nowrap; }
+.projects-records-note { margin-top: 1.15rem; border-left: 4px solid var(--color-logo-yellow); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: #fffbea; padding: 0.95rem 1.1rem; }
+.projects-records-note strong { color: #514d27; font-size: 0.76rem; }
+.projects-records-note p { margin-top: 0.3rem; color: #655f3f; font-size: 0.69rem; line-height: 1.6; }
+.student-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 1rem; }
+.student-project-card { display: grid; min-width: 0; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; transition: transform 180ms ease, box-shadow 180ms ease; }
+.student-project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+.student-project-card__media { overflow: hidden; background: #fff0f2; }
+.student-project-card__media img { display: block; width: 100%; height: 220px; object-fit: cover; }
+.student-project-card__visual { display: grid; height: 220px; align-content: center; justify-items: center; gap: 0.45rem; background: linear-gradient(135deg, #fff0f2 0%, #fff 55%, #fffbd1 100%); color: var(--color-logo-red); }
+.student-project-card__visual > span { font-size: 3rem; font-weight: 900; }
+.student-project-card__visual small { color: var(--color-muted); font-size: 0.68rem; }
+.student-project-card__body { display: flex; flex-direction: column; align-items: flex-start; padding: 1.25rem; }
+.student-project-card__body h3 { margin-top: 0.8rem; font-size: 1.15rem; line-height: 1.35; }
+.student-project-card__summary { margin-top: 0.6rem; color: var(--color-muted); font-size: 0.78rem; line-height: 1.65; }
+.student-project-card__details { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+.student-project-card__details > span { border-radius: var(--radius-sm); background: var(--color-surface-soft); padding: 0.32rem 0.5rem; color: var(--color-muted); font-size: 0.63rem; font-weight: 750; }
+.student-project-card__details .student-project-card__achievement { background: #fff0f2; color: var(--color-logo-red); }
+.student-project-card__impact { margin-top: 0.85rem; border-left: 3px solid var(--color-brand-500); padding-left: 0.65rem; color: var(--color-text); font-size: 0.72rem; line-height: 1.55; }
+.student-project-card .project-card__link { margin-top: auto; padding-top: 1rem; }
+.erasmus-project-list { display: grid; gap: 1rem; }
+.erasmus-project-card { display: grid; grid-template-columns: minmax(180px, 0.34fr) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; box-shadow: 0 6px 24px rgb(22 39 12 / 5%); }
+.erasmus-project-card__visual { display: flex; min-height: 250px; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 0.5rem; background: linear-gradient(145deg, #fffbd1, #f8f2b7 55%, #eaf4d7); padding: 1.4rem; }
+.erasmus-project-card__visual[data-country="grecja"] { background: linear-gradient(145deg, #eaf4d7, #fffbd1 70%, #e9f4f4); }
+.erasmus-project-card__visual[data-country="hiszpania"] { background: linear-gradient(145deg, #fff0f2, #fffbd1 75%, #f9f4df); }
+.erasmus-project-card__visual-kicker { color: #6b5d17; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+.erasmus-project-card__country { color: #24340d; font-size: clamp(2.1rem, 4vw, 3.5rem); font-weight: 950; letter-spacing: -0.07em; line-height: 1; }
+.erasmus-project-card__period { color: #4a542e; font-size: 0.8rem; font-weight: 750; }
+.erasmus-project-card__body { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: clamp(1.15rem, 3vw, 1.8rem); }
+.erasmus-project-card__body h3 { margin-top: 0.75rem; font-size: 1.2rem; line-height: 1.4; }
+.erasmus-project-card__body > p { margin-top: 0.55rem; color: var(--color-muted); font-size: 0.78rem; line-height: 1.65; }
+.erasmus-project-card__groups { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+.erasmus-project-card__groups span { border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface-soft); padding: 0.3rem 0.55rem; color: var(--color-muted); font-size: 0.62rem; font-weight: 700; }
+.erasmus-project-card__footer { display: flex; width: 100%; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: auto; padding-top: 1.1rem; }
+.erasmus-project-card__footer > span { color: var(--color-logo-gray); font-size: 0.65rem; font-weight: 750; }
+.erasmus-project-card__footer .project-card__link { margin-left: auto; }
+.erasmus-funding-note { display: flex; align-items: center; gap: 1rem; margin-top: 1.4rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface-soft); padding: 1rem 1.2rem; }
+.erasmus-funding-note__symbol { display: grid; width: 52px; height: 52px; flex: 0 0 auto; place-items: center; border-radius: var(--radius-md); background: #fffbd1; color: #5d5200; font-size: 1rem; font-weight: 950; }
+.erasmus-funding-note strong { font-size: 0.78rem; }
+.erasmus-funding-note p { margin-top: 0.25rem; color: var(--color-muted); font-size: 0.69rem; line-height: 1.55; }
+.projects-empty-state { display: grid; justify-items: center; gap: 0.35rem; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-lg); background: #fff; padding: 1.8rem; text-align: center; }
+.projects-empty-state[hidden] { display: none; }
+.projects-empty-state strong { font-size: 0.9rem; }
+.projects-empty-state span { color: var(--color-muted); font-size: 0.72rem; }
+
+/* Category-aware project detail content. */
+.project-detail__intro-panel { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-top: 1.5rem; border: 1px solid #e8df9c; border-radius: var(--radius-lg); background: linear-gradient(115deg, #fffbd1, #f7f8e9 72%, #eaf4d7); padding: clamp(1rem, 3vw, 1.6rem); }
+.project-detail__intro-panel h2 { margin-top: 0.45rem; color: #263b14; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.project-detail__intro-panel p { margin-top: 0.45rem; color: #626044; font-size: 0.78rem; line-height: 1.5; }
+.project-detail__destination-meta { display: grid; gap: 0.4rem; justify-items: end; color: #5d5200; font-size: 0.7rem; font-weight: 800; text-align: right; }
+.project-detail-section + .project-detail-section { margin-top: 2rem; border-top: 1px solid var(--color-border); padding-top: 1.8rem; }
+.project-detail-section > h2, .project-detail-section__heading h2 { font-size: 1.3rem; }
+.project-detail-section > div:not(.project-detail-section__heading) > p { margin-top: 0.75rem; color: var(--color-text); font-size: 0.88rem; line-height: 1.85; }
+.project-detail-section__heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.project-detail-section__count { border-radius: var(--radius-pill); background: var(--color-brand-100); padding: 0.35rem 0.65rem; color: var(--color-brand-900); font-size: 0.65rem; font-weight: 800; }
+.project-special-block + .project-special-block { margin-top: 1.3rem; }
+.project-special-block h3 { font-size: 0.95rem; }
+.project-special-block p { margin-top: 0.5rem; color: var(--color-text); font-size: 0.82rem; line-height: 1.75; }
+.project-simple-list { display: grid; gap: 0.4rem; margin-top: 0.7rem; padding-left: 1.1rem; color: var(--color-text); font-size: 0.78rem; line-height: 1.6; }
+.project-materials-note { margin-top: 0.7rem !important; border-left: 3px solid var(--color-logo-yellow); padding-left: 0.7rem; color: var(--color-muted) !important; font-size: 0.68rem !important; }
+.student-project-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+.student-project-fact { display: grid; align-content: start; gap: 0.4rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-soft); padding: 0.8rem; }
+.student-project-fact span { color: var(--color-muted); font-size: 0.62rem; font-weight: 800; }
+.student-project-fact strong { font-size: 0.75rem; line-height: 1.45; }
+.student-project-impact { margin-top: 0.75rem; border-left: 4px solid var(--color-logo-red); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: #fff5f6; padding: 0.9rem 1rem; }
+.student-project-impact span { color: var(--color-logo-red); font-size: 0.66rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; }
+.student-project-impact p { margin-top: 0.35rem; color: var(--color-text); font-size: 0.78rem; line-height: 1.6; }
+.project-vocational-groups { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
+.project-vocational-groups span { border: 1px solid var(--color-brand-200); border-radius: var(--radius-pill); background: var(--color-brand-050); padding: 0.42rem 0.65rem; color: var(--color-brand-900); font-size: 0.68rem; font-weight: 750; }
+.project-timeline { display: grid; gap: 0.75rem; }
+.project-timeline-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0.85rem; }
+.project-timeline-item__marker { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #fffbd1; color: #675a00; font-size: 0.7rem; font-weight: 900; }
+.project-timeline-item__body { min-width: 0; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem; }
+.project-timeline-item:last-child .project-timeline-item__body { border-bottom: 0; padding-bottom: 0; }
+.project-timeline-item__meta { color: var(--color-logo-gray); font-size: 0.63rem; font-weight: 800; }
+.project-timeline-item__body h3 { margin-top: 0.35rem; font-size: 0.96rem; }
+.project-timeline-item__body p { margin-top: 0.45rem; color: var(--color-muted); font-size: 0.77rem; line-height: 1.7; }
+.project-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+.project-gallery-item { min-width: 0; overflow: hidden; border-radius: var(--radius-md); background: var(--color-surface-soft); }
+.project-gallery-item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.project-gallery-item figcaption { padding: 0.5rem 0.65rem; color: var(--color-muted); font-size: 0.64rem; }
+.project-attachment-list { display: grid; gap: 0.55rem; }
+.project-attachment-row { display: flex; align-items: center; gap: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; padding: 0.75rem; }
+.project-attachment-row:hover { border-color: var(--color-brand-400); background: var(--color-brand-050); }
+.project-attachment-row__icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: var(--radius-sm); background: #fff0f2; color: var(--color-logo-red); font-size: 0.64rem; font-weight: 900; }
+.project-attachment-row__copy { display: grid; min-width: 0; gap: 0.2rem; }
+.project-attachment-row__copy strong { overflow-wrap: anywhere; font-size: 0.73rem; }
+.project-attachment-row__copy small { color: var(--color-muted); font-size: 0.61rem; }
+.project-attachment-row__action { margin-left: auto; color: var(--color-brand-900); font-size: 0.67rem; font-weight: 850; white-space: nowrap; }
+.project-detail-funding { display: flex; align-items: flex-start; gap: 0.9rem; border: 1px solid var(--color-border) !important; border-radius: var(--radius-lg); background: var(--color-surface-soft); padding: 1rem !important; }
+.project-detail-funding__mark { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: var(--radius-md); background: #fffbd1; color: #5d5200; font-weight: 950; }
+.project-detail-funding h2 { font-size: 0.9rem; }
+.project-detail-funding p { margin-top: 0.35rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.6; }
+.project-funding-placeholder { display: inline-flex; margin-top: 0.65rem; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-sm); background: #fff; padding: 0.45rem 0.6rem; color: var(--color-muted); font-size: 0.6rem; }
+.project-detail-sidebar-note { display: none; }
+
+@media (max-width: 900px) {
+  .projects-search-section__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .projects-search-status { grid-column: 1 / -1; max-width: none; text-align: left; }
+  .projects-overview__grid { gap: 0.6rem; }
+  .school-project-row { grid-template-columns: 28px 42px minmax(0, 1fr); }
+  .school-project-row .project-card__link { grid-column: 3; justify-self: start; }
+}
+@media (max-width: 650px) {
+  .projects-overview__grid { grid-template-columns: 1fr; }
+  .projects-overview-card { min-height: 150px; grid-template-columns: 42px minmax(0, 1fr); align-content: center; column-gap: 0.8rem; }
+  .projects-overview-card__icon { grid-row: span 3; }
+  .projects-overview-card__number { top: 0.7rem; right: 0.8rem; }
+  .projects-overview-card > span:not(.projects-overview-card__number):not(.projects-overview-card__icon) { grid-column: 2; }
+  .projects-search-section__inner { grid-template-columns: 1fr; gap: 0.7rem; }
+  .projects-search-status { grid-column: auto; }
+  .projects-section { padding-block: 3rem; }
+  .projects-section-heading__mark { width: 54px; height: 54px; font-size: 1rem; }
+  .school-project-row { grid-template-columns: 26px minmax(0, 1fr); gap: 0.6rem; padding: 0.85rem; }
+  .school-project-row__icon { display: none; }
+  .school-project-row .project-card__link { grid-column: 2; }
+  .student-project-grid { grid-template-columns: 1fr; }
+  .erasmus-project-card { grid-template-columns: 1fr; }
+  .erasmus-project-card__visual { min-height: 150px; }
+  .erasmus-project-card__country { font-size: 2.7rem; }
+  .erasmus-project-card__footer { align-items: flex-start; }
+  .erasmus-project-card__footer .project-card__link { width: 100%; margin-left: 0; }
+  .erasmus-funding-note { align-items: flex-start; padding: 0.85rem; }
+  .project-detail__intro-panel { align-items: flex-start; flex-direction: column; }
+  .project-detail__destination-meta { justify-items: start; text-align: left; }
+  .student-project-facts { grid-template-columns: 1fr; }
+  .project-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-attachment-row { align-items: flex-start; flex-wrap: wrap; }
+  .project-attachment-row__action { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects-overview-card, .student-project-card, .school-project-row { transition: none; }
+}
+
+
+/* Inner horizontal row for partner cards; the outer track remains the scrollable strip. */
+.projects-partner-track__group { display: flex; width: max-content; min-width: max-content; align-items: stretch; gap: 0.75rem; }
+
+
+/* v1.0 — verified local EU flag; project-specific funding lockups remain source-controlled. */
+.project-funding-eu-mark { display: block; width: 84px; height: 56px; object-fit: cover; border: 1px solid var(--color-border); }
+.project-funding-eu-copy { color: var(--color-ink); font-size: 0.78rem; font-weight: 800; }
+.project-funding-placeholder { max-width: 46ch; color: var(--color-muted); font-size: 0.72rem; line-height: 1.5; }
+
+.projects-partner-card[href] { color: inherit; text-decoration: none; cursor: pointer; transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
+.projects-partner-card[href]:hover { transform: translateY(-2px); border-color: var(--color-brand-500); box-shadow: var(--shadow-soft); }
+.projects-partner-card[href]:focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 3px; }

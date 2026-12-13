@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Poznaj osoby i pracowników Zespołu Szkół Technicznych w Tarnowie Podgórnym.">
+  <meta name="theme-color" content="#82bb23">
+  <title>O szkole — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/staff.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/staff-data.js" defer></script>
+  <script src="js/staff.js" defer></script>
+</head>
+<body class="staff-page">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ZST Tarnowo Podgórne — strona główna">
+        <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+      </a>
+      <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Nawigacja główna">
+        <a class="site-nav__link" href="index.html">Strona główna</a>
+        <a class="site-nav__link" href="news.html">Aktualności</a>
+        <a class="site-nav__link site-nav__link--active" href="o-szkole.html" aria-current="page">O szkole</a>
+        <a class="site-nav__link" href="dla-ucznia.html">Dla ucznia</a>
+        <a class="site-nav__link" href="documents.html">Dokumenty</a>
+        <a class="site-nav__link" href="kierunki.html">Kierunki kształcenia</a>
+        <a class="site-nav__link" href="projects.html">Projekty i partnerzy</a>
+        <a class="site-nav__link" href="contact.html">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+          <a href="index.html">Strona główna</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">O szkole</span>
+        </nav>
+        <div class="page-intro__content">
+          <div>
+            <p class="eyebrow eyebrow--accent-red">Poznaj nasz zespół</p>
+            <h1 id="page-title">O szkole</h1>
+            <p class="page-intro__lead">Osoby, które organizują życie szkoły, wspierają uczniów i dzielą się wiedzą.</p>
+          </div>
+          <div class="page-intro__stamp page-intro__stamp--staff" aria-hidden="true"><span>ZST</span><small>Ludzie i szkoła</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="staff-directory section" aria-labelledby="staff-directory-title">
+      <div class="container">
+        <div class="staff-directory__intro">
+          <div>
+            <p class="eyebrow eyebrow--accent-yellow">Zespół ZST</p>
+            <h2 id="staff-directory-title">Ludzie tworzący szkołę</h2>
+            <p class="text-lead">Wybierz sekcję lub wyszukaj osobę po imieniu, nazwisku albo treści opisu.</p>
+          </div>
+          <div class="staff-search" role="search">
+            <label class="visually-hidden" for="staff-search">Szukaj pracownika</label>
+            <span aria-hidden="true">⌕</span>
+            <input id="staff-search" type="search" placeholder="Szukaj osoby…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="staff-quick-links" aria-label="Przejdź do sekcji">
+          <a href="#staff-management-section">Dyrekcja <span aria-hidden="true">↓</span></a>
+          <a href="#staff-teachers-section">Grono pedagogiczne <span aria-hidden="true">↓</span></a>
+          <a href="#staff-training-manager-section">Kierownik szkolenia <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="staff-demo-notice" role="note">
+          <span class="staff-demo-notice__mark" aria-hidden="true">i</span>
+          <p><strong>Wersja demonstracyjna.</strong> Większość kart, opisów i zdjęć ma charakter przykładowy. Nazwisko Barbary Szymczak w sekcji kierownika szkolenia praktycznego pochodzi z informacji przekazanej do projektu; opis i fotografia wymagają uzupełnienia.</p>
+        </div>
+
+        <p class="staff-results-status" id="staff-results-status" aria-live="polite">Wczytywanie katalogu…</p>
+
+        <section class="staff-section" id="staff-management-section" aria-labelledby="staff-management-title">
+          <div class="section-heading staff-section__heading">
+            <div>
+              <p class="eyebrow eyebrow--accent-red">Organizacja szkoły</p>
+              <h2 id="staff-management-title">Dyrekcja</h2>
+            </div>
+            <span class="staff-section__index" aria-hidden="true">01</span>
+          </div>
+          <div class="staff-card-grid" id="staff-management-list" data-component="staff-list" data-source="staff" data-category="management"></div>
+        </section>
+
+        <section class="staff-section" id="staff-teachers-section" aria-labelledby="staff-teachers-title">
+          <div class="section-heading staff-section__heading">
+            <div>
+              <p class="eyebrow eyebrow--accent-yellow">Edukacja i rozwój</p>
+              <h2 id="staff-teachers-title">Grono pedagogiczne</h2>
+            </div>
+            <span class="staff-section__index" aria-hidden="true">02</span>
+          </div>
+          <div class="staff-card-grid" id="staff-teachers-list" data-component="staff-list" data-source="staff" data-category="teachers"></div>
+        </section>
+
+        <section class="staff-section staff-section--manager" id="staff-training-manager-section" aria-labelledby="staff-training-manager-title">
+          <div class="section-heading staff-section__heading">
+            <div>
+              <p class="eyebrow eyebrow--accent-gray">Praktyczna nauka zawodu</p>
+              <h2 id="staff-training-manager-title">Kierownik szkolenia praktycznego</h2>
+            </div>
+            <span class="staff-section__index" aria-hidden="true">03</span>
+          </div>
+          <div class="staff-card-grid staff-card-grid--manager" id="staff-training-manager-list" data-component="staff-list" data-source="staff" data-category="trainingManager"></div>
+        </section>
+
+        <div class="staff-empty-state" id="staff-empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h2>Nie znaleziono pracowników</h2>
+          <p>Spróbuj zmienić wyszukiwaną frazę.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main">
+      <div class="site-footer__identity">
+        <a class="brand brand--footer" href="index.html">
+          <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+        </a>
+        <p>Wersja demonstracyjna nowej witryny szkoły.</p>
+      </div>
+      <div class="site-footer__links">
+        <div><h2 class="site-footer__heading">Nawigacja</h2><a href="index.html">Strona główna</a><a href="news.html">Aktualności</a><a href="o-szkole.html">O szkole</a><a href="projects.html">Projekty i partnerzy</a><a href="documents.html">Dokumenty</a><a href="kierunki.html">Kierunki kształcenia</a></div>
+        <div><h2 class="site-footer__heading">Informacje</h2><span>BIP — do uzupełnienia</span><span>Dostępność — do uzupełnienia</span><a href="blueprint.html">Blueprint (narzędzie)</a></div>
+      <div data-server-footer-socials></div></div>
+    </div>
+    <div class="site-footer__bottom"><div class="container site-footer__bottom-inner"><span>© ZST Tarnowo Podgórne · projekt demonstracyjny</span><span>Przykładowe dane nie są przeznaczone do publikacji.</span></div></div>
+  </footer>
+</body>
+</html>

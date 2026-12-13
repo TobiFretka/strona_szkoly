@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstracyjny edytor projektów i partnerów ZST.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Projekty i partnerzy — Panel ZST</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/projects-admin.css">
+  <script src="../js/projects-data.js" defer></script>
+  <script src="../js/admin-project-editor.js" defer></script>
+</head>
+<body class="admin-page projects-admin-page">
+  <a class="skip-link" href="#main-content">Przejdź do edytora</a>
+  <header class="admin-header" id="admin-header">
+    <div class="admin-header__inner">
+      <a class="admin-brand" href="../index.html" aria-label="ZST — strona główna" title="Zobacz stronę publiczną"><img class="admin-brand__logo" src="../assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych" width="456" height="67"><span class="admin-brand__context">Panel administracyjny · wersja demonstracyjna</span></a>
+      <div class="admin-header__actions"><a class="admin-header__dashboard" href="index.html"><span aria-hidden="true">⌂</span> Panel główny</a><a class="admin-header__back" href="../projects.html">Zobacz projekty i partnerów <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+
+  <div class="projects-toast" id="projects-editor-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <main class="admin-main" id="main-content">
+    <div class="admin-page-heading">
+      <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne"><a href="../index.html">Strona główna</a><span aria-hidden="true">/</span><a href="../projects.html">Projekty i partnerzy</a><span aria-hidden="true">/</span><span aria-current="page">Panel administracyjny</span></nav>
+      <div class="admin-page-heading__row">
+        <div><p class="eyebrow eyebrow--accent-yellow">Zarządzanie treścią</p><h1>Projekty i partnerzy</h1><p class="admin-page-heading__lead">Jeden panel do zarządzania projektami szkolnymi, uczniowskimi, międzynarodowymi oraz listą partnerów.</p></div>
+        <span class="admin-demo-label"><span aria-hidden="true">●</span> Panel serwerowy</span>
+      </div>
+    </div>
+
+    <div class="admin-notice" role="note"><span class="admin-notice__icon" aria-hidden="true">i</span><p><strong>Dane serwerowe.</strong> Zmiany są zapisywane w plikach JSON na serwerze i współdzielone między administratorami. Katalog przedsiębiorstw został przeniesiony ze spisu starej witryny i wymaga potwierdzenia aktualności. Oficjalne informacje o projektach, finansowaniu i logotypach należy uzupełnić na podstawie materiałów szkoły.</p></div>
+
+    <div class="projects-admin-tabs" role="tablist" aria-label="Wybierz rodzaj zarządzanej zawartości">
+      <button class="projects-admin-tab is-active" id="projects-tab" type="button" role="tab" aria-selected="true" aria-controls="projects-panel" data-editor-tab="projects">Projekty <span id="projects-tab-count">0</span></button>
+      <button class="projects-admin-tab" id="partners-tab" type="button" role="tab" aria-selected="false" aria-controls="partners-panel" data-editor-tab="partners">Partnerzy <span id="partners-tab-count">0</span></button>
+    </div>
+
+    <section class="projects-admin-panel is-active" id="projects-panel" role="tabpanel" aria-labelledby="projects-tab" data-editor-panel="projects">
+      <section class="admin-panel projects-records-panel" aria-labelledby="project-records-title">
+        <div class="admin-panel__heading"><div><span class="admin-panel__step">01 · KATALOG</span><h2 id="project-records-title">Istniejące projekty</h2><p>Wybierz projekt, aby edytować jego treść, kategorię i partnerów.</p></div><span class="admin-panel__icon" aria-hidden="true">▤</span></div>
+        <div class="projects-record-tools"><label class="visually-hidden" for="project-record-search">Szukaj projektu</label><input class="admin-input" id="project-record-search" type="search" placeholder="Szukaj projektu…"><label class="visually-hidden" for="project-record-filter">Filtr kategorii</label><select class="admin-input" id="project-record-filter"><option value="all">Wszystkie kategorie</option><option value="school">Projekty szkolne</option><option value="student">Projekty uczniowskie</option><option value="erasmus">Erasmus+ i mobilności zagraniczne</option></select></div>
+        <div class="staff-admin-list-heading"><span>Projekty w katalogu</span><span id="project-record-count" aria-live="polite">0 projektów</span></div>
+        <div class="project-record-list admin-scroll-list" id="project-record-list" data-component="project-record-list" data-source="projects"></div>
+        <div class="staff-list-empty" id="project-record-empty" hidden><strong>Brak pasujących projektów</strong><span>Zmień wyszukiwanie lub filtr kategorii.</span></div>
+        <button class="button button--primary staff-add-button" id="project-add-button" type="button">＋ Dodaj projekt</button>
+      </section>
+
+      <section class="admin-panel projects-form-panel admin-panel--mode-add" id="project-form-panel" aria-labelledby="project-form-title">
+        <div class="admin-panel__heading"><div><span class="admin-panel__step" id="project-editor-mode">NOWY WPIS</span><h2 id="project-form-title">Dodaj projekt</h2><p>Wybór rodzaju projektu zmienia dodatkowe pola formularza i sposób prezentacji na stronie publicznej.</p></div><span class="admin-panel__icon admin-panel__icon--add" id="project-form-icon" aria-hidden="true">＋</span></div>
+        <form id="project-editor-form" data-component="project-editor" data-source="projects">
+          <input type="hidden" id="project-record-id" name="id">
+          <div class="admin-field"><label for="project-title">Nazwa projektu <span class="required-mark">*</span></label><input class="admin-input" id="project-title" name="title" type="text" maxlength="140" placeholder="Wpisz nazwę projektu" required></div>
+          <div class="admin-field-grid">
+            <div class="admin-field"><label for="project-category">Kategoria <span class="required-mark">*</span></label><select class="admin-input" id="project-category" name="category" required><option value="">Wybierz kategorię</option><option value="school">Projekty szkolne</option><option value="student">Projekty uczniowskie</option><option value="erasmus">Erasmus+ i mobilności zagraniczne</option></select></div>
+            <div class="admin-field"><label for="project-status">Status</label><select class="admin-input" id="project-status" name="status"><option value="planned">Planowany</option><option value="active">W trakcie</option><option value="completed">Zakończony</option><option value="review">Do potwierdzenia</option></select></div>
+          </div>
+          <div class="admin-field"><label for="project-summary">Krótki opis <span class="required-mark">*</span></label><textarea class="admin-input admin-input--textarea" id="project-summary" name="summary" rows="3" maxlength="280" placeholder="Opis widoczny na karcie projektu" required></textarea><div class="admin-field__footnote"><span>Opis karty projektu.</span><span id="project-summary-counter">0 / 280</span></div></div>
+          <div class="admin-field"><label for="project-description">Opis projektu <span class="required-mark">*</span></label><textarea class="admin-input admin-input--textarea project-description-input" id="project-description" name="description" rows="7" maxlength="5000" placeholder="Opisz cel, przebieg, rezultaty i ważne informacje…" required></textarea><div class="admin-field__footnote"><span>Oddziel akapity pustą linią.</span><span id="project-description-counter">0 / 5000</span></div></div>
+
+          <fieldset class="admin-field project-type-fields" id="project-school-fields" data-project-category-fields="school" hidden>
+            <legend>Informacje o projekcie szkolnym</legend>
+            <p class="admin-field__hint">Pola są opcjonalne. Wypełnij tylko dane potwierdzone w dokumentacji projektu.</p>
+            <div class="admin-field"><label for="project-school-funding-name">Program / źródło finansowania</label><input class="admin-input" id="project-school-funding-name" type="text" maxlength="180" placeholder="Nazwa programu — jeśli potwierdzona"></div>
+            <div class="admin-field"><label for="project-school-funding-text">Informacja o finansowaniu</label><textarea class="admin-input admin-input--textarea" id="project-school-funding-text" rows="3" maxlength="1200" placeholder="Oficjalna formuła finansowania z dokumentacji…"></textarea></div>
+            <div class="admin-field"><label for="project-school-goals">Cele i założenia</label><textarea class="admin-input admin-input--textarea" id="project-school-goals" rows="3" maxlength="1800" placeholder="Cele projektu…"></textarea></div>
+            <div class="admin-field"><label for="project-school-results">Rezultaty</label><textarea class="admin-input admin-input--textarea" id="project-school-results" rows="3" maxlength="1800" placeholder="Rezultaty projektu…"></textarea></div>
+            <div class="admin-field"><label for="project-school-material-groups">Grupy dokumentów / materiałów</label><textarea class="admin-input admin-input--textarea" id="project-school-material-groups" rows="3" maxlength="1000" placeholder="Jedna grupa materiałów w każdym wierszu, np. Harmonogramy kursów"></textarea><span class="admin-field__hint">To etykiety porządkujące dokumentację. Same pliki dodasz poniżej.</span></div>
+          </fieldset>
+
+          <fieldset class="admin-field project-type-fields" id="project-student-fields" data-project-category-fields="student" hidden>
+            <legend>Informacje o projekcie uczniowskim</legend>
+            <div class="admin-field-grid">
+              <div class="admin-field"><label for="project-student-period">Okres / rok szkolny</label><input class="admin-input" id="project-student-period" type="text" maxlength="100" placeholder="np. rok szkolny 2025/2026"></div>
+              <div class="admin-field"><label for="project-student-team">Autorzy / zespół / organizator</label><input class="admin-input" id="project-student-team" type="text" maxlength="180" placeholder="Nazwa zespołu lub organizacji"></div>
+            </div>
+            <div class="admin-field"><label for="project-student-achievement">Osiągnięcia / wyróżnienia</label><input class="admin-input" id="project-student-achievement" type="text" maxlength="180" placeholder="Opcjonalnie"></div>
+            <div class="admin-field"><label for="project-student-impact">Zasięg lub rezultaty</label><textarea class="admin-input admin-input--textarea" id="project-student-impact" rows="3" maxlength="800" placeholder="Wyniki i zasięg, jeżeli są potwierdzone…"></textarea></div>
+            <div class="admin-field"><label for="project-student-activities">Najważniejsze działania</label><textarea class="admin-input admin-input--textarea" id="project-student-activities" rows="3" maxlength="1200" placeholder="Jedno działanie w każdym wierszu"></textarea></div>
+          </fieldset>
+
+          <fieldset class="admin-field project-type-fields" id="project-erasmus-fields" data-project-category-fields="erasmus" hidden>
+            <legend>Informacje o mobilności / Erasmus+</legend>
+            <div class="admin-field-grid">
+              <div class="admin-field"><label for="project-erasmus-country">Kraj</label><input class="admin-input" id="project-erasmus-country" type="text" maxlength="100" placeholder="np. Grecja"></div>
+              <div class="admin-field"><label for="project-erasmus-location">Miejsce</label><input class="admin-input" id="project-erasmus-location" type="text" maxlength="140" placeholder="np. Leptokaria"></div>
+            </div>
+            <div class="admin-field-grid">
+              <div class="admin-field"><label for="project-erasmus-period">Okres mobilności</label><input class="admin-input" id="project-erasmus-period" type="text" maxlength="120" placeholder="Rok lub potwierdzony zakres dat"></div>
+              <div class="admin-field"><label for="project-erasmus-programme">Program</label><input class="admin-input" id="project-erasmus-programme" type="text" maxlength="180" placeholder="Nazwa programu"></div>
+            </div>
+            <div class="admin-field"><label for="project-erasmus-funding">Oficjalna informacja o finansowaniu</label><textarea class="admin-input admin-input--textarea" id="project-erasmus-funding" rows="3" maxlength="1400" placeholder="Wklej zatwierdzoną formułę z dokumentacji projektu…"></textarea></div>
+            <div class="admin-field"><label for="project-erasmus-groups">Kierunki / grupy zawodowe</label><textarea class="admin-input admin-input--textarea" id="project-erasmus-groups" rows="3" maxlength="1000" placeholder="Jeden kierunek lub grupa w każdym wierszu"></textarea></div>
+            <div class="admin-field"><label for="project-erasmus-materials">Materiały do przeniesienia</label><textarea class="admin-input admin-input--textarea" id="project-erasmus-materials" rows="3" maxlength="1200" placeholder="Jeden tytuł materiału w każdym wierszu"></textarea><span class="admin-field__hint">Lista informacyjna. Faktyczne pliki dodasz w sekcji „Pliki do pobrania”.</span></div>
+            <div class="project-journal-builder">
+              <div class="project-journal-builder__heading"><div><strong>Dziennik mobilności</strong><p class="admin-field__hint">Dodawaj relacje jako krótkie wpisy. Data jest opcjonalna — nie wpisuj jej, jeśli nie jest znana.</p></div><button class="button button--secondary button--small" id="project-journal-add" type="button">＋ Dodaj wpis</button></div>
+              <div class="project-journal-list" id="project-journal-list"></div>
+            </div>
+          </fieldset>
+
+          <section class="project-media-fields" aria-labelledby="project-media-title">
+            <div class="admin-panel__subheading"><h3 id="project-media-title">Zdjęcia i dodatkowe materiały</h3><p>Opcjonalna galeria oraz pliki do pobrania. Pliki są przesyłane do magazynu serwera.</p></div>
+            <div class="admin-field"><div class="admin-field__label-row"><label for="project-gallery-input">Galeria zdjęć</label><span class="admin-label__optional">Opcjonalna</span></div><label class="admin-upload admin-upload--compact" for="project-gallery-input"><input class="visually-hidden" id="project-gallery-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><span class="admin-upload__icon" aria-hidden="true">▧</span><strong>Dodaj zdjęcia do galerii</strong><span>Można zaznaczyć kilka plików jednocześnie.</span><span class="admin-upload__button">Wybierz zdjęcia</span></label><div class="project-media-preview-list" id="project-gallery-preview"></div></div>
+            <div class="admin-field"><div class="admin-field__label-row"><label for="project-attachments-input">Pliki do pobrania</label><span class="admin-label__optional">Opcjonalne</span></div><label class="admin-upload admin-upload--compact" for="project-attachments-input"><input class="visually-hidden" id="project-attachments-input" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.zip"><span class="admin-upload__icon" aria-hidden="true">▤</span><strong>Dodaj dokumenty i załączniki</strong><span>PDF, DOCX, XLSX, PPTX, ZIP · maks. 2 MB na plik.</span><span class="admin-upload__button">Wybierz pliki</span></label><div class="project-media-preview-list" id="project-attachments-preview"></div></div>
+          </section>
+          <div class="admin-field"><div class="admin-field__label-row"><label for="project-cover-input">Zdjęcie projektu</label><span class="admin-label__optional">Opcjonalne</span></div><label class="admin-upload admin-upload--compact" for="project-cover-input"><input class="visually-hidden" id="project-cover-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><span class="admin-upload__icon" aria-hidden="true">▧</span><strong>Wybierz zdjęcie</strong><span>JPG, PNG, WEBP lub AVIF · maks. 12 MB przed optymalizacją</span><span class="admin-upload__button">Wybierz plik</span></label><div class="projects-image-preview" id="project-cover-preview" hidden><img id="project-cover-preview-image" src="" alt="Podgląd zdjęcia projektu"><div><strong id="project-cover-file-name">Wybrane zdjęcie</strong><span>Podgląd zdjęcia projektu.</span></div><button class="admin-icon-button admin-icon-button--danger" id="project-cover-remove" type="button" aria-label="Usuń zdjęcie projektu">×</button></div></div>
+          <fieldset class="admin-field project-partner-fieldset"><legend>Powiązani partnerzy</legend><p class="admin-field__hint">Opcjonalnie wybierz przedsiębiorstwa lub instytucje, które mają być pokazane przy tym projekcie.</p><div class="project-partner-options" id="project-partner-options"></div></fieldset>
+          <div class="admin-field"><label for="project-external-link">Zewnętrzna strona projektu</label><input class="admin-input" id="project-external-link" name="externalLink" type="url" placeholder="https://…"><span class="admin-field__hint">Opcjonalny link do oficjalnej strony projektu. Używaj wyłącznie adresów HTTPS.</span></div>
+          <div class="staff-form-actions"><button class="button button--primary" id="project-save-button" type="submit">Dodaj projekt</button><button class="button button--secondary" id="project-reset-button" type="button">Wyczyść formularz</button></div>
+        </form>
+      </section>
+    </section>
+
+    <section class="projects-admin-panel" id="partners-panel" role="tabpanel" aria-labelledby="partners-tab" data-editor-panel="partners" hidden>
+      <section class="admin-panel projects-records-panel" aria-labelledby="partner-records-title">
+        <div class="admin-panel__heading"><div><span class="admin-panel__step">01 · KATALOG</span><h2 id="partner-records-title">Partnerzy i przedsiębiorstwa</h2><p>Wykaz może zawierać logotyp, stronę internetową i notatkę weryfikacyjną.</p></div><span class="admin-panel__icon" aria-hidden="true">♧</span></div>
+        <div class="projects-record-tools"><label class="visually-hidden" for="partner-record-search">Szukaj partnera</label><input class="admin-input" id="partner-record-search" type="search" placeholder="Szukaj partnera…"><label class="visually-hidden" for="partner-record-filter">Filtr statusu weryfikacji</label><select class="admin-input" id="partner-record-filter"><option value="all">Wszystkie wpisy</option><option value="review">Do weryfikacji</option><option value="verified">Potwierdzone</option></select></div>
+        <div class="staff-admin-list-heading"><span>Partnerzy w katalogu</span><span id="partner-record-count" aria-live="polite">0 wpisów</span></div>
+        <div class="partner-record-list admin-scroll-list" id="partner-record-list" data-component="partner-record-list" data-source="partners"></div>
+        <div class="staff-list-empty" id="partner-record-empty" hidden><strong>Brak pasujących partnerów</strong><span>Zmień wyszukiwanie lub filtr.</span></div>
+        <button class="button button--primary staff-add-button" id="partner-add-button" type="button">＋ Dodaj partnera</button>
+      </section>
+
+      <section class="admin-panel projects-form-panel admin-panel--mode-add" id="partner-form-panel" aria-labelledby="partner-form-title">
+        <div class="admin-panel__heading"><div><span class="admin-panel__step" id="partner-editor-mode">NOWY WPIS</span><h2 id="partner-form-title">Dodaj partnera</h2><p>Nie musisz jeszcze dodawać logotypu ani strony internetowej.</p></div><span class="admin-panel__icon admin-panel__icon--add" id="partner-form-icon" aria-hidden="true">＋</span></div>
+        <form id="partner-editor-form" data-component="partner-editor" data-source="partners">
+          <input type="hidden" id="partner-record-id" name="id">
+          <div class="admin-field"><label for="partner-name">Nazwa partnera <span class="required-mark">*</span></label><input class="admin-input" id="partner-name" name="name" type="text" maxlength="140" placeholder="Nazwa firmy lub instytucji" required></div>
+          <div class="admin-field"><label for="partner-website">Strona internetowa</label><input class="admin-input" id="partner-website" name="website" type="url" placeholder="https://…"><span class="admin-field__hint">Opcjonalny adres strony partnera.</span></div>
+          <div class="admin-field"><label for="partner-note">Notatka</label><textarea class="admin-input admin-input--textarea" id="partner-note" name="note" rows="3" maxlength="500" placeholder="Informacja o współpracy lub notatka wewnętrzna…"></textarea></div>
+          <div class="admin-field"><div class="admin-field__label-row"><label for="partner-logo-input">Logotyp</label><span class="admin-label__optional">Opcjonalny</span></div><label class="admin-upload admin-upload--compact" for="partner-logo-input"><input class="visually-hidden" id="partner-logo-input" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"><span class="admin-upload__icon" aria-hidden="true">▧</span><strong>Wybierz logotyp</strong><span>PNG, SVG, JPG lub WEBP</span><span class="admin-upload__button">Wybierz plik</span></label><div class="projects-logo-preview" id="partner-logo-preview" hidden><img id="partner-logo-preview-image" src="" alt="Podgląd logotypu partnera"><div><strong id="partner-logo-file-name">Wybrany logotyp</strong><span>Logotyp w galerii partnerów.</span></div><button class="admin-icon-button admin-icon-button--danger" id="partner-logo-remove" type="button" aria-label="Usuń logotyp">×</button></div></div>
+          <div class="admin-field"><label for="partner-verification">Status weryfikacji <span class="required-mark">*</span></label><select class="admin-input" id="partner-verification" name="verificationStatus" required><option value="review">Do weryfikacji</option><option value="verified">Potwierdzony</option></select><span class="admin-field__hint">Wybierz „Potwierdzony” dopiero po sprawdzeniu aktualności współpracy.</span></div>
+          <div class="staff-form-actions"><button class="button button--primary" id="partner-save-button" type="submit">Dodaj partnera</button><button class="button button--secondary" id="partner-reset-button" type="button">Wyczyść formularz</button></div>
+        </form>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

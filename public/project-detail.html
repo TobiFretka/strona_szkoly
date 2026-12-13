@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Szczegóły projektu ZST Tarnowo Podgórne.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Projekt — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/projects-data.js" defer></script>
+  <script src="js/project-detail.js" defer></script>
+</head>
+<body class="project-detail-page">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ZST Tarnowo Podgórne — strona główna"><img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67"></a>
+      <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle__label">Menu</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Nawigacja główna">
+        <a class="site-nav__link" href="index.html">Strona główna</a><a class="site-nav__link" href="news.html">Aktualności</a><a class="site-nav__link" href="o-szkole.html">O szkole</a><a class="site-nav__link" href="dla-ucznia.html">Dla ucznia</a><a class="site-nav__link" href="documents.html">Dokumenty</a><a class="site-nav__link" href="kierunki.html">Kierunki kształcenia</a><a class="site-nav__link site-nav__link--active" href="projects.html" aria-current="page">Projekty i partnerzy</a><a class="site-nav__link" href="contact.html">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-detail-main">
+    <div class="container">
+      <nav class="breadcrumbs project-detail-breadcrumbs" aria-label="Okruszki nawigacyjne"><a href="index.html">Strona główna</a><span aria-hidden="true">/</span><a href="projects.html">Projekty i partnerzy</a><span aria-hidden="true">/</span><span id="project-detail-breadcrumb" aria-current="page">Projekt</span></nav>
+      <div class="project-not-found" id="project-not-found" hidden><span aria-hidden="true">?</span><h1>Nie znaleziono projektu</h1><p>Projekt może nie istnieć albo jego adres uległ zmianie.</p><a class="button button--primary" href="projects.html">Wróć do projektów</a></div>
+      <article class="project-detail" id="project-detail-content" data-component="project-detail" data-source="projects" hidden>
+        <header class="project-detail__header">
+          <div class="project-detail__meta"><span class="project-category-tag" id="project-detail-category">Kategoria projektu</span><span class="project-status-badge" id="project-detail-status">Status</span></div>
+          <h1 id="project-detail-title">Tytuł projektu</h1>
+          <p class="project-detail__summary" id="project-detail-summary"></p>
+        </header>
+        <div class="project-detail__demo-notice" id="project-detail-demo-notice" hidden><strong>Wpis demonstracyjny.</strong> Treść przykładowa służy wyłącznie do prezentacji szablonu.</div>
+        <figure class="project-detail__cover" id="project-detail-cover" hidden></figure>
+        <section class="project-detail__intro-panel" id="project-detail-erasmus-intro" hidden>
+          <div><span class="eyebrow eyebrow--accent-yellow">Erasmus+ · mobilność zawodowa</span><h2 id="project-detail-destination">Kraj i miejsce mobilności</h2><p id="project-detail-programme"></p></div>
+          <div class="project-detail__destination-meta"><span id="project-detail-period"></span><span id="project-detail-location"></span></div>
+        </section>
+        <div class="project-detail__layout">
+          <div class="project-detail__content">
+            <section class="project-detail-section" id="project-detail-about-section"><h2 id="project-detail-about-title">O projekcie</h2><div id="project-detail-description"></div></section>
+            <section class="project-detail-section project-detail-special" id="project-detail-special" hidden></section>
+            <section class="project-detail-section project-detail-timeline" id="project-detail-timeline" hidden><div class="project-detail-section__heading"><div><p class="eyebrow eyebrow--accent-yellow">Dziennik mobilności</p><h2>Relacje z projektu</h2></div><span class="project-detail-section__count" id="project-detail-timeline-count"></span></div><div class="project-timeline" id="project-detail-timeline-list"></div></section>
+            <section class="project-detail-section project-detail-gallery" id="project-detail-gallery" hidden><div class="project-detail-section__heading"><div><p class="eyebrow eyebrow--accent-red">Fotorelacja</p><h2>Galeria projektu</h2></div></div><div class="project-gallery-grid" id="project-detail-gallery-list"></div></section>
+            <section class="project-detail-section project-detail-attachments" id="project-detail-attachments" hidden><div class="project-detail-section__heading"><div><p class="eyebrow eyebrow--accent-green">Pliki i materiały</p><h2>Materiały do pobrania</h2></div></div><div class="project-attachment-list" id="project-detail-attachments-list"></div></section>
+            <section class="project-detail-section project-detail-funding" id="project-detail-funding" hidden><div class="project-detail-funding__mark" aria-hidden="true">EU</div><div><h2>Informacje o finansowaniu</h2><p id="project-detail-funding-text"></p><div class="project-detail-funding__logos" id="project-detail-funding-logos"></div></div></section>
+          </div>
+          <aside class="project-detail__sidebar">
+            <section class="project-detail-partners" id="project-detail-partners" hidden><h2>Partnerzy projektu</h2></section>
+            <a class="project-detail-external" id="project-detail-external" href="#" target="_blank" rel="noopener noreferrer" hidden>Otwórz oficjalną stronę projektu ↗</a>
+            <div class="project-detail-sidebar-note" id="project-detail-source-note" hidden><strong>Informacja redakcyjna</strong><p></p></div>
+          </aside>
+        </div>
+        <a class="project-detail__back" href="projects.html">← Wróć do projektów i partnerów</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main"><div class="site-footer__identity"><a class="brand brand--footer" href="index.html"><img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67"></a><p>Wersja demonstracyjna nowej witryny szkoły.</p></div><div class="site-footer__links"><div><h2 class="site-footer__heading">Nawigacja</h2><a href="index.html">Strona główna</a><a href="news.html">Aktualności</a><a href="o-szkole.html">O szkole</a><a href="projects.html">Projekty i partnerzy</a><a href="documents.html">Dokumenty</a><a href="kierunki.html">Kierunki kształcenia</a></div><div><h2 class="site-footer__heading">Informacje</h2><span>BIP — do uzupełnienia</span><span>Dostępność — do uzupełnienia</span><a href="blueprint.html">Blueprint (narzędzie)</a></div><div data-server-footer-socials></div></div></div>
+    <div class="site-footer__bottom"><div class="container site-footer__bottom-inner"><span>© ZST Tarnowo Podgórne · projekt demonstracyjny</span><span>Przykładowe dane nie są przeznaczone do publikacji.</span></div></div>
+  </footer>
+</body>
+</html>

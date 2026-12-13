@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Poznaj kierunki kształcenia w Zespole Szkół Technicznych w Tarnowie Podgórnym.">
+  <meta name="theme-color" content="#82bb23">
+  <title>Kierunki kształcenia — ZST Tarnowo Podgórne</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/directions.css">
+  <link rel="stylesheet" href="css/recruitment-calculator.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/site-media.js" defer></script>
+  <script src="js/directions-data.js" defer></script>
+  <script src="js/directions.js" defer></script>
+  <script src="js/recruitment-calculator.js" defer></script>
+</head>
+<body class="directions-page">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ZST Tarnowo Podgórne — strona główna">
+        <img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67">
+      </a>
+      <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle__label">Menu</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Nawigacja główna">
+        <a class="site-nav__link" href="index.html">Strona główna</a>
+        <a class="site-nav__link" href="news.html">Aktualności</a>
+        <a class="site-nav__link" href="o-szkole.html">O szkole</a>
+        <a class="site-nav__link" href="dla-ucznia.html">Dla ucznia</a>
+        <a class="site-nav__link" href="documents.html">Dokumenty</a>
+        <a class="site-nav__link site-nav__link--active" href="kierunki.html" aria-current="page">Kierunki kształcenia</a>
+        <a class="site-nav__link" href="projects.html">Projekty i partnerzy</a>
+        <a class="site-nav__link" href="contact.html">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro directions-page-intro" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+          <a href="index.html">Strona główna</a><span aria-hidden="true">/</span><span aria-current="page">Kierunki kształcenia</span>
+        </nav>
+        <div class="page-intro__content">
+          <div>
+            <p class="eyebrow eyebrow--accent-yellow">Oferta edukacyjna</p>
+            <h1 id="page-title">Kierunki kształcenia</h1>
+            <p class="page-intro__lead">Poznaj kierunki, w których możesz rozwijać swoje zainteresowania i zdobywać umiejętności zawodowe.</p>
+          </div>
+          <div class="page-intro__stamp page-intro__stamp--directions" aria-hidden="true"><span>EDU</span><small>Kierunki<br>kształcenia</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="directions-content section" aria-labelledby="directions-content-title">
+      <div class="container">
+        <div class="directions-notice" role="note">
+          <span class="directions-notice__icon" aria-hidden="true">i</span>
+          <p><strong>Wstępna wersja katalogu.</strong> Nazwy kierunków pochodzą ze wstępnej inwentaryzacji dotychczasowej witryny i wymagają sprawdzenia z aktualną ofertą rekrutacyjną. Opisy, kwalifikacje i szczegóły programu nie zostały jeszcze uzupełnione. Historyczny próg punktowy będzie widoczny dopiero po potwierdzeniu danych i zawsze z podanym rokiem rekrutacji; nie jest gwarancją przyjęcia w kolejnym naborze.</p>
+        </div>
+
+
+                <div class="directions-calculator-link"><a class="button button--secondary" href="#recruitment-calculator">Przejdź do kalkulatora punktów <span aria-hidden="true">↓</span></a></div>
+
+        <div class="directions-toolbar">
+          <div class="directions-toolbar__copy">
+            <p class="eyebrow eyebrow--accent-red">Wybierz ścieżkę</p>
+            <h2 id="directions-content-title">Znajdź kierunek dla siebie</h2>
+            <p>Możesz przeglądać wszystkie propozycje albo zawęzić listę do wybranego typu szkoły.</p>
+          </div>
+          <label class="directions-search" for="direction-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="direction-search" type="search" placeholder="Szukaj kierunku…" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="directions-filter-row">
+          <div class="directions-filters" id="direction-filter-buttons" role="group" aria-label="Filtruj według typu szkoły">
+            <button class="directions-filter is-active" type="button" data-level-filter="all" aria-pressed="true">Wszystkie</button>
+            <button class="directions-filter" type="button" data-level-filter="technikum" aria-pressed="false">Technikum</button>
+            <button class="directions-filter" type="button" data-level-filter="vocational" aria-pressed="false">Branżowa Szkoła I stopnia</button>
+          </div>
+          <p class="directions-results-status" id="direction-results-status" aria-live="polite">Wczytywanie kierunków…</p>
+        </div>
+
+        <section class="direction-level-section" id="directions-technikum-section" aria-labelledby="directions-technikum-title">
+          <div class="direction-level-heading">
+            <div>
+              <span class="direction-level-heading__number">01</span>
+              <div><p class="eyebrow eyebrow--accent-green">Kształcenie techniczne</p><h2 id="directions-technikum-title">Technikum</h2></div>
+            </div>
+            <p>Lista robocza — nazwy i dostępność kierunków do potwierdzenia.</p>
+          </div>
+          <div class="direction-card-grid" id="directions-technikum-list" data-component="direction-list" data-source="directions" data-level="technikum"></div>
+        </section>
+
+        <section class="direction-level-section direction-level-section--vocational" id="directions-vocational-section" aria-labelledby="directions-vocational-title">
+          <div class="direction-level-heading">
+            <div>
+              <span class="direction-level-heading__number direction-level-heading__number--red">02</span>
+              <div><p class="eyebrow eyebrow--accent-red">Kształcenie branżowe</p><h2 id="directions-vocational-title">Branżowa Szkoła I stopnia</h2></div>
+            </div>
+            <p>Lista robocza — nazwy i dostępność kierunków do potwierdzenia.</p>
+          </div>
+          <div class="direction-card-grid" id="directions-vocational-list" data-component="direction-list" data-source="directions" data-level="vocational"></div>
+        </section>
+
+        <section class="recruitment-calculator-section" id="recruitment-calculator" aria-labelledby="recruitment-calculator-title">
+          <div class="recruitment-calculator">
+            <div class="recruitment-calculator__intro"><p class="eyebrow eyebrow--accent-yellow">Rekrutacja</p><h2 id="recruitment-calculator-title">Kalkulator punktów</h2><p>Sprawdź orientacyjną liczbę punktów dla wybranego kierunku na podstawie ocen, wyników egzaminu ósmoklasisty i osiągnięć. Wśród ocen uwzględniane są język angielski i informatyka. Wynik porównamy również z historycznym progiem, jeśli został zapisany w panelu.</p></div>
+            <form class="recruitment-calculator__form" id="recruitment-calculator-form">
+              <div class="recruitment-calculator__field recruitment-calculator__field--profile"><label for="recruitment-profile">Wybierz kierunek</label><select class="admin-input" id="recruitment-profile" required><option value="">Wybierz kierunek…</option></select><p class="recruitment-calculator__profile-info" id="recruitment-profile-info" aria-live="polite">Wybierz kierunek, aby zobaczyć dane zapisane w panelu.</p></div>
+              <div class="recruitment-calculator__grid">
+                <fieldset class="recruitment-calculator__group"><legend>Oceny na świadectwie</legend><p>Wybierz ocenę z każdego przedmiotu.</p>
+                  <label for="recruitment-grade-polish">Język polski</label><select class="admin-input" id="recruitment-grade-polish" required><option value="">Wybierz ocenę</option><option value="6">Celujący (6)</option><option value="5">Bardzo dobry (5)</option><option value="4">Dobry (4)</option><option value="3">Dostateczny (3)</option><option value="2">Dopuszczający (2)</option></select>
+                  <label for="recruitment-grade-math">Matematyka</label><select class="admin-input" id="recruitment-grade-math" required><option value="">Wybierz ocenę</option><option value="6">Celujący (6)</option><option value="5">Bardzo dobry (5)</option><option value="4">Dobry (4)</option><option value="3">Dostateczny (3)</option><option value="2">Dopuszczający (2)</option></select>
+                  <label for="recruitment-grade-subject-1" id="recruitment-grade-subject-1-label">Język angielski</label><select class="admin-input" id="recruitment-grade-subject-1" required><option value="">Wybierz ocenę</option><option value="6">Celujący (6)</option><option value="5">Bardzo dobry (5)</option><option value="4">Dobry (4)</option><option value="3">Dostateczny (3)</option><option value="2">Dopuszczający (2)</option></select>
+                  <label for="recruitment-grade-subject-2" id="recruitment-grade-subject-2-label">Informatyka</label><select class="admin-input" id="recruitment-grade-subject-2" required><option value="">Wybierz ocenę</option><option value="6">Celujący (6)</option><option value="5">Bardzo dobry (5)</option><option value="4">Dobry (4)</option><option value="3">Dostateczny (3)</option><option value="2">Dopuszczający (2)</option></select>
+                </fieldset>
+                <fieldset class="recruitment-calculator__group"><legend>Egzamin ósmoklasisty</legend><p>Wpisz wyniki procentowe z zaświadczenia.</p>
+                  <label for="recruitment-exam-polish">Język polski (%)</label><input class="admin-input" id="recruitment-exam-polish" type="number" min="0" max="100" step="0.01" placeholder="0–100" required>
+                  <label for="recruitment-exam-math">Matematyka (%)</label><input class="admin-input" id="recruitment-exam-math" type="number" min="0" max="100" step="0.01" placeholder="0–100" required>
+                  <label for="recruitment-exam-language">Język obcy nowożytny (%)</label><input class="admin-input" id="recruitment-exam-language" type="number" min="0" max="100" step="0.01" placeholder="0–100" required>
+                </fieldset>
+              </div>
+              <fieldset class="recruitment-calculator__group recruitment-calculator__group--extras"><legend>Dodatkowe osiągnięcia</legend><div class="recruitment-calculator__extra-grid">
+                <div><label for="recruitment-achievements">Szczególne osiągnięcia w konkursach i zawodach (0–18 pkt)</label><input class="admin-input" id="recruitment-achievements" type="number" min="0" max="18" step="1" value="0"></div>
+                <label class="recruitment-calculator__check"><input id="recruitment-honors" type="checkbox"><span>Świadectwo z wyróżnieniem <strong>+7 pkt</strong></span></label>
+                <label class="recruitment-calculator__check"><input id="recruitment-volunteering" type="checkbox"><span>Aktywność społeczna / wolontariat <strong>+3 pkt</strong></span></label>
+              </div></fieldset>
+              <p class="recruitment-calculator__warning" id="recruitment-subject-warning" hidden>Punktacja jest orientacyjna. Przed złożeniem dokumentów sprawdź zasady naboru obowiązujące w danym roku.</p>
+              <div class="recruitment-calculator__result" aria-live="polite"><div><span>Szacowana liczba punktów</span><strong id="recruitment-total">— / 200</strong></div><div class="recruitment-calculator__result-details"><div class="recruitment-calculator__breakdown" id="recruitment-breakdown">Uzupełnij wymagane pola, aby zobaczyć wynik.</div><p class="recruitment-calculator__comparison" id="recruitment-threshold-comparison" hidden></p></div></div>
+              <div class="recruitment-calculator__actions"><button class="button button--primary" type="submit">Oblicz punkty</button><button class="button button--secondary" id="recruitment-reset" type="reset">Wyczyść</button></div>
+            </form>
+            <p class="recruitment-calculator__footnote">Wynik ma charakter orientacyjny. Punktowane przedmioty (język angielski i informatyka), punkty za osiągnięcia i zasady naboru należy sprawdzić w aktualnym regulaminie rekrutacji ZST. Ostateczną punktację ustala komisja rekrutacyjna.</p>
+          </div>
+        </section>
+
+        <div class="directions-empty-state" id="direction-empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h2>Nie znaleziono kierunków</h2>
+          <p>Spróbuj zmienić wyszukiwaną frazę lub wybrać inny typ szkoły.</p>
+        </div>
+
+        <div class="directions-contact-note">
+          <div class="directions-contact-note__mark" aria-hidden="true">?</div>
+          <div><strong>Potrzebujesz więcej informacji?</strong><p>Dane dotyczące rekrutacji, kwalifikacji i szczegółowego programu kształcenia uzupełnimy po potwierdzeniu aktualnej oferty szkoły.</p></div>
+          <a class="button button--secondary" href="documents.html">Przejdź do dokumentów</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main">
+      <div class="site-footer__identity">
+        <a class="brand brand--footer" href="index.html"><img class="brand__logo" src="assets/images/logos/zst-logo.webp" alt="Zespół Szkół Technicznych w Tarnowie Podgórnym" width="456" height="67"></a>
+        <p>Wersja demonstracyjna nowej witryny szkoły.</p>
+      </div>
+      <div class="site-footer__links">
+        <div><h2 class="site-footer__heading">Nawigacja</h2><a href="index.html">Strona główna</a><a href="news.html">Aktualności</a><a href="o-szkole.html">O szkole</a><a href="kierunki.html">Kierunki kształcenia</a><a href="projects.html">Projekty i partnerzy</a><a href="documents.html">Dokumenty</a></div>
+        <div><h2 class="site-footer__heading">Informacje</h2><span>BIP — do uzupełnienia</span><span>Dostępność — do uzupełnienia</span><a href="blueprint.html">Blueprint (narzędzie)</a></div>
+      <div data-server-footer-socials></div></div>
+    </div>
+    <div class="site-footer__bottom"><div class="container site-footer__bottom-inner"><span>© ZST Tarnowo Podgórne · projekt demonstracyjny</span><span>Wstępna oferta kształcenia wymaga potwierdzenia.</span></div></div>
+  </footer>
+</body>
+</html>
